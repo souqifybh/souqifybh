@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>try{if(sessionStorage.getItem("gm_intro_seen"))document.documentElement.classList.add("lx-seen")}catch(e){}</script>
   <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -52,7 +51,7 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#0C0E07">
+<meta name="theme-color" content="#BDCE75">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://res.cloudinary.com">
@@ -60,7 +59,7 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
 <link rel="dns-prefetch" href="https://script.googleusercontent.com">
 <link rel="preload" as="image" href="https://res.cloudinary.com/bib9sqiz/image/upload/v1787120685/ChatGPT_Image_Aug_19_2026_09_22_03_AM.png" fetchpriority="high">
 <link rel="preload" as="image" href="https://res.cloudinary.com/bib9sqiz/image/upload/v1787120684/ChatGPT_Image_Aug_19_2026_09_21_04_AM.png">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Sora:wght@600;700;800&family=Jost:wght@300;400;500&family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Jost:wght@300;400;500&family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --blush:#BDCE75;
@@ -772,6 +771,9 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
   @media (max-width:760px){
     .bottom-nav{display:flex;}
     body{padding-bottom:34px;}
+    /* Remove the space reserved for the mobile bottom navigation
+       while the product detail page is open. */
+    body.pdp-open{padding-bottom:0!important;}
   }
 
   .trust-bar{background:linear-gradient(90deg,#333C14 0%,#46501B 50%,#333C14 100%);color:#F3FFD0;height:30px;display:flex;align-items:center;overflow:hidden;border-top:1px solid rgba(229,255,180,.18);border-bottom:1px solid rgba(0,0,0,.25);}
@@ -878,10 +880,11 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
   .free-delivery .van{display:inline-block;font-size:12px;flex-shrink:0;animation:vanNudge 1.8s ease-in-out infinite;}
   @keyframes vanNudge{ 0%,100%{transform:translateX(0);} 50%{transform:translateX(3px);} }
   .pdp-free-delivery{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#1E7A44;background:#EAF7EE;border:1px solid #D3EFDB;padding:8px 12px;border-radius:10px;margin:2px 0 20px;width:fit-content;}
-  .getit{font-size:11.5px;margin-top:5px;line-height:1.3;color:var(--ink-soft);font-weight:600;}
+  .getit{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:11.5px;margin-top:5px;line-height:1.3;color:var(--ink-soft);font-weight:600;}
+  .getit-icon{width:42px;height:32px;object-fit:contain;display:block;flex-shrink:0;}
   .getit .getit-val{color:var(--ink);font-weight:800;}
   .pdp-getit{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--ink-soft);margin:0 0 12px;}
-  .pdp-getit svg{width:16px;height:16px;flex-shrink:0;color:var(--blush-deep);}
+  .pdp-getit .getit-icon{width:42px;height:32px;flex-shrink:0;object-fit:contain;}
   .pdp-getit .getit-val{color:var(--ink);font-weight:800;}
   .pdp-free-delivery .van{display:inline-block;font-size:16px;animation:vanNudge 1.8s ease-in-out infinite;}
   @media (prefers-reduced-motion: reduce){ .free-delivery .van, .pdp-free-delivery .van{animation:none!important;} }
@@ -1617,27 +1620,203 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
   .offer-nudge-box .on-add{animation:none;}
   .offer-nudge-box .on-add::after{display:none;}
   .offer-nudge-box .on-add .on-plus{animation:none;font-size:15px;}
+
+
+  /* =========================================================
+     SOUQIFY LUXURY WATCH MOTION PACK
+     Presentation-only enhancements. No ecommerce logic changed.
+  ========================================================= */
+
+  :root {
+    --sq-motion-ease: cubic-bezier(.2,.75,.25,1);
+  }
+
+  /* Gentle section and card entrance while scrolling */
+  .wm-ready .wm-scroll-reveal {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition:
+      opacity .65s var(--sq-motion-ease),
+      transform .65s var(--sq-motion-ease);
+    transition-delay: var(--wm-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .wm-ready .wm-scroll-reveal.wm-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* A refined cinematic drift on the active homepage hero image */
+  .hero-full .hs-slide.active {
+    animation: sqHeroDrift 9s ease-in-out both;
+  }
+
+  @keyframes sqHeroDrift {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.035); }
+  }
+
+  /* Premium watch/product image interaction */
+  .card .imgwrap {
+    isolation: isolate;
+  }
+
+  .card .imgwrap::after {
+    content: "";
+    position: absolute;
+    inset: -35% auto -35% -75%;
+    width: 42%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    transform: skewX(-18deg);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,255,255,.34),
+      transparent
+    );
+  }
+
+  .card:hover .imgwrap::after {
+    opacity: 1;
+    animation: sqImageShine .85s ease forwards;
+  }
+
+  @keyframes sqImageShine {
+    0% { left: -75%; }
+    100% { left: 140%; }
+  }
+
+  .card .imgwrap img {
+    transition:
+      transform .65s var(--sq-motion-ease),
+      filter .45s ease;
+    backface-visibility: hidden;
+  }
+
+  .card:hover .imgwrap img {
+    transform: scale(1.075);
+    filter: saturate(1.04);
+  }
+
+  /* Category tiles get a subtle lift and icon movement */
+  .cat-card .ic {
+    transition:
+      transform .45s var(--sq-motion-ease),
+      box-shadow .45s ease;
+  }
+
+  .cat-card:hover .ic {
+    transform: translateY(-4px) rotate(-5deg) scale(1.045);
+    box-shadow: 0 10px 24px rgba(70,80,27,.24);
+  }
+
+  /* Section headings receive a restrained watchmaker-style accent */
+  .section-head h2::after {
+    content: "";
+    display: block;
+    width: 38px;
+    height: 3px;
+    margin: 12px auto 0;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--blush, #BDCE75), var(--blush-deep, #46501B));
+    transition: width .35s var(--sq-motion-ease);
+  }
+
+  .section-head:hover h2::after {
+    width: 64px;
+  }
+
+  /* Smooth, tactile button feedback without changing click behaviour */
+  .add-btn,
+  .btn-primary,
+  .cart-btn,
+  .hs-next-circle,
+  .deals-fab,
+  .floating-cart-btn {
+    transition:
+      transform .22s var(--sq-motion-ease),
+      box-shadow .22s ease,
+      filter .22s ease;
+  }
+
+  .add-btn:hover,
+  .btn-primary:hover,
+  .cart-btn:hover,
+  .hs-next-circle:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.035);
+  }
+
+  .add-btn:active,
+  .btn-primary:active,
+  .cart-btn:active,
+  .hs-next-circle:active {
+    transform: scale(.97);
+  }
+
+  /* Gallery image: subtle premium zoom on pointer hover */
+  .pdp-gallery-main img {
+    transition: transform .7s var(--sq-motion-ease);
+  }
+
+  .pdp-gallery-main:hover img {
+    transform: scale(1.025);
+  }
+
+  /* Gentle highlight for product detail price and delivery information */
+  .pdp-price,
+  .getit {
+    transition: transform .25s ease;
+  }
+
+  .getit:hover {
+    transform: translateX(2px);
+  }
+
+  /* Keyboard focus remains clearly visible */
+  .card:focus-within,
+  .cat-card:focus-visible,
+  button:focus-visible,
+  a:focus-visible {
+    outline-offset: 3px;
+  }
+
+  /* Respect accessibility preferences and avoid motion on small screens
+     that request reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    .wm-ready .wm-scroll-reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+      will-change: auto !important;
+    }
+
+    .hero-full .hs-slide.active {
+      animation: none !important;
+    }
+
+    .card:hover .imgwrap::after {
+      animation: none !important;
+    }
+
+    .card .imgwrap img,
+    .cat-card .ic,
+    .pdp-gallery-main img,
+    .getit {
+      transition: none !important;
+    }
+  }
+
 </style>
-<link rel="stylesheet" href="luxe.css">
 </head>
 <body class="notranslate">
 
 <div id="introScreen">
-  <div class="lx-curtain l"></div><div class="lx-curtain r"></div>
-  <div class="intro-inner lx-intro-inner">
-    <svg class="lx-intro-dial" viewBox="0 0 200 200" aria-hidden="true">
-      <defs><linearGradient id="lxIntroGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E6BC"/><stop offset=".5" stop-color="#C9A961"/><stop offset="1" stop-color="#8F7234"/></linearGradient></defs>
-      <circle class="ring" cx="100" cy="100" r="94"/>
-      <circle class="ring2" cx="100" cy="100" r="70"/>
-      <line class="tk big" x1="100.00" y1="14.00" x2="100.00" y2="24.00" style="animation-delay:0.30s"/><line class="tk" x1="108.99" y1="14.47" x2="108.47" y2="19.44" style="animation-delay:0.32s"/><line class="tk" x1="117.88" y1="15.88" x2="116.84" y2="20.77" style="animation-delay:0.33s"/><line class="tk" x1="126.58" y1="18.21" x2="125.03" y2="22.96" style="animation-delay:0.35s"/><line class="tk" x1="134.98" y1="21.44" x2="132.95" y2="26.00" style="animation-delay:0.36s"/><line class="tk big" x1="143.00" y1="25.52" x2="138.00" y2="34.18" style="animation-delay:0.38s"/><line class="tk" x1="150.55" y1="30.42" x2="147.61" y2="34.47" style="animation-delay:0.40s"/><line class="tk" x1="157.55" y1="36.09" x2="154.20" y2="39.81" style="animation-delay:0.41s"/><line class="tk" x1="163.91" y1="42.45" x2="160.19" y2="45.80" style="animation-delay:0.43s"/><line class="tk" x1="169.58" y1="49.45" x2="165.53" y2="52.39" style="animation-delay:0.44s"/><line class="tk big" x1="174.48" y1="57.00" x2="165.82" y2="62.00" style="animation-delay:0.46s"/><line class="tk" x1="178.56" y1="65.02" x2="174.00" y2="67.05" style="animation-delay:0.48s"/><line class="tk" x1="181.79" y1="73.42" x2="177.04" y2="74.97" style="animation-delay:0.49s"/><line class="tk" x1="184.12" y1="82.12" x2="179.23" y2="83.16" style="animation-delay:0.51s"/><line class="tk" x1="185.53" y1="91.01" x2="180.56" y2="91.53" style="animation-delay:0.52s"/><line class="tk big" x1="186.00" y1="100.00" x2="176.00" y2="100.00" style="animation-delay:0.54s"/><line class="tk" x1="185.53" y1="108.99" x2="180.56" y2="108.47" style="animation-delay:0.56s"/><line class="tk" x1="184.12" y1="117.88" x2="179.23" y2="116.84" style="animation-delay:0.57s"/><line class="tk" x1="181.79" y1="126.58" x2="177.04" y2="125.03" style="animation-delay:0.59s"/><line class="tk" x1="178.56" y1="134.98" x2="174.00" y2="132.95" style="animation-delay:0.60s"/><line class="tk big" x1="174.48" y1="143.00" x2="165.82" y2="138.00" style="animation-delay:0.62s"/><line class="tk" x1="169.58" y1="150.55" x2="165.53" y2="147.61" style="animation-delay:0.64s"/><line class="tk" x1="163.91" y1="157.55" x2="160.19" y2="154.20" style="animation-delay:0.65s"/><line class="tk" x1="157.55" y1="163.91" x2="154.20" y2="160.19" style="animation-delay:0.67s"/><line class="tk" x1="150.55" y1="169.58" x2="147.61" y2="165.53" style="animation-delay:0.68s"/><line class="tk big" x1="143.00" y1="174.48" x2="138.00" y2="165.82" style="animation-delay:0.70s"/><line class="tk" x1="134.98" y1="178.56" x2="132.95" y2="174.00" style="animation-delay:0.72s"/><line class="tk" x1="126.58" y1="181.79" x2="125.03" y2="177.04" style="animation-delay:0.73s"/><line class="tk" x1="117.88" y1="184.12" x2="116.84" y2="179.23" style="animation-delay:0.75s"/><line class="tk" x1="108.99" y1="185.53" x2="108.47" y2="180.56" style="animation-delay:0.76s"/><line class="tk big" x1="100.00" y1="186.00" x2="100.00" y2="176.00" style="animation-delay:0.78s"/><line class="tk" x1="91.01" y1="185.53" x2="91.53" y2="180.56" style="animation-delay:0.80s"/><line class="tk" x1="82.12" y1="184.12" x2="83.16" y2="179.23" style="animation-delay:0.81s"/><line class="tk" x1="73.42" y1="181.79" x2="74.97" y2="177.04" style="animation-delay:0.83s"/><line class="tk" x1="65.02" y1="178.56" x2="67.05" y2="174.00" style="animation-delay:0.84s"/><line class="tk big" x1="57.00" y1="174.48" x2="62.00" y2="165.82" style="animation-delay:0.86s"/><line class="tk" x1="49.45" y1="169.58" x2="52.39" y2="165.53" style="animation-delay:0.88s"/><line class="tk" x1="42.45" y1="163.91" x2="45.80" y2="160.19" style="animation-delay:0.89s"/><line class="tk" x1="36.09" y1="157.55" x2="39.81" y2="154.20" style="animation-delay:0.91s"/><line class="tk" x1="30.42" y1="150.55" x2="34.47" y2="147.61" style="animation-delay:0.92s"/><line class="tk big" x1="25.52" y1="143.00" x2="34.18" y2="138.00" style="animation-delay:0.94s"/><line class="tk" x1="21.44" y1="134.98" x2="26.00" y2="132.95" style="animation-delay:0.96s"/><line class="tk" x1="18.21" y1="126.58" x2="22.96" y2="125.03" style="animation-delay:0.97s"/><line class="tk" x1="15.88" y1="117.88" x2="20.77" y2="116.84" style="animation-delay:0.99s"/><line class="tk" x1="14.47" y1="108.99" x2="19.44" y2="108.47" style="animation-delay:1.00s"/><line class="tk big" x1="14.00" y1="100.00" x2="24.00" y2="100.00" style="animation-delay:1.02s"/><line class="tk" x1="14.47" y1="91.01" x2="19.44" y2="91.53" style="animation-delay:1.04s"/><line class="tk" x1="15.88" y1="82.12" x2="20.77" y2="83.16" style="animation-delay:1.05s"/><line class="tk" x1="18.21" y1="73.42" x2="22.96" y2="74.97" style="animation-delay:1.07s"/><line class="tk" x1="21.44" y1="65.02" x2="26.00" y2="67.05" style="animation-delay:1.08s"/><line class="tk big" x1="25.52" y1="57.00" x2="34.18" y2="62.00" style="animation-delay:1.10s"/><line class="tk" x1="30.42" y1="49.45" x2="34.47" y2="52.39" style="animation-delay:1.12s"/><line class="tk" x1="36.09" y1="42.45" x2="39.81" y2="45.80" style="animation-delay:1.13s"/><line class="tk" x1="42.45" y1="36.09" x2="45.80" y2="39.81" style="animation-delay:1.15s"/><line class="tk" x1="49.45" y1="30.42" x2="52.39" y2="34.47" style="animation-delay:1.16s"/><line class="tk big" x1="57.00" y1="25.52" x2="62.00" y2="34.18" style="animation-delay:1.18s"/><line class="tk" x1="65.02" y1="21.44" x2="67.05" y2="26.00" style="animation-delay:1.20s"/><line class="tk" x1="73.42" y1="18.21" x2="74.97" y2="22.96" style="animation-delay:1.21s"/><line class="tk" x1="82.12" y1="15.88" x2="83.16" y2="20.77" style="animation-delay:1.23s"/><line class="tk" x1="91.01" y1="14.47" x2="91.53" y2="19.44" style="animation-delay:1.24s"/>
-      <text x="100" y="72" text-anchor="middle">SOUQIFY</text>
-      <line class="hand sh" x1="100" y1="112" x2="100" y2="22"/>
-      <line class="hand mh" x1="100" y1="100" x2="100" y2="30"/>
-      <line class="hand hh" x1="100" y1="100" x2="100" y2="52"/>
-      <circle class="pin" cx="100" cy="100" r="4"/>
-    </svg>
-    <div class="lx-intro-logo brand-full-logo" role="img" aria-label="Souqify-bh: Shop More. Pay Less."></div>
-    <div class="lx-intro-bar"><i></i></div>
+  <div class="intro-inner">
+    <div class="intro-logo-full brand-full-logo" role="img" aria-label="Souqify-bh: Shop More. Pay Less."></div>
   </div>
 </div>
 
@@ -1767,37 +1946,6 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
 
 <div class="top-cat-strip" id="topCatStrip"></div>
 
-<section class="lx-hero" id="lxHero" aria-labelledby="lxTitle">
-  <canvas id="lxDust" aria-hidden="true"></canvas>
-  <div class="lx-hero-inner">
-    <div class="lx-hero-copy">
-      <span class="lx-eyebrow"><i></i><span data-i18n="lxEyebrow">Shop More. Pay Less.</span></span>
-      <h1 class="lx-title" id="lxTitle">
-        <span class="lx-line"><span data-i18n="lxT1">Time,</span></span>
-        <span class="lx-line"><span><span data-i18n="lxT2">well</span> <em data-i18n="lxT3">spent.</em></span></span>
-      </h1>
-      <p class="lx-sub" data-i18n="lxSub">Curated watches and gadgets, delivered across Bahrain. Cash on delivery on every order.</p>
-      <div class="lx-cta">
-        <button type="button" class="lx-btn lx-btn-gold" onclick="lxShopWatches()"><span data-i18n="lxCtaWatches">Shop watches</span><span class="ar">&rarr;</span></button>
-        <button type="button" class="lx-btn lx-btn-ghost" onclick="openAllProductsPage()"><span data-i18n="lxCtaAll">Explore all</span><span class="ar">&rarr;</span></button>
-      </div>
-      <div class="lx-meta">
-        <span><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v.1M18 14.5v.1"/></svg><span data-i18n="trustCod">Cash on delivery</span></span>
-        <span><svg viewBox="0 0 24 24"><path d="M2 6.5h11v9H2zM13 9.5h4.6L21 12.8v2.7h-8"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg><span data-i18n="trustFreeDelivery">Free delivery all over Bahrain</span></span>
-        <span><svg viewBox="0 0 24 24"><path d="M3 12.5V4h8.5l9 9-8.5 8.5z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg><span data-i18n="trustBhd">Priced in BHD</span></span>
-      </div>
-    </div>
-    <div class="lx-hero-watch">
-      <div class="lx-watch-stage">
-        <div class="lx-watch-halo"></div>
-        <div class="lx-orbit"></div><div class="lx-orbit o2"></div>
-        <div class="lx-watch-float" id="lxWatch"></div>
-      </div>
-    </div>
-  </div>
-  <div class="lx-scroll-cue" aria-hidden="true"><span data-i18n="lxScroll">Scroll</span><i></i></div>
-</section>
-
 <section class="hero-banner" id="heroBanner">
   <div class="hero-full reveal" id="heroCard">
     <img class="hs-slide active" id="heroImage" data-slide="0" src="https://res.cloudinary.com/bib9sqiz/image/upload/v1787120685/ChatGPT_Image_Aug_19_2026_09_22_03_AM.png" alt="Featured gadget" fetchpriority="high" onclick="hsSlideClick(0)">
@@ -1868,8 +2016,6 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
   <div class="rail-scroll rail-bleed reveal-stagger" id="bestsellersRail"></div>
 </section>
 
-<div class="lx-marquee" aria-hidden="true"><div class="lx-marquee-track"><span><span class="w" data-i18n="lxM1">Souqify</span><b>&#10022;</b><span class="w f" data-i18n="lxM2">Precision</span><b>&#10022;</b><span class="w" data-i18n="lxM3">Elegance</span><b>&#10022;</b><span class="w f" data-i18n="lxM4">Time</span><b>&#10022;</b></span><span><span class="w" data-i18n="lxM1">Souqify</span><b>&#10022;</b><span class="w f" data-i18n="lxM2">Precision</span><b>&#10022;</b><span class="w" data-i18n="lxM3">Elegance</span><b>&#10022;</b><span class="w f" data-i18n="lxM4">Time</span><b>&#10022;</b></span></div></div>
-
 <section class="section" id="categories">
   <div class="wrap">
     <div class="section-head reveal">
@@ -1883,15 +2029,6 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
   <button class="explore-all-btn" onclick="openAllProductsPage()">Explore All Products <span class="arrow">→</span></button>
 </div>
 
-<section class="lx-pillars" aria-label="Why shop with Souqify-bh">
-  <div class="lx-pillars-grid reveal-stagger">
-    <div class="lx-pillar"><svg viewBox="0 0 54 54"><g class="coin"><circle cx="27" cy="27" r="19"/><circle cx="27" cy="27" r="14.5" stroke-dasharray="2 3"/><path d="M27 19v16M22.5 23.5c0-2 2.2-3 4.5-3s4.5 1 4.5 3-2 3-4.5 3-4.5 1-4.5 3 2.2 3 4.5 3 4.5-1 4.5-3"/></g></svg><h3 data-i18n="trustCod">Cash on delivery</h3><p data-i18n="lxP1p">Pay when your order arrives at your door.</p></div>
-    <div class="lx-pillar"><svg viewBox="0 0 54 54"><g class="van"><path d="M6 14h25v22H6zM31 21h10l7 8v7H31"/><circle cx="15" cy="39" r="4"/><circle cx="40" cy="39" r="4"/></g></svg><h3 data-i18n="lxP2h">Free delivery</h3><p data-i18n="lxP2p">Fast, free delivery all over Bahrain.</p></div>
-    <a class="lx-pillar" href="return-refund-policy.html"><svg viewBox="0 0 54 54"><path d="M43 20a17 17 0 00-30-4M11 34a17 17 0 0030 4"/><path d="M13 8v9h9M41 46v-9h-9"/><path class="tick" d="M20 27l5 5 10-11"/></svg><h3 data-i18n="lxP3h">Returns &amp; refunds</h3><p data-i18n="lxP3p">A clear, fair policy you can read any time.</p></a>
-    <a class="lx-pillar" id="lxWaPillar" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 54 54"><path d="M27 7C16 7 8 15 8 25c0 4 1.4 7.6 3.8 10.6L9 46l10.8-2.6A19 19 0 0027 45c11 0 19-8 19-18S38 7 27 7z"/><path d="M19 24h.1M27 24h.1M35 24h.1" stroke-width="3"/></svg><h3 data-i18n="lxP4h">WhatsApp support</h3><p data-i18n="lxP4p">Questions about an order? Message us directly.</p></a>
-  </div>
-</section>
-
 <a class="deals-home-banner reveal" href="deals.html">
   <div class="dhb-text">
     <span class="dhb-eyebrow">🔥 <span data-i18n="dealsBannerEyebrow">Hot deals</span></span>
@@ -1900,8 +2037,6 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
   </div>
   <span class="dhb-cta" data-i18n="dealsBannerCta">Shop deals →</span>
 </a>
-
-<div class="lx-orn" aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="12"/><circle cx="17" cy="17" r="3"/><path d="M17 3v4M17 27v4M3 17h4M27 17h4M7.1 7.1l2.8 2.8M24.1 24.1l2.8 2.8M7.1 26.9l2.8-2.8M24.1 9.9l2.8-2.8"/></svg></div>
 
 <section class="section" id="reviews">
   <div class="wrap">
@@ -1953,7 +2088,6 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
       </div>
       <span class="foot-reg">AIN ZAHARA GENERAL TRADING W.L.L</span>
       <p style="font-size:13px;color:#b8b3b3;line-height:1.6;max-width:260px;" data-i18n="footerTagline">Shop More. Pay Less.</p>
-      <div class="lx-clock"><i></i><div><small data-i18n="lxClock">Bahrain time</small><br><b id="lxClockTime">--:--:--</b></div></div>
     </div>
     <div><h4 data-i18n="footerShop">Shop</h4><a href="javascript:void(0)" onclick="openAllProductsPage()" data-i18n="footerAllProducts">All products</a><a href="deals.html" data-i18n="footerDeals">Deals</a><a href="#categories" data-i18n="navCategories">Categories</a><a href="#reviews" data-i18n="navReviews">Reviews</a><a href="about-us.html" data-i18n="footerAboutUs">About us</a></div>
     <div><h4 data-i18n="footerSupport">Support</h4><a id="waFooterLink" href="#" target="_blank" data-i18n="footerWhatsapp">WhatsApp us</a><a href="delivery-policy.html" data-i18n="footerDeliveryPolicy">Delivery policy</a><a href="return-refund-policy.html" data-i18n="footerReturns">Returns &amp; refunds</a></div>
@@ -2511,7 +2645,7 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
         <div class="pdp-stars" id="pdpStars"></div>
         <p class="pdp-short-desc" id="pdpShortDesc"></p>
         <div class="pdp-price" id="pdpPrice"></div>
-        <div class="pdp-getit" id="pdpGetIt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><span class="getit-lbl"></span> <span class="getit-val"></span></span></div>
+        <div class="pdp-getit" id="pdpGetIt"><img class="getit-icon" src="./assets/express-delivery.png" alt="Express Delivery"><span><span class="getit-lbl"></span> <span class="getit-val"></span></span></div>
         <div class="pdp-free-delivery" id="pdpFreeDelivery"><span class="van">🚚</span> <span data-i18n="freeDeliveryBadge">Free Delivery in Bahrain</span></div>
         <div class="pdp-stock" id="pdpStock"></div>
         <div class="pdp-pre-note" id="pdpPreNote"></div>
@@ -3909,7 +4043,7 @@ const I18N = {
     offerFreeWord:'FREE', offerOffWord:'OFF', offerBundleReward:'any {n} for {p} BHD', offerUnlocked:'✓ Unlocked', offerBuyN:'Buy {n}', offerScopeAll:'All products',
     offerUnlockedTitle:'🎉 Offer unlocked!', offerUnlockedSub:'You save {amt} BHD', offerUnlockedSubGeneric:'Your discount is applied.',
     promoInvalid:'This code is not valid.', promoNetworkError:'Could not reach the server. Please try again.',
-    lxEyebrow:'Shop More. Pay Less.', lxT1:'Time,', lxT2:'well', lxT3:'spent.', lxSub:'Curated watches and gadgets, delivered across Bahrain. Cash on delivery on every order.', lxCtaWatches:'Shop watches', lxCtaAll:'Explore all', lxScroll:'Scroll', lxM1:'Souqify', lxM2:'Precision', lxM3:'Elegance', lxM4:'Time', lxP1p:'Pay when your order arrives at your door.', lxP2h:'Free delivery', lxP2p:'Fast, free delivery all over Bahrain.', lxP3h:'Returns & refunds', lxP3p:'A clear, fair policy you can read any time.', lxP4h:'WhatsApp support', lxP4p:'Questions about an order? Message us directly.', lxClock:'Bahrain time', lxView:'View', trustCod:'Cash on delivery', trustBenefitpay:'BenefitPay accepted', trustBhd:'Priced in BHD', trustFreeDelivery:'Free delivery all over Bahrain', trustSecure:'Secure checkout',
+    trustCod:'Cash on delivery', trustBenefitpay:'BenefitPay accepted', trustBhd:'Priced in BHD', trustFreeDelivery:'Free delivery all over Bahrain', trustSecure:'Secure checkout',
     addBtn:'Add', trustBahrain:'Bahrain based website', trustFreeFast:'Free & fast delivery', getItBy:'Get it by', valueTag:'VALUE', valuePicksTitle:'Value Picks', limitedDeals:'Limited Deals', freeDeliveryBadge:'Free Delivery in Bahrain', codBadge:'Cash on Delivery', chipAll:'All', catGeneral:'General',
     navPreorder:'Pre-order', preorderTitle:'Pre-order', preorderBadge:'Pre-order', preorderBtn:'Pre-order', preorderNow:'Pre-order now', preorderEstDelivery:'Est. delivery',
     preorderIntro:"Order these items before they arrive. We'll deliver as soon as they're in stock. Pay cash on delivery.", preorderEmpty:'No pre-order items right now. Check back soon!',
@@ -4005,7 +4139,7 @@ const I18N = {
     offerFreeWord:'مجاناً', offerOffWord:'خصم', offerBundleReward:'أي {n} بسعر {p} د.ب', offerUnlocked:'✓ تم التفعيل', offerBuyN:'اشترِ {n}', offerScopeAll:'جميع المنتجات',
     offerUnlockedTitle:'🎉 تم تفعيل العرض!', offerUnlockedSub:'وفّرت {amt} د.ب', offerUnlockedSubGeneric:'تم تطبيق خصمك.',
     promoInvalid:'هذا الرمز غير صالح.', promoNetworkError:'تعذر الوصول إلى الخادم. يرجى المحاولة مرة أخرى.',
-    lxEyebrow:'تسوّق أكثر. ادفع أقل.', lxT1:'وقتٌ', lxT2:'يُنفَق', lxT3:'بذكاء.', lxSub:'ساعات وأجهزة مختارة بعناية، نوصّلها لك داخل البحرين. الدفع عند الاستلام لكل الطلبات.', lxCtaWatches:'تسوّق الساعات', lxCtaAll:'استكشف الكل', lxScroll:'مرّر', lxM1:'سوقيفاي', lxM2:'الدقة', lxM3:'الأناقة', lxM4:'الوقت', lxP1p:'ادفع عند وصول طلبك إلى باب منزلك.', lxP2h:'توصيل مجاني', lxP2p:'توصيل سريع ومجاني لجميع مناطق البحرين.', lxP3h:'الإرجاع والاسترداد', lxP3p:'سياسة واضحة وعادلة يمكنك الاطلاع عليها في أي وقت.', lxP4h:'دعم واتساب', lxP4p:'لديك سؤال عن طلبك؟ راسلنا مباشرة.', lxClock:'توقيت البحرين', lxView:'عرض', trustCod:'الدفع عند الاستلام', trustBenefitpay:'يقبل BenefitPay', trustBhd:'الأسعار بالدينار البحريني', trustFreeDelivery:'توصيل مجاني لجميع مناطق البحرين', trustSecure:'دفع آمن',
+    trustCod:'الدفع عند الاستلام', trustBenefitpay:'يقبل BenefitPay', trustBhd:'الأسعار بالدينار البحريني', trustFreeDelivery:'توصيل مجاني لجميع مناطق البحرين', trustSecure:'دفع آمن',
     addBtn:'أضف', trustBahrain:'موقع بحريني', trustFreeFast:'توصيل مجاني وسريع', getItBy:'احصل عليه بحلول', valueTag:'قيمة', valuePicksTitle:'اختيارات القيمة', limitedDeals:'عروض محدودة', freeDeliveryBadge:'توصيل مجاني في البحرين', codBadge:'الدفع عند الاستلام', chipAll:'الكل', catGeneral:'عام',
     navPreorder:'طلب مسبق', preorderTitle:'طلب مسبق', preorderBadge:'طلب مسبق', preorderBtn:'اطلب مسبقاً', preorderNow:'اطلب مسبقاً الآن', preorderEstDelivery:'التوصيل المتوقع',
     preorderIntro:'اطلب هذه المنتجات قبل وصولها وسنوصلها لك فور توفرها. الدفع نقداً عند الاستلام.', preorderEmpty:'لا توجد منتجات للطلب المسبق حالياً. تابعنا قريباً!',
@@ -4215,14 +4349,28 @@ function bahrainNow_(){
 }
 function getItByDateStr_(){
   const n = bahrainNow_();
-  const d = new Date(Date.UTC(n.y, n.m - 1, n.d + (n.h < GETIT_CUTOFF_HOUR ? 1 : 2)));
+
+  // Before 6 PM Bahrain time: tomorrow by 8 PM.
+  if(n.h < GETIT_CUTOFF_HOUR){
+    return currentLang === 'ar' ? 'غدًا بحلول الساعة 8 مساءً' : 'Tomorrow by 8 PM';
+  }
+
+  // From 6 PM onwards: day after tomorrow.
+  const d = new Date(Date.UTC(n.y, n.m - 1, n.d + 2));
   if(currentLang === 'ar'){
     try{ return new Intl.DateTimeFormat('ar-BH-u-nu-latn', { day:'numeric', month:'short', timeZone:'UTC' }).format(d); }catch(e){}
   }
   return d.getUTCDate() + ' ' + GETIT_MONTHS_EN[d.getUTCMonth()];
 }
+function getItByLabel_(){
+  const val = getItByDateStr_();
+  // Use "Get it" for the English tomorrow estimate; keep existing translations otherwise.
+  return currentLang !== 'ar' && val === 'Tomorrow by 8 PM'
+    ? 'Get it'
+    : T('getItBy');
+}
 function getItByHtml_(){
-  return `<div class="getit"><span class="getit-lbl">${T('getItBy')}</span> <span class="getit-val">${getItByDateStr_()}</span></div>`;
+  return `<div class="getit"><img class="getit-icon" src="./assets/express-delivery.png" alt="Express Delivery"><span class="getit-lbl">${getItByLabel_()}</span> <span class="getit-val">${getItByDateStr_()}</span></div>`;
 }
 /* ================= Pre-order helpers ================= */
 // A pre-order product's estimated delivery is EITHER a fixed date set by the
@@ -4262,7 +4410,7 @@ function catalogCategories_(){
   return [...new Set(PRODUCTS.filter(p => !p.preorder).map(p => p.category).filter(Boolean))];
 }
 function refreshGetItBy(){
-  const lbl = T('getItBy'), val = getItByDateStr_();
+  const lbl = getItByLabel_(), val = getItByDateStr_();
   document.querySelectorAll('.getit-lbl').forEach(el => { if(el.textContent !== lbl) el.textContent = lbl; });
   document.querySelectorAll('.getit-val').forEach(el => { if(el.textContent !== val) el.textContent = val; });
 }
@@ -5026,6 +5174,10 @@ function updateDealsFabVisibility(){
   const acctOpen = document.getElementById('ordersOverlay').classList.contains('show');
   if(nav) nav.style.display = pdpOpen ? 'none' : '';
   if(btn) btn.style.display = (pdpOpen || acctOpen) ? 'none' : '';
+
+  // The mobile body padding normally makes room for the fixed bottom nav.
+  // Remove that reserved space while the product detail page is displayed.
+  document.body.classList.toggle('pdp-open', pdpOpen);
 }
 
 function cardBadgesHtml(p, opts){
@@ -7888,7 +8040,7 @@ document.addEventListener('click', (e) => {
   const dismiss = () => { intro.classList.add('hide'); sessionStorage.setItem('gm_intro_seen','1'); maybeShowLangPopup(); };
   if(seen){ intro.classList.add('hide'); maybeShowLangPopup(); }
   else{
-    setTimeout(dismiss, 2800);
+    setTimeout(dismiss, 1900);
     intro.addEventListener('click', dismiss);
   }
 })();
@@ -8225,6 +8377,124 @@ loadMediaLibrary();
 startPdpPromoRotation();
 observeReveal();
 </script>
-<script src="luxe.js"></script>
+
+
+<script>
+/* =========================================================
+   SOUQIFY LUXURY WATCH MOTION INITIALIZER
+   Presentation-only: does not alter product, cart, checkout,
+   account, language, inventory, or admin functionality.
+========================================================= */
+(function initSouqifyLuxuryMotion() {
+  const root = document.documentElement;
+
+  if (window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  root.classList.add('wm-ready');
+
+  const motionSelector = [
+    '.section-head',
+    '.cat-card',
+    '.card',
+    '.testi-card',
+    '.newsletter',
+    '.pdp-grid',
+    '.pdp-gallery-main',
+    '.pdp-info',
+    '.value365-rail > *',
+    '.rail-scroll > *',
+    '.sfy-grid > *',
+    '.testi-grid > *'
+  ].join(',');
+
+  let motionObserver = null;
+
+  function observeMotionElements(scope) {
+    const base = scope || document;
+    const items = [];
+
+    if (base.nodeType === 1 && base.matches && base.matches(motionSelector)) {
+      items.push(base);
+    }
+
+    if (base.querySelectorAll) {
+      items.push(...base.querySelectorAll(motionSelector));
+    }
+
+    items.forEach((el, index) => {
+      if (el.dataset.wmMotionBound === '1') return;
+
+      el.dataset.wmMotionBound = '1';
+      el.classList.add('wm-scroll-reveal');
+
+      const siblings = el.parentElement
+        ? Array.from(el.parentElement.children).filter(node =>
+            node.matches && node.matches(motionSelector))
+        : [];
+
+      const position = Math.max(0, siblings.indexOf(el));
+      el.style.setProperty('--wm-delay', Math.min(position % 6, 5) * 65 + 'ms');
+
+      if (motionObserver) {
+        motionObserver.observe(el);
+      } else {
+        el.classList.add('wm-visible');
+      }
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    motionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('wm-visible');
+        motionObserver.unobserve(entry.target);
+      });
+    }, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -35px 0px'
+    });
+  }
+
+  function scanPage() {
+    observeMotionElements(document);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scanPage, { once: true });
+  } else {
+    scanPage();
+  }
+
+  /* Observe product cards/sections added later by existing shop scripts */
+  if ('MutationObserver' in window && document.body) {
+    const contentObserver = new MutationObserver((records) => {
+      records.forEach(record => {
+        record.addedNodes.forEach(node => {
+          if (node.nodeType === 1) observeMotionElements(node);
+        });
+      });
+    });
+
+    contentObserver.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  /* Re-check content when product detail overlays or account panels open */
+  document.addEventListener('click', (event) => {
+    if (event.target.closest(
+      '.card, .cat-card, .pdp-related, .section-head, .nav-link, .bottom-nav'
+    )) {
+      requestAnimationFrame(scanPage);
+    }
+  }, { passive: true });
+})();
+</script>
+
 </body>
 </html>
