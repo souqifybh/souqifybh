@@ -2452,7 +2452,7 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
         <div class="pdp-stars" id="pdpStars"></div>
         <p class="pdp-short-desc" id="pdpShortDesc"></p>
         <div class="pdp-price" id="pdpPrice"></div>
-        <div class="pdp-getit" id="pdpGetIt"><img class="getit-icon" src="${GETIT_EXPRESS_LOGO}" alt="Express Delivery"><span><span class="getit-lbl"></span> <span class="getit-val"></span></span></div>
+        <div class="pdp-getit" id="pdpGetIt"><img class="getit-icon" src="./assets/express-delivery.png" alt="Express Delivery"><span><span class="getit-lbl"></span> <span class="getit-val"></span></span></div>
         <div class="pdp-free-delivery" id="pdpFreeDelivery"><span class="van">🚚</span> <span data-i18n="freeDeliveryBadge">Free Delivery in Bahrain</span></div>
         <div class="pdp-stock" id="pdpStock"></div>
         <div class="pdp-pre-note" id="pdpPreNote"></div>
@@ -4139,12 +4139,11 @@ function normalizeProduct(p){
 
 /* ================= "Get it by" delivery date =================
    Uses Bahrain time (Asia/Bahrain) no matter where the visitor's phone is set:
-   before 6 PM -> Tomorrow by 8 PM, 6 PM or later -> the day after tomorrow.
+   before 6 PM -> tomorrow, 6 PM or later -> the day after tomorrow.
    Every element with .getit-lbl / .getit-val is refreshed on load, every
    minute, when the tab becomes visible again, and when the language changes. */
 const GETIT_CUTOFF_HOUR = 18;
 const GETIT_MONTHS_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const GETIT_EXPRESS_LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAmVBMVEX///8AAAD8/Pz+/v4Pd65ckLwAdK33+ftUVFT5+fkUFBTz8/OYmJgLCwvs7OxmZmZ6enpLS0va2tqfn5/Nzc1aWloxMTGzs7Pl5eVCQkLHx8caGhqNjY03NzfU1NQ9PT0mJiaDg4NwcHC9vb2np6demb9Mkbwgfa+FuNJnpcZEiLSLtMx4psJpnL1qn7ubwNesxdizztyeuctBe4p+AAAL3UlEQVR4nO0cCXubuBJQts/cGIPBGGN8JN3m2Hb3//+4NzM6kGMk23ST9nvP068JQhppmHuEguMgMM9nzggwjwGM9XDwfG/0/gU803IOIHkSj/kmmhDY+MJIk2egiSMaaTIsx9dTRBnwkW74Z+k19eiPPIJn6OAs4LOamElPzIyPbHxgkoLnmUj2DTIXDOaPasTmo0z8AH2y4hmmNeoTUSLQmJkmGMXlMD65UWdIzw0MZpfxmEV2Yg6TmZj5ZMWzsWBAs9JkBLPGWMGshu/GTZjbpof2xaax4OrpPxXtDne4wx3ucIc73OF6sJV+NjAnvj8PtlzfimcqWy4Ax7Kmzb4x9bUyEPCMpZSNIh/AEaWjeZRnrGcvleam8tm+HImFUYlhHGap+z0bnpkmK5qorhgvzk00mbo4lnGfwVi1s5MNg3OaPObI0txY3ltqbGasOM18olWZuUATeLKAH1/5QklvxDPbnXWfQamK2MWwEW6c3VTSW9A8xkyPqqsvWcPYKKMBSTyDatj9k9n6rnGH6KEuDhqbeyKafXdCTf65fvwjtxkml+b/GyU9w5D0sVsmt0HSHKMsLcsyzaJjk/xqckD76sVsGbgDxMtZlPi/kiS/SokQSZC8KA+/jCyv2pyQosPmF5F1WNHygaBpnkWLY1UdF23aY3tVfD5JSSZEhkStZ4c6VC7RT+poBXd3H5mCj0HXD2q0ierzAUXrurOR+x8I1aDaQRSOj6l3bpx/HklsMdC0l9yoNQeV8OuudD9PsVpJk+seld6sqmHAruW/vcj9LF4dFU19M9yNSnXpb4/ysuk/R68OA026cDpXeSavGETZlQaV+1ehVjStO/1+WIyH47ydts51wZ2ndGGpdLy6hCGomqbslzPIIZlvFU3IAc+uMZBrJx6rb444zLvwio0A8mOeLNWKpi0uVa2tVDEvmRcT9mR8/6oaQQxipXIG3PDabW2Tvud0pqMDttLcWGPp72HVu8FCZQQpHwRUJR9wBMC0FaBV9MOOQKpyk1xQ7uTml77mjYQLRwBMHaNHAGpF00pSi2WqeUfm5g7e49V5og3x6jqR2xrnRwB2Ks2s5DMBm3Z9IGEtfvHOuQvXsejql9kRfWoONzez5WqZZkdid+NKNAB3Do6Nckc3464kj7bU3DfjRwD8lcwze+E3sfB3lpJ9QwraoY5TOFqXWt/2IBKM1Ww1X4P7xWdbuDq0xyVlafgDg1XUq66FOALgnBSmjcp9S+l6kFcnNC3nNDWIoaN2tDih90DcFqvSQpqe4jP062BAqMTogarzIwALlY/vNS2odTx31hDRIXNmeDEP9yfdm3B10oaA2evNJbXW2Y5+LxtXNEkavQqpA01+qR54oRFVcdao8VskvRPCy8MekFYYlGuauFpCe4kDuw3yo/Jwzq3EnsViMlBI6KX1MurA65HAFg46c3DyncyUdvyGxk/APyZEwtFJsJX6ivoSxcNpiOjxiNFzicy5i1cyaXO3tUKOzomqVeUCXqrY9y7nJmmyFm3ypRu420xIuZFhEjwvocbQzgbqq1NGD0QlRdd1qF/bhDeLrhiJaYehxEMu1R35xpA0Wx+nNHdZkx5KaVcuN5RYtDOSc3TCaFKlVEVweuDSthOAdhQPRA2Mgcl3GcL+oDiCqxeSQoqTfqCMl9ArUhkkDVhK6Fkbiopk33C6uKK7ZWPMFHeDkWjp3eAnSIcAGD1u7O6wgZ5vjVMWJQ5ck2M8NEWzC4iH4WyYFVjEpLHO6EGYXHPejBDE2a1AM4NKoyngLOFWT6qR6AYPAxdzrYm6VK9Vn0uP0QZCIHti1qIXfel4VqZ0JeCKmZCwWs2RBzm/Q9Bjo9N3ZIAIlUyjvrsRuFi9m6wrFzFAmEO9P2maiAp44lIvUYiUYQExw3k2WagS5ZW+5qyQSgIogUuVBg1YiLAmFgojzmuh/l40fy+eM/GhX1glTjIjl+DhE680W/UHgTnCFy23m+W2jLpQBLp0sViiTFDYu9HlklI+FaeSls7Gcoud5BNAk2+4n07wTjokTjw33WXkgxyPZtNIRrUOCiI2pmC1kYJGwVHJzaniQg6EKpHmzcdMcCH5BLBfCcqLd+Lm8grJp6UO2VasEYWTY32a4yhkMP7eCEcUEhv1WgBEHqpmOabqjeITB3KBPFaECQc/l9JH9Q86CjJaOUrLYoLIuGvA1WJggUAPKEIho+bcfGLuZcL0RJo61O927UgPafhmzmFVlfKR6P6C1swG4ZKtUX1PJrrnUWgt0OcxLQCeFBM3N+BKvN9lXNFHXVXo6iQJTdB9nxvwfK+WYu2lbUmg1CGSbAdTiE7m3J/kOUfdM45GY4dSFx1WKOJkI1rxO+yaOpZCmBJaxeGErL5pT6Y86v79KMVmo0kEV0UESaErZ+8h4/oYzUW7HAKl18JN4T/wcpa1cx0VHF+TrtbA8bLlilik8x6bOz0on7iGRnsokY/44RkIGxl6dA0Y2iOYvKfuii4fDC3JT5r0bESZIM1XqWwsS2RfvJFX19Q+ucfk+xFPdHHwQoUqf3sDnhnOjgBkA59c7s/bFGBHxVCeCtjXaTrjz5KXaQv/S5IYdEVFKQZVDV1lUeiwfZo2fIKyuPLEgXYEINFo6pFe9Ds9tNClqzCXgZg3WH55DmTkO0TCKIn2WCjFPraibIHkas/VuKSYeuEIAN/V4BU2D5aRplQUWoCoPttz24D1tjzTO2ISQtXzbhMs/A0XNbB55oDHmVE+l+9juNqv0W01lKc0PFW1HwFg748A+Cdug7xP4S4hOOXktDJl/Hu8IiHMNssDNsG88zUyLKbI5/AsOidvuk2g4lknWHuhs7AeAVC7P+pV/u7EpxABi2CNiRm4owa3+LixsyUuj5zyoTrvkL8tRc4typ8HOoZZtENRAjIOmDk/qp0c8xGAoVoXWyThPu7Xa1XP8B1yYD9qA/i4CgN5tADwfO7tUc+3S3CxFS7H0FWSiHDMgcFVD8zfESkwIoNqkMi95QiAE2LJ0xVF0zQHAEzlqQpGlkMifsiFZ41RmjOcn+FGMkTfJga9rygkin2DYIftvm1LUnSn7hXvLdZ31Ykoj0GQobwEGYergFOeZxjg9hw7oqwGSuMATashDdiW5Ww+bBJwf4/E7W1rOVcfAXAKiAiMkqNN0mLKTX4yk1kGy0jFwef2BZcWyPnAwGsyzAXnuPHC66KKW94Foq7bO614cpSiC1gp/pfyCnW/oxsxl3O9dUVZ7ZPcMl7AkDuZuN1+DguclN78hSBCsdmPxs6fGlUlcURugCkkpoD8cUPaIzjKHHdmzgJuBczA4zW+hCzA2GPctwviLZKCe3ruEcWKfv+ANoAGgYUr7tq5bUOFnO+KELo52SL5KQj5xp87y4c3NmKDCqE5CL+fk1E6WkRYcBNAYlB+6E7+rdddfoRwJFkVEYe2ycVVVDdtxFOJNorIrVWyKz9E1FW00QLkWcOtz363e4c73OEOd/i/hluOANwM006a3nYE4CbA0mzKUdMbjwDcOLk/7Uiud9UBYPM7ecv5ecvJ8MlHADz9CICxOLS+y//QIwDmv/Pnx/NNk5v/ZIBZ9lbMXwFgwxEAcxEontj4pwbmcwnmP7jHHagLyzGLYkijNH8FwIBm/XrAz38FgJm/AmCzO3qVPy4k+3IjRwDGqTLctxq1+S8GrltumiOf+CcD157qnxZczCeFLqD9Rkfa73CHO9zhDne4wx0+DyZ/BWBisnbVoIlfAZhU0ssEcvJf89vwvIl48giAd+mdvGHqiR/2u/EIwOgcptLc+5mvAJhLRnEEwPaBvktfAbCV9KYJmYUJZ0cARgfZPtBnrDgnfwVgMCnaLTB+BcAwN0idpGfcCjLiWb8CIJb7z28Izh+/IThfdHj48luA83ACj09fHj4HYJ0zYvidhwcg6utX1fz65zd++4H//DiSnl+enx5f3+DfX0+Pb6/Pz89PL/Dj9a/XZyTq6/fXtx/P8O/l6e37t8cf314e315e/vzx/fkDyfry9vfj19fH19d/vr8+vbx8/wNIe/3n9e+Xf5Co/wIT/LSoAq0l0gAAAABJRU5ErkJggg==';
 function bahrainNow_(){
   try{
     const parts = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Bahrain', year:'numeric', month:'numeric', day:'numeric', hour:'numeric', hourCycle:'h23' }).formatToParts(new Date());
@@ -4158,12 +4157,12 @@ function bahrainNow_(){
 function getItByDateStr_(){
   const n = bahrainNow_();
 
-  // Before 6 PM Bahrain time: delivery tomorrow by 8 PM.
+  // Before 6 PM Bahrain time: tomorrow by 8 PM.
   if(n.h < GETIT_CUTOFF_HOUR){
     return currentLang === 'ar' ? 'غدًا بحلول الساعة 8 مساءً' : 'Tomorrow by 8 PM';
   }
 
-  // From 6 PM onwards: show the date for the day after tomorrow.
+  // From 6 PM onwards: day after tomorrow.
   const d = new Date(Date.UTC(n.y, n.m - 1, n.d + 2));
   if(currentLang === 'ar'){
     try{ return new Intl.DateTimeFormat('ar-BH-u-nu-latn', { day:'numeric', month:'short', timeZone:'UTC' }).format(d); }catch(e){}
@@ -4171,7 +4170,7 @@ function getItByDateStr_(){
   return d.getUTCDate() + ' ' + GETIT_MONTHS_EN[d.getUTCMonth()];
 }
 function getItByHtml_(){
-  return `<div class="getit"><img class="getit-icon" src="${GETIT_EXPRESS_LOGO}" alt="Express Delivery"><span class="getit-lbl">${T('getItBy')}</span> <span class="getit-val">${getItByDateStr_()}</span></div>`;
+  return `<div class="getit"><img class="getit-icon" src="./assets/express-delivery.png" alt="Express Delivery"><span class="getit-lbl">${T('getItBy')}</span> <span class="getit-val">${getItByDateStr_()}</span></div>`;
 }
 /* ================= Pre-order helpers ================= */
 // A pre-order product's estimated delivery is EITHER a fixed date set by the
