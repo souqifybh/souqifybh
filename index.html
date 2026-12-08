@@ -1620,6 +1620,196 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
   .offer-nudge-box .on-add{animation:none;}
   .offer-nudge-box .on-add::after{display:none;}
   .offer-nudge-box .on-add .on-plus{animation:none;font-size:15px;}
+
+
+  /* =========================================================
+     SOUQIFY LUXURY WATCH MOTION PACK
+     Presentation-only enhancements. No ecommerce logic changed.
+  ========================================================= */
+
+  :root {
+    --sq-motion-ease: cubic-bezier(.2,.75,.25,1);
+  }
+
+  /* Gentle section and card entrance while scrolling */
+  .wm-ready .wm-scroll-reveal {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition:
+      opacity .65s var(--sq-motion-ease),
+      transform .65s var(--sq-motion-ease);
+    transition-delay: var(--wm-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .wm-ready .wm-scroll-reveal.wm-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* A refined cinematic drift on the active homepage hero image */
+  .hero-full .hs-slide.active {
+    animation: sqHeroDrift 9s ease-in-out both;
+  }
+
+  @keyframes sqHeroDrift {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.035); }
+  }
+
+  /* Premium watch/product image interaction */
+  .card .imgwrap {
+    isolation: isolate;
+  }
+
+  .card .imgwrap::after {
+    content: "";
+    position: absolute;
+    inset: -35% auto -35% -75%;
+    width: 42%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    transform: skewX(-18deg);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,255,255,.34),
+      transparent
+    );
+  }
+
+  .card:hover .imgwrap::after {
+    opacity: 1;
+    animation: sqImageShine .85s ease forwards;
+  }
+
+  @keyframes sqImageShine {
+    0% { left: -75%; }
+    100% { left: 140%; }
+  }
+
+  .card .imgwrap img {
+    transition:
+      transform .65s var(--sq-motion-ease),
+      filter .45s ease;
+    backface-visibility: hidden;
+  }
+
+  .card:hover .imgwrap img {
+    transform: scale(1.075);
+    filter: saturate(1.04);
+  }
+
+  /* Category tiles get a subtle lift and icon movement */
+  .cat-card .ic {
+    transition:
+      transform .45s var(--sq-motion-ease),
+      box-shadow .45s ease;
+  }
+
+  .cat-card:hover .ic {
+    transform: translateY(-4px) rotate(-5deg) scale(1.045);
+    box-shadow: 0 10px 24px rgba(70,80,27,.24);
+  }
+
+  /* Section headings receive a restrained watchmaker-style accent */
+  .section-head h2::after {
+    content: "";
+    display: block;
+    width: 38px;
+    height: 3px;
+    margin: 12px auto 0;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--blush, #BDCE75), var(--blush-deep, #46501B));
+    transition: width .35s var(--sq-motion-ease);
+  }
+
+  .section-head:hover h2::after {
+    width: 64px;
+  }
+
+  /* Smooth, tactile button feedback without changing click behaviour */
+  .add-btn,
+  .btn-primary,
+  .cart-btn,
+  .hs-next-circle,
+  .deals-fab,
+  .floating-cart-btn {
+    transition:
+      transform .22s var(--sq-motion-ease),
+      box-shadow .22s ease,
+      filter .22s ease;
+  }
+
+  .add-btn:hover,
+  .btn-primary:hover,
+  .cart-btn:hover,
+  .hs-next-circle:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.035);
+  }
+
+  .add-btn:active,
+  .btn-primary:active,
+  .cart-btn:active,
+  .hs-next-circle:active {
+    transform: scale(.97);
+  }
+
+  /* Gallery image: subtle premium zoom on pointer hover */
+  .pdp-gallery-main img {
+    transition: transform .7s var(--sq-motion-ease);
+  }
+
+  .pdp-gallery-main:hover img {
+    transform: scale(1.025);
+  }
+
+  /* Gentle highlight for product detail price and delivery information */
+  .pdp-price,
+  .getit {
+    transition: transform .25s ease;
+  }
+
+  .getit:hover {
+    transform: translateX(2px);
+  }
+
+  /* Keyboard focus remains clearly visible */
+  .card:focus-within,
+  .cat-card:focus-visible,
+  button:focus-visible,
+  a:focus-visible {
+    outline-offset: 3px;
+  }
+
+  /* Respect accessibility preferences and avoid motion on small screens
+     that request reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    .wm-ready .wm-scroll-reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+      will-change: auto !important;
+    }
+
+    .hero-full .hs-slide.active {
+      animation: none !important;
+    }
+
+    .card:hover .imgwrap::after {
+      animation: none !important;
+    }
+
+    .card .imgwrap img,
+    .cat-card .ic,
+    .pdp-gallery-main img,
+    .getit {
+      transition: none !important;
+    }
+  }
+
 </style>
 </head>
 <body class="notranslate">
@@ -8187,5 +8377,124 @@ loadMediaLibrary();
 startPdpPromoRotation();
 observeReveal();
 </script>
+
+
+<script>
+/* =========================================================
+   SOUQIFY LUXURY WATCH MOTION INITIALIZER
+   Presentation-only: does not alter product, cart, checkout,
+   account, language, inventory, or admin functionality.
+========================================================= */
+(function initSouqifyLuxuryMotion() {
+  const root = document.documentElement;
+
+  if (window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  root.classList.add('wm-ready');
+
+  const motionSelector = [
+    '.section-head',
+    '.cat-card',
+    '.card',
+    '.testi-card',
+    '.newsletter',
+    '.pdp-grid',
+    '.pdp-gallery-main',
+    '.pdp-info',
+    '.value365-rail > *',
+    '.rail-scroll > *',
+    '.sfy-grid > *',
+    '.testi-grid > *'
+  ].join(',');
+
+  let motionObserver = null;
+
+  function observeMotionElements(scope) {
+    const base = scope || document;
+    const items = [];
+
+    if (base.nodeType === 1 && base.matches && base.matches(motionSelector)) {
+      items.push(base);
+    }
+
+    if (base.querySelectorAll) {
+      items.push(...base.querySelectorAll(motionSelector));
+    }
+
+    items.forEach((el, index) => {
+      if (el.dataset.wmMotionBound === '1') return;
+
+      el.dataset.wmMotionBound = '1';
+      el.classList.add('wm-scroll-reveal');
+
+      const siblings = el.parentElement
+        ? Array.from(el.parentElement.children).filter(node =>
+            node.matches && node.matches(motionSelector))
+        : [];
+
+      const position = Math.max(0, siblings.indexOf(el));
+      el.style.setProperty('--wm-delay', Math.min(position % 6, 5) * 65 + 'ms');
+
+      if (motionObserver) {
+        motionObserver.observe(el);
+      } else {
+        el.classList.add('wm-visible');
+      }
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    motionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('wm-visible');
+        motionObserver.unobserve(entry.target);
+      });
+    }, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -35px 0px'
+    });
+  }
+
+  function scanPage() {
+    observeMotionElements(document);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scanPage, { once: true });
+  } else {
+    scanPage();
+  }
+
+  /* Observe product cards/sections added later by existing shop scripts */
+  if ('MutationObserver' in window && document.body) {
+    const contentObserver = new MutationObserver((records) => {
+      records.forEach(record => {
+        record.addedNodes.forEach(node => {
+          if (node.nodeType === 1) observeMotionElements(node);
+        });
+      });
+    });
+
+    contentObserver.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  /* Re-check content when product detail overlays or account panels open */
+  document.addEventListener('click', (event) => {
+    if (event.target.closest(
+      '.card, .cat-card, .pdp-related, .section-head, .nav-link, .bottom-nav'
+    )) {
+      requestAnimationFrame(scanPage);
+    }
+  }, { passive: true });
+})();
+</script>
+
 </body>
 </html>
