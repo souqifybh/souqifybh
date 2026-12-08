@@ -262,20 +262,24 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
   }
   #introScreen.hide{opacity:0; visibility:hidden; pointer-events:none;}
   .intro-inner{text-align:center;padding:0 32px;}
-  .intro-logo-full{
-    width:min(52vw,200px); aspect-ratio:560/424; margin:0 auto;
-    opacity:0; transform:translateY(-24px) scale(0.7);
-    animation:introDrop .7s var(--ease) .15s forwards;
-  }
-  @keyframes introDrop{
-    0%{opacity:0;transform:translateY(-24px) scale(0.7);}
-    60%{opacity:1;transform:translateY(4px) scale(1.05);}
-    100%{opacity:1;transform:translateY(0) scale(1);}
-  }
-  @media (prefers-reduced-motion: reduce){
-    .intro-logo-full{animation:none;opacity:1;transform:none;}
-    #introScreen{transition:none;}
-  }
+  /* Watch-inspired opening: the existing Souqify logo remains the centrepiece. */
+  .intro-watch-stage{position:relative;width:min(72vw,310px);aspect-ratio:1;margin:0 auto 15px;display:grid;place-items:center;isolation:isolate;}
+  .intro-watch-stage:before,.intro-watch-stage:after{content:"";position:absolute;left:50%;width:34%;height:27%;transform:translateX(-50%);border:1px solid rgba(174,145,65,.55);background:linear-gradient(110deg,#68723d,#a7b66a 48%,#566032);z-index:-2;box-shadow:0 8px 24px rgba(57,65,33,.12);}
+  .intro-watch-stage:before{top:-1%;border-radius:24px 24px 10px 10px;clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);}
+  .intro-watch-stage:after{bottom:-1%;border-radius:10px 10px 24px 24px;clip-path:polygon(0 0,100% 0,84% 100%,16% 100%);}
+  .intro-watch-bezel{position:absolute;inset:12%;border:2px solid #a88b43;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fffef7 0%,#f4f0df 58%,#e6e0c9 100%);box-shadow:0 0 0 7px rgba(126,143,76,.12),0 0 0 10px rgba(168,139,67,.28),0 18px 45px rgba(38,46,22,.16);z-index:-1;animation:introWatchReveal 1s cubic-bezier(.2,.8,.2,1) both;}
+  .intro-watch-bezel:before{content:"";position:absolute;inset:7%;border:1px dashed rgba(168,139,67,.42);border-radius:50%;}
+  .intro-watch-hand{position:absolute;left:50%;top:50%;width:2px;height:34%;border-radius:2px;background:#68733f;transform-origin:50% 100%;animation:introHandSpin 2.2s cubic-bezier(.2,.7,.2,1) both;}
+  .intro-watch-hand:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#b18d3c;left:50%;top:100%;transform:translate(-50%,-50%);}
+  .intro-watch-crown{position:absolute;right:3.5%;top:48%;width:10px;height:22px;border-radius:4px;background:linear-gradient(90deg,#80682f,#d2b66c,#8d7335);box-shadow:0 0 0 2px rgba(168,139,67,.16);animation:introCrownPulse 1.8s ease-in-out infinite;}
+  .intro-logo-full{width:min(39vw,165px);aspect-ratio:560/424;margin:0 auto;opacity:0;transform:translateY(10px) scale(.78);animation:introLogoReveal .75s cubic-bezier(.2,.8,.2,1) .55s forwards;filter:drop-shadow(0 2px 2px rgba(55,60,35,.08));}
+  .intro-tagline{font:600 10px 'Inter',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#7d8750;opacity:0;animation:introTagline .6s ease 1.05s forwards;}
+  @keyframes introWatchReveal{from{opacity:0;transform:scale(.58) rotate(-28deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+  @keyframes introHandSpin{from{transform:translate(-50%,-100%) rotate(-140deg)}to{transform:translate(-50%,-100%) rotate(220deg)}}
+  @keyframes introLogoReveal{0%{opacity:0;transform:translateY(10px) scale(.78)}70%{opacity:1;transform:translateY(-3px) scale(1.04)}100%{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes introTagline{to{opacity:1;letter-spacing:.2em}}
+  @keyframes introCrownPulse{50%{filter:brightness(1.25);transform:scale(1.08)}}
+  @media (prefers-reduced-motion: reduce){.intro-logo-full,.intro-watch-bezel,.intro-watch-hand,.intro-tagline,.intro-watch-crown{animation:none;opacity:1;transform:none;}#introScreen{transition:none;}}
 
   header{
     position:sticky; top:0; z-index:200;
@@ -1810,13 +1814,103 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
     }
   }
 
+
+/* =========================================================
+   SOUQIFY | Bahrain Chronograph Hero — additive homepage module
+   Uses the existing olive palette and leaves the legacy slider intact.
+   ========================================================= */
+.sq-chrono-hero{
+  --sq-olive:var(--blush,#BDCE75);
+  --sq-deep:var(--blush-deep,#46501B);
+  position:relative;isolation:isolate;overflow:hidden;
+  width:min(1180px,calc(100% - 40px));margin:24px auto 26px;
+  min-height:440px;border-radius:26px;
+  color:#f8f7ed;
+  background:
+    radial-gradient(ellipse at 76% 48%,rgba(189,206,117,.19),transparent 38%),
+    radial-gradient(ellipse at 12% 110%,rgba(189,206,117,.12),transparent 42%),
+    linear-gradient(118deg,#171b0c 0%,#293016 50%,#11150a 100%);
+  box-shadow:0 22px 60px rgba(24,29,10,.19);
+}
+.sq-chrono-hero:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.23;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:48px 48px;mask-image:linear-gradient(90deg,transparent,#000 50%,#000);
+}
+.sq-chrono-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.sq-chrono-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:22px;min-height:440px;padding:48px clamp(26px,5vw,70px)}
+.sq-chrono-copy{max-width:540px;position:relative;z-index:2}
+.sq-chrono-kicker{display:inline-flex;align-items:center;gap:9px;color:#d7dfaa;font-size:11px;font-weight:800;letter-spacing:.19em;text-transform:uppercase;margin-bottom:20px}
+.sq-chrono-kicker:before{content:"";width:24px;height:1px;background:#c5d28b;box-shadow:0 0 12px #c5d28b}
+.sq-chrono-title{font-family:'Sora',sans-serif;font-size:clamp(34px,4.4vw,58px);font-weight:700;letter-spacing:-.055em;line-height:1.04;margin:0 0 17px;color:#fff;opacity:0;transform:translateY(22px);animation:sqChronoTitleIn .85s cubic-bezier(.2,.7,.2,1) .18s forwards}
+.sq-chrono-title em{font-style:normal;color:#c8d58e}
+.sq-chrono-sub{max-width:420px;color:rgba(246,246,230,.73);font-size:14px;line-height:1.8;margin:0 0 25px;opacity:0;animation:sqChronoFade .7s ease .55s forwards}
+.sq-chrono-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;opacity:0;animation:sqChronoFade .7s ease .72s forwards}
+.sq-chrono-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 21px;border-radius:999px;background:#c6d38a;color:#1c220d;font-size:12px;font-weight:800;letter-spacing:.025em;transition:transform .22s ease,box-shadow .22s ease}
+.sq-chrono-cta:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(198,211,138,.22)}
+.sq-chrono-link{color:#f3f1df;font-size:12px;font-weight:700;padding:12px 6px;border-bottom:1px solid rgba(243,241,223,.38)}
+.sq-chrono-live{display:flex;align-items:center;gap:9px;margin-top:27px;color:rgba(241,241,220,.65);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.sq-chrono-live i{width:7px;height:7px;border-radius:50%;background:#c8d58e;box-shadow:0 0 0 4px rgba(200,213,142,.12);animation:sqLivePulse 1.8s ease-out infinite}
+.sq-chrono-time{font-variant-numeric:tabular-nums;color:#f4f2df;font-size:12px;letter-spacing:.13em;font-weight:700}
+.sq-chrono-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:370px;perspective:1000px}
+.sq-chrono-halo{position:absolute;width:min(35vw,360px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(194,207,132,.17),rgba(194,207,132,.045) 48%,transparent 70%);filter:blur(5px)}
+.sq-watch-tilt{position:relative;width:min(100%,360px);aspect-ratio:1;transform-style:preserve-3d;transition:transform .16s ease-out;filter:drop-shadow(0 28px 25px rgba(0,0,0,.42))}
+.sq-watch-svg{display:block;width:100%;height:100%;overflow:visible}
+.sq-watch-hand{transform-origin:180px 180px}
+.sq-watch-hour{stroke:#f5f0d7;stroke-width:5.5;stroke-linecap:round}
+.sq-watch-minute{stroke:#e4e8c5;stroke-width:3.2;stroke-linecap:round}
+.sq-watch-second{stroke:#d6b56c;stroke-width:1.5;stroke-linecap:round}
+.sq-watch-subhand{stroke:#d8c28c;stroke-width:1.7;stroke-linecap:round;transform-origin:center}
+.sq-watch-crown{cursor:pointer;outline:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
+.sq-watch-crown:focus-visible{stroke:#fff;stroke-width:3}
+.sq-watch-crown-hit{fill:transparent;cursor:pointer}
+.sq-crown-hint{position:absolute;right:2%;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;color:#e1d4a8;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;writing-mode:vertical-rl}
+.sq-crown-hint:before{content:"";height:25px;width:1px;background:linear-gradient(transparent,#d5bc7d)}
+.sq-chrono-foot{position:absolute;bottom:22px;left:clamp(26px,5vw,70px);right:clamp(26px,5vw,70px);display:flex;justify-content:space-between;align-items:center;color:rgba(243,242,222,.4);font-size:9px;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
+.sq-chrono-foot b{color:rgba(219,224,185,.72);font-weight:700}
+@keyframes sqChronoTitleIn{to{opacity:1;transform:translateY(0)}}
+@keyframes sqChronoFade{to{opacity:1}}
+@keyframes sqLivePulse{50%{box-shadow:0 0 0 7px rgba(200,213,142,0)}}
+@media(max-width:760px){
+  .sq-chrono-hero{width:calc(100% - 24px);margin:14px auto 20px;border-radius:21px}
+  .sq-chrono-inner{grid-template-columns:1fr;gap:0;padding:34px 24px 52px;min-height:0}
+  .sq-chrono-copy{text-align:center;margin:auto}
+  .sq-chrono-kicker{margin-bottom:13px}
+  .sq-chrono-title{font-size:clamp(34px,9vw,48px);margin-bottom:12px}
+  .sq-chrono-sub{font-size:12.5px;margin:0 auto 19px;max-width:360px}
+  .sq-chrono-actions{justify-content:center}
+  .sq-chrono-live{justify-content:center;margin-top:18px}
+  .sq-chrono-stage{min-height:270px;margin-top:0}
+  .sq-watch-tilt{width:min(72vw,290px)}
+  .sq-chrono-halo{width:min(70vw,280px)}
+  .sq-crown-hint{right:1%;font-size:8px}
+  .sq-chrono-foot{bottom:14px;left:20px;right:20px;font-size:8px}
+}
+@media(max-width:390px){
+  .sq-chrono-inner{padding:28px 17px 48px}
+  .sq-chrono-stage{min-height:235px}
+  .sq-watch-tilt{width:min(74vw,250px)}
+  .sq-chrono-title{font-size:33px}
+  .sq-chrono-cta{min-height:43px;padding:0 17px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sq-chrono-title,.sq-chrono-sub,.sq-chrono-actions{opacity:1;transform:none;animation:none}
+  .sq-chrono-live i{animation:none}
+  .sq-watch-tilt{transition:none}
+}
+
 </style>
 </head>
 <body class="notranslate">
 
-<div id="introScreen">
+<div id="introScreen" aria-label="Souqify watch collection loading">
   <div class="intro-inner">
-    <div class="intro-logo-full brand-full-logo" role="img" aria-label="Souqify-bh: Shop More. Pay Less."></div>
+    <div class="intro-watch-stage" aria-hidden="true">
+      <div class="intro-watch-bezel"><span class="intro-watch-hand"></span></div>
+      <span class="intro-watch-crown"></span>
+      <div class="intro-logo-full brand-full-logo" role="img" aria-label="Souqify-bh: Shop More. Pay Less."></div>
+    </div>
+    <div class="intro-tagline">TIMELESS STYLE · EVERYDAY VALUE</div>
   </div>
 </div>
 
@@ -1945,6 +2039,72 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
 </div>
 
 <div class="top-cat-strip" id="topCatStrip"></div>
+
+
+<section class="sq-chrono-hero" id="sqChronographHero" aria-label="Souqify live Bahrain chronograph showcase">
+  <canvas class="sq-chrono-dust" id="sqChronoDust" aria-hidden="true"></canvas>
+  <div class="sq-chrono-inner">
+    <div class="sq-chrono-copy">
+      <div class="sq-chrono-kicker">TIME, REFINED · SOUQIFY</div>
+      <h1 class="sq-chrono-title">Every second.<br><em>A statement.</em></h1>
+      <p class="sq-chrono-sub">Discover watches that define your style. Precision-inspired design, timeless details and a little luxury for every moment.</p>
+      <div class="sq-chrono-actions">
+        <a class="sq-chrono-cta" href="#suggestedSection">EXPLORE THE COLLECTION <span aria-hidden="true">↗</span></a>
+        <a class="sq-chrono-link" href="#heroBanner">Discover Souqify</a>
+      </div>
+      <div class="sq-chrono-live"><i aria-hidden="true"></i><span>Live Bahrain time</span><span class="sq-chrono-time" id="sqBahrainDigital">--:--:--</span><span>AST · UTC+3</span></div>
+    </div>
+    <div class="sq-chrono-stage">
+      <div class="sq-chrono-halo" aria-hidden="true"></div>
+      <div class="sq-watch-tilt" id="sqWatchTilt">
+        <svg class="sq-watch-svg" viewBox="0 0 360 360" role="img" aria-label="Interactive luxury chronograph watch showing current Bahrain time">
+          <defs>
+            <linearGradient id="sqStrap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#202515"/><stop offset=".48" stop-color="#66703b"/><stop offset="1" stop-color="#1b200f"/></linearGradient>
+            <linearGradient id="sqSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2e6bd"/><stop offset=".22" stop-color="#9b8755"/><stop offset=".48" stop-color="#f6e7b6"/><stop offset=".72" stop-color="#74633d"/><stop offset="1" stop-color="#e6d39b"/></linearGradient>
+            <radialGradient id="sqDial" cx=".36" cy=".25" r=".8"><stop offset="0" stop-color="#3d4824"/><stop offset=".62" stop-color="#1d2512"/><stop offset="1" stop-color="#0b1008"/></radialGradient>
+            <filter id="sqGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <ellipse cx="180" cy="184" rx="96" ry="168" fill="url(#sqStrap)" stroke="#89915d" stroke-opacity=".35" stroke-width="2"/>
+          <path d="M126 30Q180 12 234 30L224 91H136Z" fill="url(#sqStrap)" stroke="#9b9c6c" stroke-opacity=".45"/>
+          <path d="M136 269H224L234 330Q180 348 126 330Z" fill="url(#sqStrap)" stroke="#9b9c6c" stroke-opacity=".45"/>
+          <g opacity=".55" stroke="#b4a477" stroke-width="2"><path d="M151 35L209 35M146 47L214 47M142 59L218 59M140 301L220 301M142 313L218 313M147 325L213 325"/></g>
+          <rect x="267" y="161" width="24" height="38" rx="7" fill="url(#sqSteel)" stroke="#e8d8a9" stroke-width="1.2"/>
+          <rect x="277" y="168" width="19" height="24" rx="5" fill="#8b7748" stroke="#e6d5a6" stroke-width="1"/>
+          <g class="sq-watch-crown" id="sqWatchCrown" role="button" tabindex="0" aria-label="Click crown to fast-forward the watch hands to current Bahrain time">
+            <rect class="sq-watch-crown-hit" x="270" y="155" width="45" height="50" rx="10"/>
+            <path d="M285 165V195M290 165V195M295 165V195" stroke="#5c4c2e" stroke-width="1.6"/>
+          </g>
+          <circle cx="180" cy="180" r="119" fill="#090d07" stroke="#5f5a3d" stroke-width="2"/>
+          <circle cx="180" cy="180" r="112" fill="url(#sqSteel)" stroke="#e4d5a7" stroke-width="2"/>
+          <circle cx="180" cy="180" r="104" fill="url(#sqDial)" stroke="#8b774b" stroke-width="1.4"/>
+          <circle cx="180" cy="180" r="96" fill="none" stroke="#d5c18b" stroke-opacity=".38" stroke-width=".8"/>
+          <g id="sqWatchTicks" stroke="#d8cda8" stroke-linecap="round"></g>
+          <g fill="#e8dfbf" font-family="Georgia,serif" font-size="12" text-anchor="middle">
+            <text x="180" y="98">12</text><text x="260" y="184">3</text><text x="180" y="270">6</text><text x="100" y="184">9</text>
+          </g>
+          <text x="180" y="130" text-anchor="middle" fill="#d5c38e" font-size="8" font-family="Arial,sans-serif" letter-spacing="2.1">SOUQIFY</text>
+          <text x="180" y="143" text-anchor="middle" fill="#aeb58a" font-size="5.5" font-family="Arial,sans-serif" letter-spacing="1.7">AUTOMATIC · CHRONOGRAPH</text>
+          <g opacity=".9" fill="none" stroke="#c5b17c" stroke-width="1.1">
+            <circle cx="145" cy="207" r="19"/><circle cx="215" cy="207" r="19"/><circle cx="180" cy="238" r="19"/>
+          </g>
+          <g stroke="#d8c28c" stroke-width="1.5" stroke-linecap="round">
+            <path id="sqSub1" d="M145 207L145 193"/><path id="sqSub2" d="M215 207L224 199"/><path id="sqSub3" d="M180 238L180 224"/>
+          </g>
+          <g id="sqWatchHands">
+            <line id="sqHourHand" class="sq-watch-hand sq-watch-hour" x1="180" y1="185" x2="180" y2="145"/>
+            <line id="sqMinuteHand" class="sq-watch-hand sq-watch-minute" x1="180" y1="185" x2="180" y2="119"/>
+            <line id="sqSecondHand" class="sq-watch-hand sq-watch-second" x1="180" y1="194" x2="180" y2="107"/>
+          </g>
+          <circle cx="180" cy="180" r="5.5" fill="url(#sqSteel)" stroke="#f5e7b8" stroke-width="1.2"/>
+          <circle cx="180" cy="180" r="1.8" fill="#8c713d"/>
+          <text x="180" y="294" text-anchor="middle" fill="#c5b17c" font-size="6.5" letter-spacing="1.8" font-family="Arial,sans-serif">BAHRAIN · GMT +3</text>
+        </svg>
+      </div>
+      <div class="sq-crown-hint">Tap crown · Sync time</div>
+    </div>
+  </div>
+  <div class="sq-chrono-foot"><span><b>DESIGNED FOR EVERY MOMENT</b></span><span>PRECISION IN MOTION · EST. BAHRAIN</span></div>
+</section>
 
 <section class="hero-banner" id="heroBanner">
   <div class="hero-full reveal" id="heroCard">
@@ -8040,7 +8200,7 @@ document.addEventListener('click', (e) => {
   const dismiss = () => { intro.classList.add('hide'); sessionStorage.setItem('gm_intro_seen','1'); maybeShowLangPopup(); };
   if(seen){ intro.classList.add('hide'); maybeShowLangPopup(); }
   else{
-    setTimeout(dismiss, 1900);
+    setTimeout(dismiss, 2600);
     intro.addEventListener('click', dismiss);
   }
 })();
@@ -8493,6 +8653,114 @@ observeReveal();
       requestAnimationFrame(scanPage);
     }
   }, { passive: true });
+})();
+</script>
+
+
+<script>
+/* Souqify interactive Bahrain chronograph hero */
+(function(){
+  const root=document.getElementById('sqChronographHero');
+  if(!root || root.dataset.ready) return;
+  root.dataset.ready='1';
+  const $=id=>document.getElementById(id);
+  const hour=$('sqHourHand'), minute=$('sqMinuteHand'), second=$('sqSecondHand');
+  const digital=$('sqBahrainDigital'), watch=$('sqWatchTilt'), crown=$('sqWatchCrown');
+  const reduceMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const zone='Asia/Bahrain';
+  const getTime=()=>{
+    const parts=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+    const v={}; parts.forEach(p=>{if(p.type!=='literal')v[p.type]=Number(p.value)});
+    return {h:v.hour%24,m:v.minute,s:v.second};
+  };
+  let displayed=getTime(), lastTick=performance.now(), racing=false, raceStart=0, raceFrom=0, raceTo=0, frame=0;
+  const total=t=>t.h*3600+t.m*60+t.s;
+  const setHand=(el,deg)=>{if(el)el.style.transform='rotate('+deg+'deg)'};
+  function render(t){
+    setHand(hour,(t.h%12)*30+t.m*.5);
+    setHand(minute,t.m*6+t.s*.1);
+    setHand(second,t.s*6);
+    if(digital){
+      const pad=n=>String(n).padStart(2,'0');
+      digital.textContent=pad(t.h)+':'+pad(t.m)+':'+pad(t.s);
+    }
+  }
+  function tick(now){
+    const real=getTime();
+    if(racing){
+      const p=Math.min(1,(now-raceStart)/1450);
+      const eased=1-Math.pow(1-p,3);
+      let value=raceFrom+(raceTo-raceFrom)*eased;
+      value=((value%86400)+86400)%86400;
+      displayed={h:Math.floor(value/3600),m:Math.floor(value%3600/60),s:Math.floor(value%60)};
+      if(p>=1){racing=false;displayed=real;}
+    }else if(now-lastTick>850){
+      displayed=real;lastTick=now;
+    }
+    render(displayed);
+    frame=requestAnimationFrame(tick);
+  }
+  function fastForward(){
+    if(racing) return;
+    const real=getTime();
+    raceFrom=total(displayed);
+    raceTo=total(real);
+    if(raceTo<=raceFrom) raceTo+=86400;
+    raceStart=performance.now();
+    racing=true;
+  }
+  if(crown){
+    crown.addEventListener('click',fastForward);
+    crown.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fastForward();}});
+  }
+  render(displayed);
+  if(!reduceMotion) frame=requestAnimationFrame(tick);
+  else {setInterval(()=>{displayed=getTime();render(displayed)},1000);}
+  if(watch && !reduceMotion && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    const stage=watch.parentElement;
+    stage.addEventListener('pointermove',e=>{
+      const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      watch.style.transform='rotateX('+(-y*12)+'deg) rotateY('+(x*15)+'deg) scale(1.015)';
+    });
+    stage.addEventListener('pointerleave',()=>watch.style.transform='rotateX(0deg) rotateY(0deg) scale(1)');
+  }
+  /* Draw a small, low-cost field of drifting gold particles. */
+  const canvas=$('sqChronoDust'),ctx=canvas&&canvas.getContext('2d');
+  if(canvas&&ctx&&!reduceMotion){
+    let w=0,h=0,dpr=1,particles=[];
+    const resize=()=>{
+      const r=root.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,1.5);w=r.width;h=r.height;
+      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+      particles=Array.from({length:Math.max(24,Math.min(64,Math.round(w/13)))},()=>({x:Math.random()*w,y:Math.random()*h,r:.5+Math.random()*1.5,v:.12+Math.random()*.35,a:.18+Math.random()*.48,phase:Math.random()*6.28}));
+    };
+    resize();window.addEventListener('resize',resize,{passive:true});
+    let dustFrame=0;
+    const draw=()=>{
+      ctx.clearRect(0,0,w,h);
+      particles.forEach(p=>{
+        p.y-=p.v;p.x+=Math.sin(p.phase+=.008)*.16;
+        if(p.y<-5){p.y=h+5;p.x=Math.random()*w;}
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle='rgba(220,194,126,'+p.a+')';ctx.shadowBlur=8;ctx.shadowColor='rgba(220,194,126,.35)';ctx.fill();
+      });
+      ctx.shadowBlur=0;dustFrame=requestAnimationFrame(draw);
+    };
+    dustFrame=requestAnimationFrame(draw);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(dustFrame)}else if(!dustFrame)dustFrame=requestAnimationFrame(draw)});
+  }
+  /* Generate precise minute/second indices around the dial. */
+  const ticks=$('sqWatchTicks');
+  if(ticks){
+    let out='';
+    for(let i=0;i<60;i++){
+      const a=i*Math.PI/30-Math.PI/2,major=i%5===0;
+      const r1=major?91:96,r2=major?101:100;
+      const x1=180+Math.cos(a)*r1,y1=180+Math.sin(a)*r1,x2=180+Math.cos(a)*r2,y2=180+Math.sin(a)*r2;
+      out+='<line x1="'+x1.toFixed(2)+'" y1="'+y1.toFixed(2)+'" x2="'+x2.toFixed(2)+'" y2="'+y2.toFixed(2)+'" stroke-width="'+(major?2:1)+'" opacity="'+(major?.9:.48)+'"/>';
+    }
+    ticks.innerHTML=out;
+  }
+  window.addEventListener('pagehide',()=>cancelAnimationFrame(frame),{once:true});
 })();
 </script>
 
