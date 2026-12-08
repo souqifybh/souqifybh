@@ -771,6 +771,9 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
   @media (max-width:760px){
     .bottom-nav{display:flex;}
     body{padding-bottom:34px;}
+    /* Remove the space reserved for the mobile bottom navigation
+       while the product detail page is open. */
+    body.pdp-open{padding-bottom:0!important;}
   }
 
   .trust-bar{background:linear-gradient(90deg,#333C14 0%,#46501B 50%,#333C14 100%);color:#F3FFD0;height:30px;display:flex;align-items:center;overflow:hidden;border-top:1px solid rgba(229,255,180,.18);border-bottom:1px solid rgba(0,0,0,.25);}
@@ -4169,8 +4172,15 @@ function getItByDateStr_(){
   }
   return d.getUTCDate() + ' ' + GETIT_MONTHS_EN[d.getUTCMonth()];
 }
+function getItByLabel_(){
+  const val = getItByDateStr_();
+  // Use "Get it" for the English tomorrow estimate; keep existing translations otherwise.
+  return currentLang !== 'ar' && val === 'Tomorrow by 8 PM'
+    ? 'Get it'
+    : T('getItBy');
+}
 function getItByHtml_(){
-  return `<div class="getit"><img class="getit-icon" src="./assets/express-delivery.png" alt="Express Delivery"><span class="getit-lbl">${T('getItBy')}</span> <span class="getit-val">${getItByDateStr_()}</span></div>`;
+  return `<div class="getit"><img class="getit-icon" src="./assets/express-delivery.png" alt="Express Delivery"><span class="getit-lbl">${getItByLabel_()}</span> <span class="getit-val">${getItByDateStr_()}</span></div>`;
 }
 /* ================= Pre-order helpers ================= */
 // A pre-order product's estimated delivery is EITHER a fixed date set by the
@@ -4210,7 +4220,7 @@ function catalogCategories_(){
   return [...new Set(PRODUCTS.filter(p => !p.preorder).map(p => p.category).filter(Boolean))];
 }
 function refreshGetItBy(){
-  const lbl = T('getItBy'), val = getItByDateStr_();
+  const lbl = getItByLabel_(), val = getItByDateStr_();
   document.querySelectorAll('.getit-lbl').forEach(el => { if(el.textContent !== lbl) el.textContent = lbl; });
   document.querySelectorAll('.getit-val').forEach(el => { if(el.textContent !== val) el.textContent = val; });
 }
@@ -4974,6 +4984,10 @@ function updateDealsFabVisibility(){
   const acctOpen = document.getElementById('ordersOverlay').classList.contains('show');
   if(nav) nav.style.display = pdpOpen ? 'none' : '';
   if(btn) btn.style.display = (pdpOpen || acctOpen) ? 'none' : '';
+
+  // The mobile body padding normally makes room for the fixed bottom nav.
+  // Remove that reserved space while the product detail page is displayed.
+  document.body.classList.toggle('pdp-open', pdpOpen);
 }
 
 function cardBadgesHtml(p, opts){
