@@ -791,6 +791,10 @@
           <label>Video link <span class="opt">(direct .mp4 link, e.g. from Cloudinary. A YouTube link also works. A 2:1 video, like 1920x960, fits perfectly.)</span></label>
           <input type="text" id="promoVideoUrl" placeholder="https://res.cloudinary.com/your-cloud/video/upload/…mp4" oninput="updatePromoVideoPreview()">
         </div>
+        <div class="row" style="margin-bottom:10px;">
+          <div class="field"><label>When customers tap the video, open this product <span class="opt">(optional)</span></label><select id="promoVideoProductId"><option value="">(none)</option></select></div>
+          <div class="field"><label>...or this category <span class="opt">(used if no product is chosen)</span></label><select id="promoVideoCategory"><option value="">(none)</option></select></div>
+        </div>
         <div id="promoVideoPreviewWrap" style="display:none;margin:4px 0 12px;max-width:420px;">
           <video id="promoVideoPreview" muted loop autoplay playsinline style="width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:12px;background:#111;"></video>
         </div>
@@ -1264,18 +1268,18 @@ function applyProducts(data){
   try{ renderBannerEditor(); renderPreorderProducts(); renderPreorderOrders(); }catch(e){ /* pre-order / banner UI not ready yet */ }
 }
 function buildHeroProductOptions(){
-  ['heroProductId','heroProductId2','heroProductId3'].forEach(id => {
+  ['heroProductId','heroProductId2','heroProductId3','promoVideoProductId'].forEach(id => {
     const sel = document.getElementById(id);
     if(!sel) return;
     const current = sel.value;
-    sel.innerHTML = '<option value="">(none, just a photo)</option>' + PRODUCTS.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+    sel.innerHTML = '<option value="">'+(id==='promoVideoProductId'?'(none)':'(none, just a photo)')+'</option>' + PRODUCTS.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
     sel.value = current;
   });
   buildHeroCategoryOptions();
 }
 function buildHeroCategoryOptions(){
   const cats = [...new Set(PRODUCTS.map(p => p.category).filter(Boolean))];
-  ['heroCategory','heroCategory2','heroCategory3'].forEach(id => {
+  ['heroCategory','heroCategory2','heroCategory3','promoVideoCategory'].forEach(id => {
     const sel = document.getElementById(id);
     if(!sel) return;
     const current = sel.value;
@@ -2376,6 +2380,9 @@ function applySettings(s){
     document.getElementById('announcementText').value = s.announcementText || '';
     document.getElementById('promoVideoUrl').value = s.promoVideoUrl || '';
     updatePromoVideoPreview();
+    buildHeroProductOptions();
+    document.getElementById('promoVideoProductId').value = s.promoVideoProductId || '';
+    document.getElementById('promoVideoCategory').value = s.promoVideoCategory || '';
     updateAnnouncementPreview();
     document.getElementById('referEarnActive').checked = !(s.referEarnActive === false || s.referEarnActive === 'FALSE');
     syncPill('referEarnActive','referEarnActivePill');
@@ -2541,7 +2548,7 @@ async function savePromoVideo(){
   if(url && !/^https?:\/\//i.test(url)){ msg.textContent = 'The link must start with https://'; return; }
   msg.textContent = 'Saving…';
   try{
-    await fetch(CONFIG.API_URL, { method:'POST', body: JSON.stringify({ action:'updateSettings', password: ADMIN_PASSWORD, settings:{ promoVideoUrl: url } }) });
+    await fetch(CONFIG.API_URL, { method:'POST', body: JSON.stringify({ action:'updateSettings', password: ADMIN_PASSWORD, settings:{ promoVideoUrl: url, promoVideoProductId: url ? document.getElementById('promoVideoProductId').value : '', promoVideoCategory: url ? document.getElementById('promoVideoCategory').value : '' } }) });
     msg.textContent = url ? '✓ Saved. The video is live on the site now.' : '✓ Removed. The video section is now hidden.';
   }catch(e){ msg.textContent = 'Could not save. Check your connection and try again.'; }
   setTimeout(() => msg.textContent = '', 4000);

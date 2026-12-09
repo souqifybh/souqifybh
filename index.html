@@ -2186,6 +2186,8 @@ body.pdp-open{padding-bottom:0!important}
   var home=document.getElementById('sqChronographHero');
   if(home){
     home.innerHTML=window.sqTowerHeroMarkup('H',{cta:true});
+    home.style.cursor='pointer';
+    home.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a'); if(a) e.preventDefault(); if(window.sqGoWatches) window.sqGoWatches(); });
     sync(true);
     setTimeout(function(){ document.documentElement.classList.add('sq-tw-live'); },80);
     if(!reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
@@ -2200,9 +2202,6 @@ body.pdp-open{padding-bottom:0!important}
 
 </script>
 
-<!-- Looping promo video (shown only when a link is saved in admin) -->
-<section class="sq-video-home" id="homeVideoSection" style="display:none;"></section>
-
 <section class="section section-tight" id="suggestedSection" style="padding-top:32px;padding-bottom:28px;">
   <div class="wrap">
     <div class="section-head reveal" style="margin-bottom:16px;">
@@ -2211,6 +2210,9 @@ body.pdp-open{padding-bottom:0!important}
     <div class="sfy-grid reveal-stagger" id="suggestedGrid"></div>
   </div>
 </section>
+
+<!-- Looping promo video (between Suggested for you and Featured this week; hidden when no link is saved in admin) -->
+<section class="sq-video-home" id="homeVideoSection" style="display:none;"></section>
 
 <section class="section section-tight" id="featuredSection" style="display:none;">
   <div class="wrap">
@@ -8414,7 +8416,21 @@ function applyReferEarnSettings(settings){
 
 
 /* ================= Promo video + Riffa tower banners inside product lists ================= */
-let PROMO_VIDEO_URL = '';
+let PROMO_VIDEO_URL = '', PROMO_VIDEO_PRODUCT = '', PROMO_VIDEO_CATEGORY = '';
+function sqVideoClick_(){
+  if(PROMO_VIDEO_PRODUCT){ openProduct(PROMO_VIDEO_PRODUCT); return; }
+  if(PROMO_VIDEO_CATEGORY){ goToCategory(PROMO_VIDEO_CATEGORY); }
+}
+function sqGoWatches(){
+  let cat = '';
+  try{ cat = (catalogCategories_().find(c => /watch/i.test(c))) || ''; }catch(e){}
+  goToCategory(cat || 'Watches');
+}
+window.sqGoWatches = sqGoWatches;
+function sqMarkVideoLinks_(){
+  const linked = !!(PROMO_VIDEO_PRODUCT || PROMO_VIDEO_CATEGORY);
+  document.querySelectorAll('.sq-video-frame').forEach(f => { f.style.cursor = linked ? 'pointer' : ''; if(linked) f.setAttribute('role','link'); else f.removeAttribute('role'); });
+}
 function sqMakeVideoFrame_(url){
   const wrap = document.createElement('div');
   wrap.className = 'sq-video-wrap';
@@ -8439,6 +8455,7 @@ function sqMakeVideoFrame_(url){
     frame.appendChild(v);
     v.play && v.play().catch(() => {});
   }
+  frame.addEventListener('click', sqVideoClick_);
   wrap.appendChild(frame);
   return wrap;
 }
@@ -8462,6 +8479,7 @@ function sqApVideoNode_(){
     SQ_AP_VIDEO_NODE = document.createElement('div');
     SQ_AP_VIDEO_NODE.className = 'sq-video-inline';
     SQ_AP_VIDEO_NODE.appendChild(sqMakeVideoFrame_(PROMO_VIDEO_URL));
+    setTimeout(sqMarkVideoLinks_, 0);
   }
   return SQ_AP_VIDEO_NODE;
 }
@@ -8496,8 +8514,10 @@ let sqApResizeT_ = 0;
 window.addEventListener('resize', () => { clearTimeout(sqApResizeT_); sqApResizeT_ = setTimeout(() => safeCall(sqRefreshApBanners_), 200); });
 
 function applyPromoVideoSetting(settings){
+  PROMO_VIDEO_PRODUCT = String((settings && settings.promoVideoProductId) || '').trim();
+  PROMO_VIDEO_CATEGORY = String((settings && settings.promoVideoCategory) || '').trim();
   const url = String((settings && settings.promoVideoUrl) || '').trim();
-  if(url === PROMO_VIDEO_URL) return;
+  if(url === PROMO_VIDEO_URL){ sqMarkVideoLinks_(); return; }
   PROMO_VIDEO_URL = url;
   if(SQ_AP_VIDEO_NODE && SQ_AP_VIDEO_NODE.parentNode) SQ_AP_VIDEO_NODE.parentNode.removeChild(SQ_AP_VIDEO_NODE);
   SQ_AP_VIDEO_NODE = null;
@@ -8507,6 +8527,7 @@ function applyPromoVideoSetting(settings){
     if(url){ sec.appendChild(sqMakeVideoFrame_(url)); sec.style.display = ''; }
     else sec.style.display = 'none';   // no link in admin = no section
   }
+  sqMarkVideoLinks_();
   safeCall(sqRefreshApBanners_);
 }
 
