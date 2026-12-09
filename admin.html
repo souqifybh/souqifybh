@@ -784,6 +784,21 @@
         <span class="muted" id="catBannerMsg" style="margin-left:12px;"></span>
       </div>
 
+      <div class="card" id="promoVideoCard" style="margin-top:20px;">
+        <h2>Promo video <span class="muted">(2:1, loops all the time)</span></h2>
+        <p class="muted" style="margin-bottom:12px;">Shown on the homepage above <strong>Featured this week</strong>, and in every product list after 12 products (or at the bottom, above the footer, when there are fewer). It plays automatically, muted, on a loop. Customers get no play or pause button. <strong>Leave the link empty and the section is hidden everywhere.</strong></p>
+        <div class="field full">
+          <label>Video link <span class="opt">(direct .mp4 link, e.g. from Cloudinary. A YouTube link also works. A 2:1 video, like 1920x960, fits perfectly.)</span></label>
+          <input type="text" id="promoVideoUrl" placeholder="https://res.cloudinary.com/your-cloud/video/upload/…mp4" oninput="updatePromoVideoPreview()">
+        </div>
+        <div id="promoVideoPreviewWrap" style="display:none;margin:4px 0 12px;max-width:420px;">
+          <video id="promoVideoPreview" muted loop autoplay playsinline style="width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:12px;background:#111;"></video>
+        </div>
+        <button class="primary" onclick="savePromoVideo()">Save promo video</button>
+        <button class="ghost" onclick="document.getElementById('promoVideoUrl').value='';updatePromoVideoPreview();savePromoVideo()">Remove video</button>
+        <span class="muted" id="promoVideoMsg" style="margin-left:12px;"></span>
+      </div>
+
       <div class="grid2" style="margin-top:20px;">
         <div class="card">
           <h2>Announcement bar</h2>
@@ -2359,6 +2374,8 @@ function applySettings(s){
     document.getElementById('announcementActive').checked = s.announcementActive === true || s.announcementActive === 'TRUE';
     syncPill('announcementActive','announcementActivePill');
     document.getElementById('announcementText').value = s.announcementText || '';
+    document.getElementById('promoVideoUrl').value = s.promoVideoUrl || '';
+    updatePromoVideoPreview();
     updateAnnouncementPreview();
     document.getElementById('referEarnActive').checked = !(s.referEarnActive === false || s.referEarnActive === 'FALSE');
     syncPill('referEarnActive','referEarnActivePill');
@@ -2511,6 +2528,25 @@ function updateAnnouncementPreview(){
   const text = document.getElementById('announcementText').value.trim() || '🎉 Free delivery all over Bahrain. Every order, no minimum';
   document.getElementById('announcementPreviewBar').textContent = text;
 }
+function updatePromoVideoPreview(){
+  const url = document.getElementById('promoVideoUrl').value.trim();
+  const wrap = document.getElementById('promoVideoPreviewWrap'), v = document.getElementById('promoVideoPreview');
+  if(!url || /youtu\.?be/.test(url)){ wrap.style.display = 'none'; v.removeAttribute('src'); return; }
+  wrap.style.display = 'block';
+  if(v.getAttribute('src') !== url){ v.src = url; v.play().catch(() => {}); }
+}
+async function savePromoVideo(){
+  const url = document.getElementById('promoVideoUrl').value.trim();
+  const msg = document.getElementById('promoVideoMsg');
+  if(url && !/^https?:\/\//i.test(url)){ msg.textContent = 'The link must start with https://'; return; }
+  msg.textContent = 'Saving…';
+  try{
+    await fetch(CONFIG.API_URL, { method:'POST', body: JSON.stringify({ action:'updateSettings', password: ADMIN_PASSWORD, settings:{ promoVideoUrl: url } }) });
+    msg.textContent = url ? '✓ Saved. The video is live on the site now.' : '✓ Removed. The video section is now hidden.';
+  }catch(e){ msg.textContent = 'Could not save. Check your connection and try again.'; }
+  setTimeout(() => msg.textContent = '', 4000);
+}
+
 async function saveAnnouncementSettings(){
   const settings = {
     announcementActive: document.getElementById('announcementActive').checked,

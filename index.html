@@ -1846,15 +1846,6 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
 }
 .sq-chrono-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(189,206,117,.28)}
 .sq-chrono-cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.sq-chrono-stage{position:absolute;z-index:1;right:6cqw;top:3cqw;width:44cqw;height:44cqw;perspective:1000px}
-.sq-watch-tilt{width:100%;height:100%;transform-style:preserve-3d;transition:transform .16s ease-out;filter:drop-shadow(0 2.4cqw 2.2cqw rgba(0,0,0,.45))}
-.sq-watch-svg{display:block;width:100%;height:100%;overflow:visible}
-.sq-watch-hand{transform-origin:180px 180px}
-.sq-watch-hour{fill:#f1e9cf;stroke:#c9b27a;stroke-width:.6}
-.sq-watch-minute{fill:#f1e9cf;stroke:#c9b27a;stroke-width:.6}
-.sq-watch-crown{cursor:pointer;outline:none}
-.sq-watch-crown-hit{fill:transparent;cursor:pointer}
-.sq-watch-crown:focus-visible{stroke:#fff;stroke-width:2}
 @keyframes sqChronoTitleIn{to{opacity:1;transform:translateY(0)}}
 @keyframes sqChronoFade{to{opacity:1}}
 @media(max-width:560px){ .sq-chrono-sub{display:none} .sq-chrono-copy{width:42cqw} }
@@ -1867,6 +1858,31 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
 .sq-chrono-note{position:absolute;z-index:2;left:6cqw;top:4cqw;display:flex;gap:2.2cqw;font-size:clamp(7px,1.05cqw,12px);letter-spacing:.02em;color:rgba(246,246,230,.55)}
 .sq-chrono-note span{display:inline-flex;align-items:center;gap:.7cqw}
 .sq-chrono-note span:before{content:"";width:.5cqw;height:.5cqw;min-width:3px;min-height:3px;border-radius:50%;background:var(--blush,#BDCE75)}
+
+/* ===== Riffa Clock Tower hero (replaces the watch) ===== */
+.sq-chrono-stage{position:absolute;z-index:1;right:5cqw;top:0;width:40cqw;height:50cqw;perspective:1000px}
+.sq-watch-tilt{width:100%;height:100%;transform-style:preserve-3d;transition:transform .16s ease-out;filter:drop-shadow(0 1.6cqw 2cqw rgba(0,0,0,.4))}
+.sq-tw-svg{display:block;width:100%;height:100%;overflow:visible}
+.sq-tw-h,.sq-tw-m,.sq-tw-s{transform-origin:200px 322px}
+.sq-tw-live .sq-tw-s{transition:transform .26s cubic-bezier(.3,1.9,.5,1)}
+.sq-tw-live .sq-tw-m{transition:transform .3s ease-out}
+.sq-flag-wave{animation:sqFlagWave 1.9s ease-in-out infinite}
+@keyframes sqFlagWave{0%,100%{transform:translateY(calc(var(--a) * -1))}50%{transform:translateY(var(--a))}}
+.sq-tw-cap{position:absolute;z-index:3;right:46.5cqw;bottom:2.2cqw;font-size:clamp(6.5px,1cqw,11px);letter-spacing:.2em;text-transform:uppercase;color:rgba(246,232,190,.8);text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.sq-tw-cap:before{content:"";display:inline-block;width:2.4cqw;height:1px;background:rgba(246,232,190,.6);vertical-align:middle;margin-right:1cqw}
+@media(prefers-reduced-motion:reduce){.sq-flag-wave{animation:none}.sq-tw-live .sq-tw-s,.sq-tw-live .sq-tw-m{transition:none}}
+/* the same hero, dropped between product rows */
+.sq-chrono-inline{grid-column:1/-1;width:100%;margin:6px 0}
+@media(max-width:560px){.sq-tw-cap{letter-spacing:.12em}}
+
+/* ===== Looping promo video (2:1, no controls) ===== */
+.sq-video-wrap{width:min(1180px,calc(100% - 28px));margin:18px auto 22px}
+.sq-video-frame{position:relative;width:100%;aspect-ratio:2/1;overflow:hidden;border-radius:clamp(14px,2.2vw,26px);background:#101208;box-shadow:0 14px 40px rgba(24,27,9,.16)}
+.sq-video-frame video,.sq-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;pointer-events:none;user-select:none}
+.sq-video-frame video::-webkit-media-controls,.sq-video-frame video::-webkit-media-controls-enclosure,.sq-video-frame video::-webkit-media-controls-panel,.sq-video-frame video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+.sq-video-inline{grid-column:1/-1;width:100%;margin:6px 0}
+.sq-video-inline .sq-video-wrap{width:100%;margin:0}
+
 .sq-chrono-tag{position:absolute;z-index:2;left:6cqw;bottom:2.2cqw;font-size:clamp(7px,1cqw,11px);letter-spacing:.14em;color:rgba(189,206,117,.55)}
 @media(max-width:560px){.sq-chrono-note{gap:1.6cqw;font-size:6.5px}.sq-chrono-tag{display:none}}
 
@@ -2048,73 +2064,144 @@ body.pdp-open{padding-bottom:0!important}
   </div>
 </div>
 
-<section class="sq-chrono-hero" id="sqChronographHero" aria-label="Souqify watches">
-  <svg class="sq-bh-bg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-  <defs>
-    <radialGradient id="sqPearl" cx="720" cy="250" r="250" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#BDCE75" stop-opacity=".30"/><stop offset=".55" stop-color="#BDCE75" stop-opacity=".07"/><stop offset="1" stop-color="#BDCE75" stop-opacity="0"/></radialGradient>
-    <linearGradient id="sqFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff" stop-opacity="1"/></linearGradient>
-    <mask id="sqFadeMask"><rect width="1000" height="500" fill="url(#sqFade)"/></mask>
-  </defs>
-  <circle cx="720" cy="250" r="250" fill="url(#sqPearl)"/>
-  <path d="M0 0H10L22 50 10 100 22 150 10 200 22 250 10 300 22 350 10 400 22 450 10 500H0Z" fill="#fff" opacity=".07"/>
-  <g fill="#BDCE75" opacity=".17" mask="url(#sqFadeMask)"><rect x="40" y="446" width="210" height="54"/><rect x="44" y="437" width="8" height="9"/><rect x="58" y="437" width="8" height="9"/><rect x="72" y="437" width="8" height="9"/><rect x="86" y="437" width="8" height="9"/><rect x="100" y="437" width="8" height="9"/><rect x="114" y="437" width="8" height="9"/><rect x="128" y="437" width="8" height="9"/><rect x="142" y="437" width="8" height="9"/><rect x="156" y="437" width="8" height="9"/><rect x="170" y="437" width="8" height="9"/><rect x="184" y="437" width="8" height="9"/><rect x="198" y="437" width="8" height="9"/><rect x="212" y="437" width="8" height="9"/><rect x="226" y="437" width="8" height="9"/><rect x="40" y="414" width="42" height="86"/><rect x="40" y="405" width="7" height="9"/><rect x="52" y="405" width="7" height="9"/><rect x="64" y="405" width="7" height="9"/><rect x="208" y="404" width="42" height="96"/><rect x="208" y="395" width="7" height="9"/><rect x="220" y="395" width="7" height="9"/><rect x="232" y="395" width="7" height="9"/><rect x="128" y="392" width="46" height="108"/><rect x="128" y="383" width="7" height="9"/><rect x="140" y="383" width="7" height="9"/><rect x="152" y="383" width="7" height="9"/><rect x="164" y="383" width="7" height="9"/><path d="M140 500v-26a10 10 0 0 1 22 0v26z" fill="#181B09"/><path d="M522 500C528 452 514 408 522 352" fill="none" stroke="#BDCE75" stroke-width="7" stroke-linecap="round"/><path d="M522 352Q488.4 332.4 460.9 354.9Q488.4 341.4 522 352Z"/><path d="M522 352Q494.1 318.8 471.2 330.1Q494.1 327.8 522 352Z"/><path d="M522 352Q507.6 307.5 495.8 309.4Q507.6 316.5 522 352Z"/><path d="M522 352Q522.0 304.3 522.0 303.6Q522.0 313.3 522 352Z"/><path d="M522 352Q536.4 307.5 548.2 309.4Q536.4 316.5 522 352Z"/><path d="M522 352Q549.9 318.8 572.8 330.1Q549.9 327.8 522 352Z"/><path d="M522 352Q555.6 332.4 583.1 354.9Q555.6 341.4 522 352Z"/><path d="M522 352Q554.9 347.2 581.9 381.7Q554.9 356.2 522 352Z"/><path d="M522 352Q489.1 347.2 462.1 381.7Q489.1 356.2 522 352Z"/><path d="M296 474h128q-8 20-38 24h-52q-30-4-38-24z"/><rect x="357" y="404" width="3" height="70"/><path d="M361 410l52 58h-52z"/><path d="M356 424l-34 44h34z"/><path d="M911 500C911 369 926.6 292 935 262C943.4 292 959 369 959 500Z"/><path d="M958 500C958 383 971.0 318 978 288C985.0 318 998 383 998 500Z"/><rect x="935" y="340" width="43" height="4"/><rect x="935" y="396" width="43" height="4"/><rect x="896" y="388" width="20" height="112"/><rect x="858" y="428" width="24" height="72"/><path d="M846 500V398l20-14v116z"/></g>
-  <path d="M0 486q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0" fill="none" stroke="#BDCE75" stroke-width="1.2" opacity="{o}"/><path d="M0 494q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0" fill="none" stroke="#BDCE75" stroke-width="1.2" opacity="{o}"/>
-</svg>
-  <div class="sq-chrono-note" aria-hidden="false"><span>Free delivery in Bahrain</span><span>Cash on delivery</span><span>Express delivery</span></div>
-  <div class="sq-chrono-tag">Shop more. Pay less.</div>
-  <div class="sq-chrono-copy">
-    <h1 class="sq-chrono-title">Every second<br>makes a statement.</h1>
-    <p class="sq-chrono-sub">Classic watches with timeless details, delivered across Bahrain.</p>
-    <a class="sq-chrono-cta" href="#suggestedSection">Shop watches</a>
-  </div>
-  <div class="sq-chrono-stage">
-    <div class="sq-watch-tilt" id="sqWatchTilt">
-      <svg class="sq-watch-svg" viewBox="0 0 360 360" role="img" aria-label="Classic wristwatch with a brown leather strap and black dial showing the current time in Bahrain">
-  <defs>
-    <linearGradient id="sqLeather" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2e1a0e"/><stop offset=".22" stop-color="#6b4026"/><stop offset=".5" stop-color="#8a5733"/><stop offset=".78" stop-color="#5e3820"/><stop offset="1" stop-color="#2a170b"/></linearGradient>
-    <linearGradient id="sqGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e5b8"/><stop offset=".25" stop-color="#b79c5c"/><stop offset=".5" stop-color="#f6e8bd"/><stop offset=".75" stop-color="#8d7640"/><stop offset="1" stop-color="#e8d49b"/></linearGradient>
-    <radialGradient id="sqDial" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#1d1d1d"/><stop offset=".6" stop-color="#0b0b0b"/><stop offset="1" stop-color="#030303"/></radialGradient>
-    <linearGradient id="sqGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  </defs>
-  <!-- strap (bleeds past the hero edges) -->
-  <path d="M136 -120H224L235 96Q180 106 125 96Z" fill="url(#sqLeather)"/>
-  <path d="M125 264Q180 254 235 264L224 480H136Z" fill="url(#sqLeather)"/>
-  <g fill="none" stroke="#e0c08f" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="5 4">
-    <path d="M144 -120L133 92M216 -120L227 92M133 268L144 480M227 268L216 480"/>
-  </g>
-  <g fill="#150a04" stroke="#a9794a" stroke-opacity=".6" stroke-width=".8">
-    <circle cx="180" cy="330" r="3.4"/><circle cx="180" cy="352" r="3.4"/><circle cx="180" cy="374" r="3.4"/><circle cx="180" cy="396" r="3.4"/><circle cx="180" cy="418" r="3.4"/>
-  </g>
-  <!-- lugs -->
-  <g fill="url(#sqGold)" stroke="#e9d9a6" stroke-width=".8">
-    <rect x="119" y="56" width="14" height="40" rx="6"/><rect x="227" y="56" width="14" height="40" rx="6"/>
-    <rect x="119" y="264" width="14" height="40" rx="6"/><rect x="227" y="264" width="14" height="40" rx="6"/>
-  </g>
-  <!-- crown -->
-  <rect x="296" y="166" width="17" height="28" rx="4" fill="url(#sqGold)" stroke="#e9d9a6" stroke-width="1"/>
-  <g class="sq-watch-crown" id="sqWatchCrown" role="button" tabindex="0" aria-label="Crown: sweep the hands to the current Bahrain time">
-    <rect class="sq-watch-crown-hit" x="292" y="158" width="30" height="44" rx="8"/>
-    <path d="M301 169V191M305 169V191M309 169V191" stroke="#5c4a26" stroke-width="1.3"/>
-  </g>
-  <!-- case + dial -->
-  <circle cx="180" cy="180" r="120" fill="#070707" stroke="#5f5636" stroke-width="2"/>
-  <circle cx="180" cy="180" r="114" fill="url(#sqGold)" stroke="#e8d8a3" stroke-width="1.6"/>
-  <circle cx="180" cy="180" r="105" fill="url(#sqDial)" stroke="#7d6a3c" stroke-width="1.2"/>
-  <g id="sqWatchTicks" stroke="#e8dfc4" stroke-linecap="round"></g>
-  <g fill="#e8dfc4" font-family="Georgia,'Times New Roman',serif" font-size="11.5" text-anchor="middle" dominant-baseline="central"><text x="180.0" y="108.0">XII</text><text x="216.0" y="117.6">I</text><text x="242.4" y="144.0">II</text><text x="252.0" y="180.0">III</text><text x="242.4" y="216.0">IIII</text><text x="216.0" y="242.4">V</text><text x="180.0" y="252.0">VI</text><text x="144.0" y="242.4">VII</text><text x="117.6" y="216.0">VIII</text><text x="108.0" y="180.0">IX</text><text x="117.6" y="144.0">X</text><text x="144.0" y="117.6">XI</text></g>
-  <!-- hands -->
-  <g id="sqWatchHands">
-    <path id="sqHourHand" class="sq-watch-hand sq-watch-hour" d="M180 194L175.5 166 180 124 184.5 166Z"/>
-    <path id="sqMinuteHand" class="sq-watch-hand sq-watch-minute" d="M180 196L177.5 170 180 84 182.5 170Z"/>
-    <g id="sqSecondHand" class="sq-watch-hand sq-watch-second-g"><line x1="180" y1="204" x2="180" y2="86" stroke="#BDCE75" stroke-width="1.3" stroke-linecap="round"/><circle cx="180" cy="198" r="3" fill="#BDCE75"/></g>
-  </g>
-  <circle cx="180" cy="180" r="5" fill="url(#sqGold)" stroke="#f5e7b8" stroke-width="1"/>
-  <circle cx="180" cy="180" r="1.7" fill="#0b0b0b"/>
-  <path d="M104 118A100 100 0 0 1 236 92" fill="none" stroke="url(#sqGlass)" stroke-width="30" stroke-linecap="round" opacity=".55"/>
-</svg>
-    </div>
-  </div>
-</section>
+<section class="sq-chrono-hero" id="sqChronographHero" aria-label="Riffa Clock Tower"></section>
+<script>
+/* Souqify | Riffa Clock Tower hero (shared by the homepage and the product-list pages) */
+(function(){
+  if(window.sqTowerHeroMarkup) return;
+  var CX=200, CY=322;
+
+  function flagStrips(uid){
+    var n=16, w=80/n, out='', defs='';
+    for(var i=0;i<n;i++){
+      var a=(0.35+i*0.2).toFixed(2), d=(-(i*0.16)).toFixed(2);
+      defs+='<clipPath id="sqFc'+uid+i+'"><rect x="'+(i*w).toFixed(2)+'" y="-6" width="'+(w+0.25).toFixed(2)+'" height="60"/></clipPath>';
+      out+='<g class="sq-flag-wave" style="--a:'+a+'px;animation-delay:'+d+'s"><g clip-path="url(#sqFc'+uid+i+')"><use href="#sqFlagArt'+uid+'"/></g></g>';
+    }
+    return {defs:defs,out:out};
+  }
+
+  function clockFace(){
+    var t='', i, a, r1, r2, x1, y1, x2, y2, maj;
+    for(i=0;i<60;i++){
+      a=i*Math.PI/30-Math.PI/2; maj=i%5===0; r1=maj?41:44.5; r2=47;
+      x1=CX+Math.cos(a)*r1; y1=CY+Math.sin(a)*r1; x2=CX+Math.cos(a)*r2; y2=CY+Math.sin(a)*r2;
+      t+='<line x1="'+x1.toFixed(2)+'" y1="'+y1.toFixed(2)+'" x2="'+x2.toFixed(2)+'" y2="'+y2.toFixed(2)+'" stroke-width="'+(maj?1.8:.7)+'"/>';
+    }
+    var nums='';
+    for(i=1;i<=12;i++){
+      a=i*Math.PI/6-Math.PI/2;
+      nums+='<text x="'+(CX+Math.cos(a)*33.5).toFixed(2)+'" y="'+(CY+Math.sin(a)*33.5).toFixed(2)+'">'+i+'</text>';
+    }
+    return '<g stroke="#1b1b1b" stroke-linecap="round">'+t+'</g>'+
+           '<g fill="#1b1b1b" font-family="Georgia,\'Times New Roman\',serif" font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="central">'+nums+'</g>';
+  }
+
+  function towerSvg(uid){
+    var f=flagStrips(uid), rails='', i;
+    for(i=0;i<14;i++) rails+='<rect x="'+(163+i*5.2).toFixed(1)+'" y="172" width="2" height="9" rx=".6"/>';
+    var dent='';
+    for(i=0;i<7;i++){ dent+='<rect x="'+(126+i*0)+'" y="'+(254+i*12)+'" width="9" height="7" rx="1"/><rect x="265" y="'+(254+i*12)+'" width="9" height="7" rx="1"/>'; }
+    return '<svg class="sq-tw-svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Riffa Clock Tower in Bahrain with a waving Bahrain flag and a clock showing the current time">'+
+    '<defs>'+
+      '<radialGradient id="sqTwGlow'+uid+'" cx="200" cy="300" r="230" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f6c777" stop-opacity=".42"/><stop offset=".6" stop-color="#f6c777" stop-opacity=".10"/><stop offset="1" stop-color="#f6c777" stop-opacity="0"/></radialGradient>'+
+      '<linearGradient id="sqTwStone'+uid+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3bf88"/><stop offset=".42" stop-color="#f6e0b4"/><stop offset=".58" stop-color="#ead0a0"/><stop offset="1" stop-color="#a97f4d"/></linearGradient>'+
+      '<linearGradient id="sqTwStoneD'+uid+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9a169"/><stop offset=".5" stop-color="#dcb982"/><stop offset="1" stop-color="#8f6a3c"/></linearGradient>'+
+      '<linearGradient id="sqTwVoid'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1b0d"/><stop offset=".65" stop-color="#7a4a22"/><stop offset="1" stop-color="#e59a4e"/></linearGradient>'+
+      '<linearGradient id="sqTwGold'+uid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e5b8"/><stop offset=".3" stop-color="#b79c5c"/><stop offset=".55" stop-color="#f6e8bd"/><stop offset="1" stop-color="#8d7640"/></linearGradient>'+
+      '<linearGradient id="sqFlagShade'+uid+'" x1="0" y1="0" x2="16" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="repeat"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>'+
+      '<g id="sqFlagArt'+uid+'"><rect width="80" height="48" fill="#CE1126"/><path d="M0 0H22L32 4.8 22 9.6 32 14.4 22 19.2 32 24 22 28.8 32 33.6 22 38.4 32 43.2 22 48H0Z" fill="#fff"/><rect width="80" height="48" fill="url(#sqFlagShade'+uid+')"/></g>'+
+      f.defs+
+    '</defs>'+
+    '<circle cx="200" cy="300" r="230" fill="url(#sqTwGlow'+uid+')"/>'+
+    /* flag pole + animated flag */
+    '<rect x="199" y="12" width="2.4" height="84" fill="#d9c58f"/><circle cx="200.2" cy="10" r="3.6" fill="url(#sqTwGold'+uid+')"/>'+
+    '<g class="sq-flag" transform="translate(202.4 17) scale(.82)">'+f.out+'</g>'+
+    /* cupola */
+    '<path d="M170 114Q170 92 200 90Q230 92 230 114Z" fill="#4f6d3c"/><path d="M178 108Q184 96 200 94" fill="none" stroke="#7d9a62" stroke-width="2" opacity=".7"/>'+
+    '<rect x="166" y="112" width="68" height="6" rx="1.5" fill="url(#sqTwStoneD'+uid+')"/>'+
+    /* lantern */
+    '<rect x="172" y="118" width="56" height="54" fill="url(#sqTwStone'+uid+')"/>'+
+    '<g fill="#2b1b0d"><path d="M179 150V133a5.5 5.5 0 0 1 11 0V150Z"/><path d="M194.5 150V131a5.5 5.5 0 0 1 11 0V150Z"/><path d="M210 150V133a5.5 5.5 0 0 1 11 0V150Z"/></g>'+
+    '<g fill="#e59a4e" opacity=".55"><rect x="179" y="142" width="11" height="8"/><rect x="194.5" y="142" width="11" height="8"/><rect x="210" y="142" width="11" height="8"/></g>'+
+    /* balcony */
+    '<rect x="160" y="168" width="80" height="5" rx="1.5" fill="url(#sqTwStoneD'+uid+')"/><g fill="#caa56d">'+rails+'</g><rect x="160" y="181" width="80" height="4" rx="1.5" fill="url(#sqTwStoneD'+uid+')"/>'+
+    /* emblem block */
+    '<rect x="150" y="185" width="100" height="70" fill="url(#sqTwStone'+uid+')"/><rect x="144" y="185" width="112" height="7" rx="1.5" fill="url(#sqTwStoneD'+uid+')"/>'+
+    '<rect x="171" y="198" width="58" height="46" rx="2" fill="#d2ad76" stroke="#8f6a3c" stroke-width="1.4"/>'+
+    '<path d="M178 205H222V237H185V214H214V229H196V221H205" fill="none" stroke="#7a5530" stroke-width="2.4" stroke-linejoin="miter"/>'+
+    '<path d="M190 191.5l5-5 5 5 5-5 5 5" fill="none" stroke="#8f6a3c" stroke-width="1.4"/>'+
+    /* clock body */
+    '<path d="M132 396V304Q132 254 200 254Q268 254 268 304V396Z" fill="url(#sqTwStone'+uid+')" stroke="#a97f4d" stroke-width="1.2"/>'+
+    '<g fill="#bf9660" opacity=".85">'+dent+'</g>'+
+    '<circle cx="'+CX+'" cy="'+CY+'" r="60" fill="#8f6a3c" opacity=".35"/>'+
+    '<circle cx="'+CX+'" cy="'+CY+'" r="57" fill="#0b0b0b" stroke="#5f5636" stroke-width="1.5"/>'+
+    '<circle cx="'+CX+'" cy="'+CY+'" r="55" fill="none" stroke="url(#sqTwGold'+uid+')" stroke-width="4"/>'+
+    '<circle cx="'+CX+'" cy="'+CY+'" r="51" fill="#fbf7ea" stroke="#b79c5c" stroke-width="1.2"/>'+
+    clockFace()+
+    '<path class="sq-tw-h" d="M200 331L196.8 313 200 292 203.2 313Z" fill="#1b1b1b"/>'+
+    '<path class="sq-tw-m" d="M200 333L198.2 316 200 280 201.8 316Z" fill="#1b1b1b"/>'+
+    '<g class="sq-tw-s"><line x1="200" y1="338" x2="200" y2="277" stroke="#c0262f" stroke-width="1.1" stroke-linecap="round"/><circle cx="200" cy="332" r="2.2" fill="#c0262f"/></g>'+
+    '<circle cx="'+CX+'" cy="'+CY+'" r="3.4" fill="#1b1b1b"/><circle cx="'+CX+'" cy="'+CY+'" r="1.2" fill="#e8d49b"/>'+
+    '<path d="M158 290A52 52 0 0 1 226 272" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="9" stroke-linecap="round"/>'+
+    /* belfry */
+    '<rect x="122" y="396" width="156" height="10" rx="2" fill="url(#sqTwStoneD'+uid+')"/>'+
+    '<rect x="130" y="406" width="140" height="100" fill="url(#sqTwStone'+uid+')"/>'+
+    '<path d="M146 506V438Q146 418 163 418Q180 418 180 438V506Z" fill="url(#sqTwVoid'+uid+')"/>'+
+    '<path d="M220 506V438Q220 418 237 418Q254 418 254 438V506Z" fill="url(#sqTwVoid'+uid+')"/>'+
+    '<path d="M146 438Q146 418 163 418Q180 418 180 438" fill="none" stroke="#8f6a3c" stroke-width="2"/><path d="M220 438Q220 418 237 418Q254 418 254 438" fill="none" stroke="#8f6a3c" stroke-width="2"/>'+
+    '</svg>';
+  }
+
+  window.sqTowerHeroMarkup = function(uid, opts){
+    opts = opts || {};
+    return '<svg class="sq-bh-bg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><radialGradient id="sqPearl'+uid+'" cx="760" cy="250" r="260" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#BDCE75" stop-opacity=".28"/><stop offset=".55" stop-color="#BDCE75" stop-opacity=".07"/><stop offset="1" stop-color="#BDCE75" stop-opacity="0"/></radialGradient></defs><circle cx="760" cy="250" r="260" fill="url(#sqPearl'+uid+')"/><path d="M0 0H10L22 50 10 100 22 150 10 200 22 250 10 300 22 350 10 400 22 450 10 500H0Z" fill="#fff" opacity=".07"/><path d="M0 486q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0" fill="none" stroke="#BDCE75" stroke-width="1.2" opacity=".25"/></svg>'+
+      '<div class="sq-chrono-note"><span>Free delivery in Bahrain</span><span>Cash on delivery</span><span>Express delivery</span></div>'+
+      '<div class="sq-chrono-tag">Shop more. Pay less.</div>'+
+      '<div class="sq-chrono-copy"><h2 class="sq-chrono-title">Every second<br>makes a statement.</h2>'+
+      '<p class="sq-chrono-sub">Classic watches with timeless details, delivered across Bahrain.</p>'+
+      (opts.cta ? '<a class="sq-chrono-cta" href="#suggestedSection">Shop watches</a>' : '')+'</div>'+
+      '<div class="sq-chrono-stage"><div class="sq-watch-tilt">'+towerSvg(uid)+'</div></div>'+
+      '<div class="sq-tw-cap">Riffa Clock Tower</div>';
+  };
+
+  /* ---- live Bahrain time (UTC+3, no daylight saving) on every tower clock on the page ---- */
+  var last={h:0,m:0,s:0}, off={h:0,m:0,s:0}, lastKey='';
+  function bahrainHMS(){ var d=new Date(Date.now()+3*3600*1000); return {h:d.getUTCHours(),m:d.getUTCMinutes(),s:d.getUTCSeconds()}; }
+  function unwrap(k,raw){ if(raw<last[k]-180) off[k]+=360; last[k]=raw; return raw+off[k]; }
+  function sync(force){
+    var t=bahrainHMS(), key=t.h+':'+t.m+':'+t.s;
+    if(!force && key===lastKey) return;
+    lastKey=key;
+    var ah=unwrap('h',(t.h%12)*30+t.m*.5), am=unwrap('m',t.m*6+t.s*.1), as=unwrap('s',t.s*6);
+    var set=function(sel,a){ var els=document.querySelectorAll(sel); for(var i=0;i<els.length;i++) els[i].style.transform='rotate('+a+'deg)'; };
+    set('.sq-tw-h',ah); set('.sq-tw-m',am); set('.sq-tw-s',as);
+  }
+  window.sqTowerClockSync=function(){ sync(true); };
+  var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setInterval(function(){ sync(false); },250);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) sync(true); });
+
+  /* home page hero */
+  var home=document.getElementById('sqChronographHero');
+  if(home){
+    home.innerHTML=window.sqTowerHeroMarkup('H',{cta:true});
+    sync(true);
+    setTimeout(function(){ document.documentElement.classList.add('sq-tw-live'); },80);
+    if(!reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+      var stage=home.querySelector('.sq-chrono-stage'), tilt=home.querySelector('.sq-watch-tilt');
+      if(stage&&tilt){
+        stage.addEventListener('pointermove',function(e){ var r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5; tilt.style.transform='rotateX('+(-y*6)+'deg) rotateY('+(x*9)+'deg)'; });
+        stage.addEventListener('pointerleave',function(){ tilt.style.transform=''; });
+      }
+    }
+  }
+})();
+
+</script>
+
+<!-- Looping promo video (shown only when a link is saved in admin) -->
+<section class="sq-video-home" id="homeVideoSection" style="display:none;"></section>
 
 <section class="section section-tight" id="suggestedSection" style="padding-top:32px;padding-bottom:28px;">
   <div class="wrap">
@@ -4488,6 +4575,7 @@ function normalizeProduct(p){
    Every element with .getit-lbl / .getit-val is refreshed on load, every
    minute, when the tab becomes visible again, and when the language changes. */
 const GETIT_CUTOFF_HOUR = 18;
+const GETIT_DAYS_EN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const GETIT_MONTHS_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function bahrainNow_(){
   try{
@@ -4507,12 +4595,12 @@ function getItByDateStr_(){
     return currentLang === 'ar' ? 'غدًا بحلول الساعة 8 مساءً' : 'Tomorrow by 8 PM';
   }
 
-  // From 6 PM onwards: day after tomorrow.
+  // From 6 PM onwards: day after tomorrow, shown with the weekday (e.g. "Fri, 11 Dec").
   const d = new Date(Date.UTC(n.y, n.m - 1, n.d + 2));
   if(currentLang === 'ar'){
-    try{ return new Intl.DateTimeFormat('ar-BH-u-nu-latn', { day:'numeric', month:'short', timeZone:'UTC' }).format(d); }catch(e){}
+    try{ return new Intl.DateTimeFormat('ar-BH-u-nu-latn', { weekday:'short', day:'numeric', month:'short', timeZone:'UTC' }).format(d); }catch(e){}
   }
-  return d.getUTCDate() + ' ' + GETIT_MONTHS_EN[d.getUTCMonth()];
+  return GETIT_DAYS_EN[d.getUTCDay()] + ', ' + d.getUTCDate() + ' ' + GETIT_MONTHS_EN[d.getUTCMonth()];
 }
 function getItByLabel_(){
   const val = getItByDateStr_();
@@ -4990,6 +5078,7 @@ function renderAllProductsGrid(){
     return;
   }
   const needsReveal = renderCardSection(grid, filtered, { hideValueAmount:true });
+  placeApBanners_(grid, !qRaw.trim());
   if(needsReveal) requestAnimationFrame(() => observeReveal());
   translateProductsIfNeeded(filtered);
   const cartCountEl = document.getElementById('apCartCount');
@@ -8323,6 +8412,104 @@ function applyReferEarnSettings(settings){
   updateGuestPerksBannerVisibility();
 }
 
+
+/* ================= Promo video + Riffa tower banners inside product lists ================= */
+let PROMO_VIDEO_URL = '';
+function sqMakeVideoFrame_(url){
+  const wrap = document.createElement('div');
+  wrap.className = 'sq-video-wrap';
+  const frame = document.createElement('div');
+  frame.className = 'sq-video-frame';
+  const yt = String(url).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+  if(yt){
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube.com/embed/${yt[1]}?autoplay=1&mute=1&loop=1&playlist=${yt[1]}&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1`;
+    f.allow = 'autoplay; encrypted-media'; f.setAttribute('aria-hidden','true'); f.tabIndex = -1; f.loading = 'lazy';
+    frame.appendChild(f);
+  } else {
+    const v = document.createElement('video');
+    v.src = url; v.autoplay = true; v.loop = true; v.muted = true; v.defaultMuted = true; v.playsInline = true;
+    v.preload = 'auto'; v.controls = false; v.tabIndex = -1;
+    v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline','');
+    v.setAttribute('disablepictureinpicture',''); v.setAttribute('disableremoteplayback','');
+    v.setAttribute('controlslist','nodownload noplaybackrate nofullscreen'); v.setAttribute('aria-hidden','true');
+    v.addEventListener('pause', () => { if(!document.hidden && !v.ended) v.play().catch(() => {}); });
+    v.addEventListener('canplay', () => v.play().catch(() => {}));
+    v.addEventListener('contextmenu', e => e.preventDefault());
+    frame.appendChild(v);
+    v.play && v.play().catch(() => {});
+  }
+  wrap.appendChild(frame);
+  return wrap;
+}
+document.addEventListener('visibilitychange', () => {
+  if(document.hidden) return;
+  document.querySelectorAll('.sq-video-frame video').forEach(v => v.play().catch(() => {}));
+});
+let SQ_AP_TOWER_NODE = null, SQ_AP_VIDEO_NODE = null;
+function sqApTowerNode_(){
+  if(!SQ_AP_TOWER_NODE && window.sqTowerHeroMarkup){
+    SQ_AP_TOWER_NODE = document.createElement('section');
+    SQ_AP_TOWER_NODE.className = 'sq-chrono-hero sq-chrono-inline';
+    SQ_AP_TOWER_NODE.setAttribute('aria-label', 'Riffa Clock Tower');
+    SQ_AP_TOWER_NODE.innerHTML = window.sqTowerHeroMarkup('A', { cta:false });
+  }
+  return SQ_AP_TOWER_NODE;
+}
+function sqApVideoNode_(){
+  if(!PROMO_VIDEO_URL) return null;
+  if(!SQ_AP_VIDEO_NODE){
+    SQ_AP_VIDEO_NODE = document.createElement('div');
+    SQ_AP_VIDEO_NODE.className = 'sq-video-inline';
+    SQ_AP_VIDEO_NODE.appendChild(sqMakeVideoFrame_(PROMO_VIDEO_URL));
+  }
+  return SQ_AP_VIDEO_NODE;
+}
+/* Tower banner after 6 products on phones (3 rows of 2) / 2 rows on bigger screens;
+   video after the 12th product (or at the very end, above the footer, when the list is shorter). */
+function placeApBanners_(grid, show){
+  if(!grid) return;
+  const isWatches = typeof activeCategory === 'string' && /watch/i.test(activeCategory);
+  const tw = isWatches ? sqApTowerNode_() : null, vd = sqApVideoNode_();
+  if(SQ_AP_TOWER_NODE && SQ_AP_TOWER_NODE.parentNode) SQ_AP_TOWER_NODE.parentNode.removeChild(SQ_AP_TOWER_NODE);
+  [tw, vd].forEach(n => { if(n && n.parentNode) n.parentNode.removeChild(n); });
+  if(!show) return;
+  const cards = Array.from(grid.children).filter(el => el.hasAttribute('data-pid'));
+  if(!cards.length) return;
+  const cols = Math.max(1, getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length);
+  const towerAt = cols <= 2 ? 6 : cols * 2;
+  const videoAt = Math.ceil(12 / cols) * cols;
+  const put = (node, at) => { if(!node) return; if(cards.length > at) grid.insertBefore(node, cards[at]); else grid.appendChild(node); };
+  put(tw, towerAt);
+  put(vd, videoAt);
+  if(tw && window.sqTowerClockSync) window.sqTowerClockSync();
+  setTimeout(() => { document.querySelectorAll('.sq-video-frame video').forEach(v => v.play().catch(() => {})); }, 50);
+}
+function sqRefreshApBanners_(){
+  const ov = document.getElementById('apOverlay');
+  const grid = document.getElementById('apGrid');
+  if(!ov || !grid || !ov.classList.contains('show')) return;
+  const q = (document.getElementById('apSearchInput') || {}).value || '';
+  placeApBanners_(grid, !q.trim());
+}
+let sqApResizeT_ = 0;
+window.addEventListener('resize', () => { clearTimeout(sqApResizeT_); sqApResizeT_ = setTimeout(() => safeCall(sqRefreshApBanners_), 200); });
+
+function applyPromoVideoSetting(settings){
+  const url = String((settings && settings.promoVideoUrl) || '').trim();
+  if(url === PROMO_VIDEO_URL) return;
+  PROMO_VIDEO_URL = url;
+  if(SQ_AP_VIDEO_NODE && SQ_AP_VIDEO_NODE.parentNode) SQ_AP_VIDEO_NODE.parentNode.removeChild(SQ_AP_VIDEO_NODE);
+  SQ_AP_VIDEO_NODE = null;
+  const sec = document.getElementById('homeVideoSection');
+  if(sec){
+    sec.innerHTML = '';
+    if(url){ sec.appendChild(sqMakeVideoFrame_(url)); sec.style.display = ''; }
+    else sec.style.display = 'none';   // no link in admin = no section
+  }
+  safeCall(sqRefreshApBanners_);
+}
+
 /* ---------- media library (homepage video showcase) ---------- */
 let MEDIA_LAYOUT = 'carousel';
 function applyMediaLayoutSetting(settings){
@@ -8471,6 +8658,7 @@ async function loadSettings(){
     applyAnnouncementSettings(cached);
     applyReferEarnSettings(cached);
     applyMediaLayoutSetting(cached);
+    applyPromoVideoSetting(cached);
     applyPaymentSettings(cached);
     applyOrderChargesSettings(cached);
     applyBannerSettings(cached);
@@ -8490,6 +8678,7 @@ async function loadSettings(){
           applyAnnouncementSettings(data2.settings);
           applyReferEarnSettings(data2.settings);
           applyMediaLayoutSetting(data2.settings);
+    applyPromoVideoSetting(data2.settings);
           applyPaymentSettings(data2.settings);
           applyOrderChargesSettings(data2.settings);
           applyBannerSettings(data2.settings);
@@ -8510,6 +8699,7 @@ async function loadSettings(){
       applyAnnouncementSettings(data.settings);
       applyReferEarnSettings(data.settings);
       applyMediaLayoutSetting(data.settings);
+    applyPromoVideoSetting(data.settings);
       applyPaymentSettings(data.settings);
       applyOrderChargesSettings(data.settings);
       applyBannerSettings(data.settings);
@@ -8649,112 +8839,7 @@ observeReveal();
 </script>
 
 
-<script>
-/* Souqify interactive Bahrain chronograph hero */
-(function(){
-  const root=document.getElementById('sqChronographHero');
-  if(!root || root.dataset.ready) return;
-  root.dataset.ready='1';
-  const $=id=>document.getElementById(id);
-  const hour=$('sqHourHand'), minute=$('sqMinuteHand'), second=$('sqSecondHand');
-  const digital=$('sqBahrainDigital'), watch=$('sqWatchTilt'), crown=$('sqWatchCrown');
-  const reduceMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const zone='Asia/Bahrain';
-  const getTime=()=>{
-    const parts=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
-    const v={}; parts.forEach(p=>{if(p.type!=='literal')v[p.type]=Number(p.value)});
-    return {h:v.hour%24,m:v.minute,s:v.second};
-  };
-  let displayed=getTime(), lastTick=performance.now(), racing=false, raceStart=0, raceFrom=0, raceTo=0, frame=0;
-  const total=t=>t.h*3600+t.m*60+t.s;
-  const setHand=(el,deg)=>{if(el)el.style.transform='rotate('+deg+'deg)'};
-  function render(t){
-    setHand(hour,(t.h%12)*30+t.m*.5);
-    setHand(minute,t.m*6+t.s*.1);
-    setHand(second,t.s*6);
-    if(digital){
-      const pad=n=>String(n).padStart(2,'0');
-      digital.textContent=pad(t.h)+':'+pad(t.m)+':'+pad(t.s);
-    }
-  }
-  function tick(now){
-    const real=getTime();
-    if(racing){
-      const p=Math.min(1,(now-raceStart)/1450);
-      const eased=1-Math.pow(1-p,3);
-      let value=raceFrom+(raceTo-raceFrom)*eased;
-      value=((value%86400)+86400)%86400;
-      displayed={h:Math.floor(value/3600),m:Math.floor(value%3600/60),s:Math.floor(value%60)};
-      if(p>=1){racing=false;displayed=real;}
-    }else if(now-lastTick>850){
-      displayed=real;lastTick=now;
-    }
-    render(displayed);
-    frame=requestAnimationFrame(tick);
-  }
-  function fastForward(){
-    if(racing) return;
-    const real=getTime();
-    raceFrom=total(displayed);
-    raceTo=total(real);
-    if(raceTo<=raceFrom) raceTo+=86400;
-    raceStart=performance.now();
-    racing=true;
-  }
-  if(crown){
-    crown.addEventListener('click',fastForward);
-    crown.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fastForward();}});
-  }
-  render(displayed);
-  if(!reduceMotion) frame=requestAnimationFrame(tick);
-  else {setInterval(()=>{displayed=getTime();render(displayed)},1000);}
-  if(watch && !reduceMotion && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
-    const stage=watch.parentElement;
-    stage.addEventListener('pointermove',e=>{
-      const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-      watch.style.transform='rotateX('+(-y*12)+'deg) rotateY('+(x*15)+'deg) scale(1.015)';
-    });
-    stage.addEventListener('pointerleave',()=>watch.style.transform='rotateX(0deg) rotateY(0deg) scale(1)');
-  }
-  /* Draw a small, low-cost field of drifting gold particles. */
-  const canvas=$('sqChronoDust'),ctx=canvas&&canvas.getContext('2d');
-  if(canvas&&ctx&&!reduceMotion){
-    let w=0,h=0,dpr=1,particles=[];
-    const resize=()=>{
-      const r=root.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,1.5);w=r.width;h=r.height;
-      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-      particles=Array.from({length:Math.max(24,Math.min(64,Math.round(w/13)))},()=>({x:Math.random()*w,y:Math.random()*h,r:.5+Math.random()*1.5,v:.12+Math.random()*.35,a:.18+Math.random()*.48,phase:Math.random()*6.28}));
-    };
-    resize();window.addEventListener('resize',resize,{passive:true});
-    let dustFrame=0;
-    const draw=()=>{
-      ctx.clearRect(0,0,w,h);
-      particles.forEach(p=>{
-        p.y-=p.v;p.x+=Math.sin(p.phase+=.008)*.16;
-        if(p.y<-5){p.y=h+5;p.x=Math.random()*w;}
-        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-        ctx.fillStyle='rgba(220,194,126,'+p.a+')';ctx.shadowBlur=8;ctx.shadowColor='rgba(220,194,126,.35)';ctx.fill();
-      });
-      ctx.shadowBlur=0;dustFrame=requestAnimationFrame(draw);
-    };
-    dustFrame=requestAnimationFrame(draw);
-    document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(dustFrame)}else if(!dustFrame)dustFrame=requestAnimationFrame(draw)});
-  }
-  /* Generate precise minute/second indices around the dial. */
-  const ticks=$('sqWatchTicks');
-  if(ticks){
-    let out='';
-    for(let i=0;i<60;i++){
-      const a=i*Math.PI/30-Math.PI/2,major=i%5===0;
-      const r1=major?91:96,r2=major?101:100;
-      const x1=180+Math.cos(a)*r1,y1=180+Math.sin(a)*r1,x2=180+Math.cos(a)*r2,y2=180+Math.sin(a)*r2;
-      out+='<line x1="'+x1.toFixed(2)+'" y1="'+y1.toFixed(2)+'" x2="'+x2.toFixed(2)+'" y2="'+y2.toFixed(2)+'" stroke-width="'+(major?2:1)+'" opacity="'+(major?.9:.48)+'"/>';
-    }
-    ticks.innerHTML=out;
-  }
-  window.addEventListener('pagehide',()=>cancelAnimationFrame(frame),{once:true});
-})();
-</script>
+
 
 </body>
 </html>
