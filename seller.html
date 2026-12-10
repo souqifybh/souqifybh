@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sell on Souqify-bh | Seller Portal</title>
+<meta name="description" content="Sell your products to customers across Bahrain with Souqify-bh. We handle quality checks, delivery and payments.">
+<link rel="icon" href="android-chrome-192x192.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#46501B;--brand-d:#333C14;--lime:#E5FFB4;--ink:#262B1D;--soft:#6E7260;--line:#DEE2C9;--bg:#F7F8F0;--paper:#fff;--bad:#B34141;--ok:#2E7D32;--warn:#B7791F;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Poppins','Century Gothic',Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55}
+a{color:var(--brand)}img{max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.nav{background:var(--lime);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;text-decoration:none;color:var(--ink)}
+.logo img{width:30px;height:30px;border-radius:8px}.logo small{font-weight:600;color:var(--soft);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.nav .links{display:flex;gap:6px;align-items:center}
+.btn{display:inline-block;border:none;border-radius:10px;padding:11px 20px;font:700 13.5px 'Poppins',sans-serif;cursor:pointer;background:var(--brand);color:#fff;text-decoration:none}
+.btn:hover{background:var(--brand-d)}.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}.btn.sm{padding:7px 12px;font-size:12px;border-radius:8px}
+.btn.bad{background:var(--bad)}.btn.light{background:#fff;color:var(--brand);border:1.5px solid var(--line)}.btn:disabled{opacity:.55;cursor:wait}
+.hero{background:linear-gradient(160deg,var(--lime),#f3ffd9 60%,var(--bg));padding:70px 0 60px;text-align:center}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:0 0 14px;font-weight:800}
+.hero p{max-width:620px;margin:0 auto 26px;font-size:16px;color:var(--soft)}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.pill{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:30px;padding:5px 14px;font-size:12px;font-weight:700;margin-bottom:16px}
+section.blk{padding:54px 0}section.blk h2{font-size:26px;margin:0 0 6px;text-align:center;font-weight:800}
+.sub{text-align:center;color:var(--soft);margin:0 auto 30px;max-width:560px}
+.grid{display:grid;gap:16px}.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card .ic{font-size:28px;margin-bottom:8px}.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--soft);font-size:13.5px}
+.step{position:relative;padding-top:34px}.step .n{position:absolute;top:-14px;left:20px;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:grid;place-items:center}
+.band{background:var(--brand);color:#fff}.band h2,.band .sub{color:#fff}.band .card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}.band .card p{color:#e5ecd0}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:700}details p{color:var(--soft);margin:8px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:780px){.two{grid-template-columns:1fr}}
+.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}.field label .o{font-weight:500;color:var(--soft)}
+.field input,.field textarea,.field select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--brand)}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>.field{flex:1;min-width:140px}
+.msg{font-size:13px;min-height:18px;margin-top:8px;font-weight:600}.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
+footer{padding:28px 0;text-align:center;color:var(--soft);font-size:12.5px;border-top:1px solid var(--line)}
+/* portal */
+#portal{display:none}.pnav{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+.pnav button{border:1.5px solid var(--line);background:#fff;border-radius:30px;padding:8px 16px;font:700 13px 'Poppins',sans-serif;cursor:pointer;color:var(--ink)}
+.pnav button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--soft)}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+.tbl th{background:#F0F2E4;text-align:left;padding:10px;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}.tbl td{padding:10px;border-top:1px solid var(--line);vertical-align:middle}
+.scroll{overflow-x:auto}.thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#eee}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800;text-transform:uppercase;background:#eee}
+.b-approved,.b-qc_passed,.b-paid{background:#DDF3DE;color:#1F6B26}.b-pending,.b-new{background:#FFF1CF;color:#8A5A00}.b-rejected,.b-qc_failed{background:#FBDADA;color:#9B2C2C}.b-hold,.b-suspended{background:#E4E0F7;color:#4B3A9B}
+.b-accepted,.b-packed,.b-sent_to_warehouse,.b-received_at_warehouse{background:#DCEBFA;color:#1E4E8C}
+.note{background:#F5F7EE;border-radius:10px;padding:10px 12px;font-size:12.5px;margin-top:6px}.note.bad{background:#FBECEC;color:#8A2B2B}
+.terms{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;font-size:13px}.terms h4{margin:14px 0 4px;font-size:13.5px}.terms p{margin:0 0 6px;color:#3d4033}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding:30px 14px;overflow:auto;z-index:50}.modal.on{display:flex}.modal .box{background:#fff;border-radius:16px;max-width:680px;width:100%;padding:24px}
+.imgslots{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.slot{border:1.5px dashed var(--line);border-radius:10px;padding:8px;text-align:center;font-size:11px}.slot img{width:100%;height:84px;object-fit:cover;border-radius:6px;margin-bottom:6px;background:#f2f2f2}.slot input[type=text]{font-size:11px;padding:6px}
+.sh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}.sh h2{margin:0;font-size:20px}
+.empty{text-align:center;color:var(--soft);padding:30px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><img src="android-chrome-192x192.png" alt=""> Souqify-bh <small>Sellers</small></a>
+  <div class="links" id="navLinks"><a class="btn ghost sm" href="index.html">← Store</a><a class="btn sm" href="#login" id="navLogin">Seller login</a></div>
+</div></div>
+
+<!-- ================= BROCHURE ================= -->
+<div id="brochure">
+<header class="hero"><div class="wrap">
+  <span class="pill">🇧🇭 Souqify-bh Marketplace</span>
+  <h1>Sell your products to<br>all of Bahrain.</h1>
+  <p>List your products, manage your stock and orders from one simple dashboard. We handle quality checks, customer delivery and payments.</p>
+  <div class="cta"><a class="btn" href="#login">Seller login</a><a class="btn ghost" href="#enquiry">Become a seller</a></div>
+</div></header>
+
+<section class="blk"><div class="wrap">
+  <h2>Why sell with Souqify-bh?</h2><p class="sub">Focus on your products. We take care of the rest.</p>
+  <div class="grid g3">
+    <div class="card"><div class="ic">🛍️</div><h3>Ready-made customers</h3><p>Your products appear alongside our catalogue, with your store name shown on every product.</p></div>
+    <div class="card"><div class="ic">📦</div><h3>Inventory in your hands</h3><p>Add products, update stock and switch items on or off whenever you like.</p></div>
+    <div class="card"><div class="ic">✅</div><h3>Quality checked</h3><p>Every product is inspected once at the Souqify warehouse before it reaches the customer.</p></div>
+    <div class="card"><div class="ic">🔔</div><h3>Instant order emails</h3><p>Get an email for every new order, and update the status right from your dashboard.</p></div>
+    <div class="card"><div class="ic">🚚</div><h3>We deliver</h3><p>Send your orders to our warehouse; Souqify delivers to the customer across Bahrain.</p></div>
+    <div class="card"><div class="ic">💰</div><h3>Clear payouts</h3><p>See sales, platform fees and payouts for every order. No hidden numbers.</p></div>
+  </div>
+</div></section>
+
+<section class="blk band"><div class="wrap">
+  <h2>How it works</h2><p class="sub">From enquiry to your first sale in 5 steps.</p>
+  <div class="grid g4">
+    <div class="card step"><span class="n">1</span><h3>Enquire</h3><p>Send us a short enquiry about your business and products.</p></div>
+    <div class="card step"><span class="n">2</span><h3>Get your account</h3><p>Our team registers you and emails your login details.</p></div>
+    <div class="card step"><span class="n">3</span><h3>Accept terms &amp; list</h3><p>Accept the seller terms (PDF copy emailed to you) and add your products.</p></div>
+    <div class="card step"><span class="n">4</span><h3>Approval</h3><p>We review each product and email you: approved, rejected or on hold, with reasons.</p></div>
+    <div class="card step"><span class="n">5</span><h3>Sell &amp; ship</h3><p>Receive orders, send to our warehouse, and get paid.</p></div>
+  </div>
+</div></section>
+
+<section class="blk"><div class="wrap">
+  <h2>Simple, fair charges</h2><p class="sub">You only pay when you sell.</p>
+  <div class="grid g3">
+    <div class="card"><div class="ic">🏷️</div><h3>Platform fee</h3><p>A small percentage of each sale (shown to you per product when it is approved).</p></div>
+    <div class="card"><div class="ic">🚛</div><h3>Delivery charges</h3><p>Delivery is paid by the seller and deducted from your payout for the order.</p></div>
+    <div class="card"><div class="ic">🆓</div><h3>No listing fee</h3><p>Registration and listing are free. Add as many products as you want.</p></div>
+  </div>
+</div></section>
+
+<section class="blk" style="background:#fff"><div class="wrap" style="max-width:760px">
+  <h2>Good to know</h2><p class="sub">The key rules of selling on Souqify-bh.</p>
+  <details><summary>Who is responsible for product quality and complaints?</summary><p>The seller. Any complaint about a product or its quality is the seller's responsibility. The warehouse check is a visual inspection only.</p></details>
+  <details><summary>What products are not allowed?</summary><p>Anything illegal, counterfeit, unsafe or restricted. If a product or store is found to be illegal, the person or store is solely responsible.</p></details>
+  <details><summary>Do I need a Commercial Registration (CR)?</summary><p>A CR number is optional at registration. We may ask for it for some product categories.</p></details>
+  <details><summary>How long does product approval take?</summary><p>Our team reviews products as quickly as possible and emails you each decision with reasons.</p></details>
+  <details><summary>How do I get paid?</summary><p>After an order is delivered and the return window has passed, your payout (sales minus platform fee and delivery charge) is sent to you.</p></details>
+</div></section>
+
+<section class="blk" id="login"><div class="wrap"><div class="two">
+  <div class="card">
+    <h2 style="text-align:left;font-size:22px">Seller login</h2><p style="color:var(--soft);margin:4px 0 16px">For registered sellers. Accounts are created by our team.</p>
+    <div class="field"><label>Email</label><input id="lEmail" type="email" autocomplete="username"></div>
+    <div class="field"><label>Password</label><input id="lPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <button class="btn" id="lBtn" onclick="doLogin()">Log in</button>
+    <a href="#" onclick="forgot();return false" style="margin-left:12px;font-size:13px">Forgot password?</a>
+    <div class="msg" id="lMsg"></div>
+  </div>
+  <div class="card" id="enquiry">
+    <h2 style="text-align:left;font-size:22px">Become a seller</h2><p style="color:var(--soft);margin:4px 0 16px">Tell us about your business. We'll get back to you within 1–2 working days.</p>
+    <div class="row"><div class="field"><label>Business / store name *</label><input id="eBiz"></div><div class="field"><label>Contact name *</label><input id="eName"></div></div>
+    <div class="row"><div class="field"><label>Email *</label><input id="eEmail" type="email"></div><div class="field"><label>Phone / WhatsApp *</label><input id="ePhone" type="tel"></div></div>
+    <div class="row"><div class="field"><label>What do you sell?</label><input id="eType" placeholder="e.g. watches, accessories"></div><div class="field"><label>CR number <span class="o">(optional)</span></label><input id="eCr"></div></div>
+    <div class="field"><label>Message <span class="o">(optional)</span></label><textarea id="eMsg" rows="3"></textarea></div>
+    <button class="btn" id="eBtn" onclick="sendEnquiry()">Send enquiry</button>
+    <div class="msg" id="eMsgOut"></div>
+  </div>
+</div></div></section>
+</div>
+
+<!-- ================= PORTAL ================= -->
+<div id="portal"><div class="wrap">
+  <div class="sh" style="margin-top:22px"><div><h2 id="pHello">Welcome</h2><span style="color:var(--soft);font-size:12.5px" id="pSub"></span></div><button class="btn light sm" onclick="logout()">Log out</button></div>
+
+  <div id="gateTerms" style="display:none">
+    <div class="card">
+      <h2 style="margin:0 0 4px;font-size:20px">Seller Terms &amp; Conditions</h2>
+      <p style="color:var(--soft);margin:0 0 12px">Please read and accept to continue. A PDF copy will be emailed to you and to Souqify as your acceptance record.</p>
+      <div class="terms" id="termsBox">Loading…</div>
+      <label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-weight:600"><input type="checkbox" id="tAccept" style="margin-top:4px"> <span>I have read and agree to the Souqify-bh Seller Terms &amp; Conditions on behalf of myself and my business.</span></label>
+      <button class="btn" id="tBtn" onclick="acceptTerms()">Accept &amp; continue</button>
+      <div class="msg" id="tMsg"></div>
+    </div>
+  </div>
+
+  <div id="gatePw" style="display:none"><div class="card" style="max-width:460px">
+    <h2 style="margin:0 0 4px;font-size:20px">Choose your password</h2><p style="color:var(--soft);margin:0 0 12px">For your security, replace the temporary password.</p>
+    <div class="field"><label>New password (min 8 characters)</label><input id="pw1" type="password"></div>
+    <div class="field"><label>Repeat password</label><input id="pw2" type="password"></div>
+    <button class="btn" onclick="setPw(true)">Save password</button><div class="msg" id="pwMsg"></div>
+  </div></div>
+
+  <div id="main" style="display:none">
+    <div class="pnav" id="pnav">
+      <button data-t="overview" class="on">Overview</button><button data-t="products">My products</button><button data-t="orders">Orders</button><button data-t="profile">Profile &amp; terms</button>
+    </div>
+    <div id="t-overview"></div><div id="t-products" style="display:none"></div><div id="t-orders" style="display:none"></div><div id="t-profile" style="display:none"></div>
+  </div>
+</div></div>
+
+<!-- product modal -->
+<div class="modal" id="pModal"><div class="box">
+  <div class="sh"><h2 id="pmTitle">Add product</h2><button class="btn light sm" onclick="closeModal()">✕</button></div>
+  <div class="note" id="pmNote">Your product is reviewed by our team before it goes live. You'll receive an email with the decision.</div>
+  <input type="hidden" id="pmId">
+  <div class="field" style="margin-top:12px"><label>Product name *</label><input id="pmName"></div>
+  <div class="row"><div class="field"><label>Selling price (BHD) *</label><input id="pmPrice" type="number" step="0.001" min="0"></div><div class="field"><label>Compare-at price <span class="o">(optional, higher)</span></label><input id="pmCompare" type="number" step="0.001" min="0"></div><div class="field"><label>Stock *</label><input id="pmStock" type="number" min="0" step="1"></div></div>
+  <div class="row"><div class="field"><label>Category *</label><input id="pmCat" list="catList" placeholder="Choose or type"><datalist id="catList"></datalist></div><div class="field"><label>Colours <span class="o">(comma separated)</span></label><input id="pmColors"></div></div>
+  <div class="field"><label>Short description <span class="o">(shown on the card)</span></label><input id="pmShort" maxlength="140"></div>
+  <div class="field"><label>Description *</label><textarea id="pmDesc" rows="4"></textarea></div>
+  <div class="field"><label>Key features <span class="o">(one per line)</span></label><textarea id="pmFeat" rows="3"></textarea></div>
+  <div class="field"><label>More details / specifications <span class="o">(optional)</span></label><textarea id="pmMore" rows="2"></textarea></div>
+  <label style="font-size:12px;font-weight:700">Images * (up to 5, first is the main image)</label>
+  <div class="imgslots" id="imgSlots"></div>
+  <p style="font-size:11.5px;color:var(--soft)" id="upHint"></p>
+  <button class="btn" id="pmBtn" onclick="saveProduct()">Submit for approval</button><div class="msg" id="pmMsg"></div>
+</div></div>
+
+<footer><div class="wrap">© Souqify-bh · Shop more. Pay less. · Questions? <a href="#" id="waLink" target="_blank">WhatsApp us</a></div></footer>
+
+<script>
+const CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbw3Qt1WWluoc0nP0mfTHx3AGvMOrsqwsBvTZm-9RL4iJ947YJEVViOgx-YFUJNc9zo1/exec',
+  WHATSAPP: '97335184023',
+  // Optional: enable image upload from the seller's phone/computer (Cloudinary → Settings → Upload → unsigned preset).
+  CLOUDINARY_CLOUD: '', CLOUDINARY_PRESET: ''
+};
+document.getElementById('waLink').href = 'https://wa.me/' + CONFIG.WHATSAPP;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bhd = n => (Number(n) || 0).toFixed(3) + ' BHD';
+const LABEL = { new:'New order', accepted:'Accepted', packed:'Packed', sent_to_warehouse:'Sent to warehouse', received_at_warehouse:'At warehouse', qc_passed:'QC passed', qc_failed:'QC failed', rejected:'Rejected' };
+let TOKEN = sessionStorage.getItem('sq_seller_token') || '', DASH = null, PRODUCTS = [], ORDERS = [], CATS = [];
+
+async function api(payload){
+  try{
+    const r = await fetch(CONFIG.API_URL, { method:'POST', body: JSON.stringify(Object.assign({ token: TOKEN }, payload)) });
+    const d = await r.json();
+    if(d.authExpired){ logout(true); }
+    return d;
+  }catch(e){ return { ok:false, error:'Connection problem. Please check your internet and try again.' }; }
+}
+function setMsg(id, text, ok){ const el = $(id); el.textContent = text || ''; el.className = 'msg ' + (text ? (ok ? 'ok' : 'err') : ''); }
+
+/* ---------- public: enquiry ---------- */
+async function sendEnquiry(){
+  const b = $('eBtn'); b.disabled = true; setMsg('eMsgOut','Sending…',true);
+  const d = await api({ action:'submitSellerEnquiry', businessName:$('eBiz').value, contactName:$('eName').value, email:$('eEmail').value, phone:$('ePhone').value, productType:$('eType').value, crNumber:$('eCr').value, message:$('eMsg').value });
+  b.disabled = false;
+  if(d.ok){ setMsg('eMsgOut','✓ Thank you! Your enquiry was sent. Check your email for confirmation.',true); ['eBiz','eName','eEmail','ePhone','eType','eCr','eMsg'].forEach(i => $(i).value=''); }
+  else setMsg('eMsgOut', d.error || 'Could not send.', false);
+}
+async function forgot(){
+  const email = $('lEmail').value.trim(); if(!email){ setMsg('lMsg','Enter your email above first.',false); return; }
+  const d = await api({ action:'sellerForgotPassword', email }); setMsg('lMsg', d.message || d.error, !!d.ok);
+}
+
+/* ---------- login ---------- */
+async function doLogin(){
+  const b = $('lBtn'); b.disabled = true; setMsg('lMsg','Logging in…',true);
+  const d = await api({ action:'sellerLogin', email:$('lEmail').value, password:$('lPass').value, token:'' });
+  b.disabled = false;
+  if(!d.ok){ setMsg('lMsg', d.error, false); return; }
+  TOKEN = d.token; sessionStorage.setItem('sq_seller_token', TOKEN); sessionStorage.setItem('sq_seller_flags', JSON.stringify({ t:d.termsAccepted, p:d.mustChangePassword }));
+  $('lPass').value = ''; setMsg('lMsg','');
+  enterPortal({ termsAccepted:d.termsAccepted, mustChangePassword:d.mustChangePassword, seller:d.seller });
+}
+function logout(expired){
+  TOKEN=''; sessionStorage.removeItem('sq_seller_token'); sessionStorage.removeItem('sq_seller_flags');
+  $('portal').style.display='none'; $('brochure').style.display='block'; $('navLogin').style.display='';
+  if(expired === true) setMsg('lMsg','Session expired. Please log in again.',false);
+  window.scrollTo(0,0);
+}
+function enterPortal(info){
+  $('brochure').style.display='none'; $('portal').style.display='block'; $('navLogin').style.display='none'; window.scrollTo(0,0);
+  $('pHello').textContent = 'Welcome, ' + (info.seller ? info.seller.businessName : 'seller');
+  $('pSub').textContent = info.seller ? info.seller.email : '';
+  ['gateTerms','gatePw','main'].forEach(i => $(i).style.display='none');
+  if(info.mustChangePassword){ $('gatePw').style.display='block'; return; }
+  if(!info.termsAccepted){ loadTerms(); $('gateTerms').style.display='block'; return; }
+  $('main').style.display='block'; loadAll();
+}
+async function setPw(first){
+  const a = $('pw1').value, b = $('pw2').value;
+  if(a !== b){ setMsg('pwMsg','Passwords do not match.',false); return; }
+  const d = await api({ action:'sellerChangePassword', newPassword:a }); 
+  if(!d.ok){ setMsg('pwMsg', d.error, false); return; }
+  $('pw1').value=$('pw2').value=''; setMsg('pwMsg','');
+  const dash = await api({ action:'sellerGetDashboard' });
+  if(dash.ok) enterPortal({ termsAccepted:dash.termsAccepted, mustChangePassword:dash.mustChangePassword, seller:dash.seller });
+}
+
+/* ---------- terms ---------- */
+async function loadTerms(){
+  const d = await api({ action:'sellerGetTerms' });
+  $('termsBox').innerHTML = d.ok ? d.sections.map(s => '<h4>'+esc(s.t)+'</h4>'+s.p.map(p => '<p>'+esc(p)+'</p>').join('')).join('') + '<p style="color:var(--soft)">Version '+esc(d.version)+'</p>' : esc(d.error);
+}
+async function acceptTerms(){
+  if(!$('tAccept').checked){ setMsg('tMsg','Please tick the box to accept.',false); return; }
+  const b = $('tBtn'); b.disabled = true; setMsg('tMsg','Saving and emailing your PDF copy…',true);
+  const d = await api({ action:'sellerAcceptTerms', accept:true }); b.disabled = false;
+  if(!d.ok){ setMsg('tMsg', d.error, false); return; }
+  setMsg('tMsg', d.pdfSent ? '✓ Accepted. A PDF copy was sent to your email.' : '✓ Accepted. (We could not email the PDF; contact support if you need a copy.)', true);
+  setTimeout(() => { $('gateTerms').style.display='none'; $('main').style.display='block'; loadAll(); }, 900);
+}
+
+/* ---------- portal tabs ---------- */
+document.querySelectorAll('#pnav button').forEach(b => b.onclick = () => showTab(b.dataset.t));
+function showTab(t){
+  document.querySelectorAll('#pnav button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  ['overview','products','orders','profile'].forEach(x => $('t-'+x).style.display = x === t ? 'block' : 'none');
+}
+async function loadAll(){
+  const [d, p, o] = await Promise.all([api({ action:'sellerGetDashboard' }), api({ action:'sellerListProducts' }), api({ action:'sellerListOrders' })]);
+  if(!d.ok) return;
+  DASH = d; CATS = d.categories || []; PRODUCTS = p.products || []; ORDERS = o.orders || [];
+  $('catList').innerHTML = CATS.map(c => '<option value="'+esc(c)+'">').join('');
+  renderOverview(); renderProducts(); renderOrders(); renderProfile();
+}
+function renderOverview(){
+  const s = DASH.stats, attn = PRODUCTS.filter(p => ['rejected','hold'].indexOf(p.approvalStatus) !== -1);
+  $('t-overview').innerHTML = `<div class="stats">
+    <div class="stat"><b>${s.live}</b><span>Live products</span></div><div class="stat"><b>${s.pending}</b><span>Awaiting approval</span></div>
+    <div class="stat"><b>${s.openOrders}</b><span>Open orders</span></div><div class="stat"><b>${s.lowStock}</b><span>Low stock (≤3)</span></div>
+    <div class="stat"><b>${bhd(s.totalSales)}</b><span>Total sales</span></div><div class="stat"><b>${bhd(s.pendingPayout)}</b><span>Payout pending</span></div><div class="stat"><b>${bhd(s.paidOut)}</b><span>Paid out</span></div></div>
+    ${attn.length ? '<h3>Needs your attention</h3>' + attn.map(p => `<div class="card" style="margin-bottom:10px"><b>${esc(p.name)}</b> <span class="badge b-${p.approvalStatus}">${p.approvalStatus}</span><div class="note bad">${esc(p.approvalReason || 'No reason given.')}</div><button class="btn sm" style="margin-top:8px" onclick="editProduct('${p.id}')">Edit &amp; resubmit</button></div>`).join('') : ''}
+    ${s.openOrders ? `<div class="note" style="margin-top:12px">You have <b>${s.openOrders}</b> open order(s). <a href="#" onclick="showTab('orders');return false">View orders →</a></div>` : ''}
+    <div class="note" style="margin-top:12px">Platform fee: <b>${esc(DASH.defaultFeePct)}%</b> by default (your fee per product is shown when it is approved) · Delivery charge: <b>${bhd(DASH.deliveryCharge)}</b> per order, paid by the seller.</div>`;
+}
+function renderProducts(){
+  $('t-products').innerHTML = `<div class="sh"><h2>My products</h2><button class="btn" onclick="openProductModal()">+ Add product</button></div>` + (PRODUCTS.length ? `<div class="scroll"><table class="tbl"><tr><th></th><th>Product</th><th>Price</th><th>Stock</th><th>Status</th><th>Fee</th><th></th></tr>` + PRODUCTS.map(p => {
+    const st = p.approvalStatus || 'approved', ok = st === 'approved';
+    return `<tr><td><img class="thumb" src="${esc(p.images[0] || '')}" alt=""></td><td><b>${esc(p.name)}</b><br><span style="color:var(--soft);font-size:12px">${esc(p.category)}</span>${(!ok && p.approvalReason) ? `<div class="note ${st==='approved'?'':'bad'}">${esc(p.approvalReason)}</div>` : ''}</td>
+    <td>${bhd(p.price)}</td>
+    <td><input type="number" min="0" value="${Number(p.stock)||0}" style="width:70px;padding:6px;border:1.5px solid var(--line);border-radius:8px" onchange="setStock('${p.id}',this.value)"></td>
+    <td><span class="badge b-${st}">${st}</span>${ok ? `<br><label style="font-size:12px"><input type="checkbox" ${p.active===true||p.active==='TRUE'?'checked':''} onchange="setActive('${p.id}',this.checked)"> Visible</label>` : ''}</td>
+    <td style="font-size:12px">${ok && p.platformFeePct !== '' ? esc(p.platformFeePct)+'%'+(Number(p.platformFeeFixed)>0?' + '+Number(p.platformFeeFixed).toFixed(3):'') : '-'}</td>
+    <td style="white-space:nowrap"><button class="btn light sm" onclick="editProduct('${p.id}')">Edit</button> <button class="btn bad sm" onclick="delProduct('${p.id}')">✕</button></td></tr>`;
+  }).join('') + '</table></div>' : '<div class="empty card">No products yet. Add your first product. It will be sent to our team for approval.</div>');
+}
+async function setStock(id, v){ const d = await api({ action:'sellerUpdateStock', id, stock:v }); if(!d.ok) alert(d.error); else loadAll(); }
+async function setActive(id, v){ const d = await api({ action:'sellerUpdateStock', id, active:v }); if(!d.ok){ alert(d.error); loadAll(); } }
+async function delProduct(id){ if(!confirm('Delete this product permanently?')) return; const d = await api({ action:'sellerDeleteProduct', id }); if(!d.ok) alert(d.error); loadAll(); }
+
+/* ---------- product modal ---------- */
+function buildSlots(vals){
+  $('imgSlots').innerHTML = [0,1,2,3,4].map(i => `<div class="slot"><img id="sp${i}" src="${esc(vals[i]||'')}" onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'"><input type="text" id="si${i}" placeholder="${i?'Image '+(i+1)+' link':'Main image link'}" value="${esc(vals[i]||'')}" oninput="$('sp${i}').src=this.value">${CONFIG.CLOUDINARY_CLOUD?`<input type="file" accept="image/*" onchange="uploadImg(${i},this)" style="font-size:10px;margin-top:4px;width:100%">`:''}</div>`).join('');
+  $('upHint').textContent = CONFIG.CLOUDINARY_CLOUD ? 'Upload a photo or paste an https:// image link.' : 'Paste direct https:// links to your product images (e.g. from Cloudinary, Imgur or your own website).';
+}
+async function uploadImg(i, input){
+  const f = input.files[0]; if(!f) return; setMsg('pmMsg','Uploading image…',true);
+  const fd = new FormData(); fd.append('file', f); fd.append('upload_preset', CONFIG.CLOUDINARY_PRESET);
+  try{ const r = await fetch('https://api.cloudinary.com/v1_1/'+CONFIG.CLOUDINARY_CLOUD+'/image/upload', { method:'POST', body:fd }); const j = await r.json();
+    if(j.secure_url){ $('si'+i).value = j.secure_url; $('sp'+i).src = j.secure_url; setMsg('pmMsg',''); } else setMsg('pmMsg','Upload failed.',false);
+  }catch(e){ setMsg('pmMsg','Upload failed.',false); }
+}
+function openProductModal(p){
+  p = p || {};
+  $('pmTitle').textContent = p.id ? 'Edit product' : 'Add product';
+  $('pmId').value = p.id || ''; $('pmName').value = p.name || ''; $('pmPrice').value = p.price || ''; $('pmCompare').value = p.compareAtPrice || '';
+  $('pmStock').value = p.stock != null ? p.stock : ''; $('pmCat').value = p.category || ''; $('pmColors').value = p.colors || '';
+  $('pmShort').value = p.shortDescription || ''; $('pmDesc').value = p.description || ''; $('pmFeat').value = p.features || ''; $('pmMore').value = p.moreDetails || '';
+  buildSlots(p.images || []); setMsg('pmMsg','');
+  $('pmNote').textContent = p.id && (p.approvalStatus === 'approved') ? 'Changing the name, description, images, category or price sends this product back for approval (it is hidden until re-approved). Stock changes are instant.' : 'Your product is reviewed by our team before it goes live. You will receive an email with the decision.';
+  $('pModal').classList.add('on');
+}
+function closeModal(){ $('pModal').classList.remove('on'); }
+function editProduct(id){ const p = PRODUCTS.find(x => x.id === id); if(p){ showTab('products'); openProductModal(p); } }
+async function saveProduct(){
+  const b = $('pmBtn'); b.disabled = true; setMsg('pmMsg','Saving…',true);
+  const d = await api({ action:'sellerSaveProduct', id:$('pmId').value || undefined, name:$('pmName').value, price:$('pmPrice').value, compareAtPrice:$('pmCompare').value, stock:$('pmStock').value,
+    category:$('pmCat').value, colors:$('pmColors').value, shortDescription:$('pmShort').value, description:$('pmDesc').value, features:$('pmFeat').value, moreDetails:$('pmMore').value,
+    images:[0,1,2,3,4].map(i => $('si'+i).value.trim()).filter(Boolean) });
+  b.disabled = false;
+  if(!d.ok){ setMsg('pmMsg', d.error, false); return; }
+  closeModal(); await loadAll(); alert(d.status === 'pending' ? '✓ Submitted! Our team will review it and email you the decision.' : '✓ Saved.');
+}
+
+/* ---------- orders ---------- */
+function renderOrders(){
+  $('t-orders').innerHTML = `<div class="sh"><h2>Orders</h2><button class="btn light sm" onclick="loadAll()">↻ Refresh</button></div>` + (ORDERS.length ? ORDERS.map(o => {
+    const next = { new:['accepted','rejected'], accepted:['packed','rejected'], packed:['sent_to_warehouse','rejected'] }[o.sellerStatus] || [];
+    const cancelled = o.customerStatus === 'cancelled';
+    return `<div class="card" style="margin-bottom:12px"><div class="sh" style="margin-bottom:6px"><div><b>${esc(o.orderId)}</b> <span style="color:var(--soft);font-size:12px">${o.placedAt ? new Date(o.placedAt).toLocaleString() : ''}</span></div>
+      <div><span class="badge b-${o.sellerStatus}">${esc(LABEL[o.sellerStatus] || o.sellerStatus)}</span> ${cancelled ? '<span class="badge b-rejected">Customer cancelled</span>' : ''}</div></div>
+      ${o.items.map(i => `<div style="display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)"><img class="thumb" src="${esc(i.image||'')}" onerror="this.style.visibility='hidden'"><div style="flex:1">${esc(i.name)}${i.color?' · '+esc(i.color):''}<br><span style="color:var(--soft);font-size:12px">Qty ${i.qty} × ${bhd(i.price)}</span></div></div>`).join('')}
+      <div style="font-size:13px;margin-top:8px">Sales <b>${bhd(o.gross)}</b> · Platform fee ${bhd(o.platformFee)} · Delivery ${bhd(o.deliveryCharge)} · <b>Your payout ${bhd(o.net)}</b> <span class="badge b-${o.payoutStatus}">${esc(o.payoutStatus||'pending')}</span></div>
+      ${o.sellerNote ? `<div class="note">${esc(o.sellerNote)}</div>` : ''}
+      ${(!cancelled && next.length) ? `<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">${next.map(n => `<button class="btn sm ${n==='rejected'?'bad':''}" onclick="setOrder('${esc(o.orderId)}','${n}')">${n==='rejected'?'Reject order':'Mark '+esc(LABEL[n])}</button>`).join('')}</div>` : ''}
+    </div>`;
+  }).join('') : '<div class="empty card">No orders yet. When a customer buys your product you\'ll get an email and see it here.</div>');
+}
+async function setOrder(orderId, status){
+  let note = '';
+  if(status === 'rejected'){ note = prompt('Why are you rejecting this order? (required)'); if(!note) return; }
+  else if(!confirm('Update order to "'+(LABEL[status]||status)+'"?')) return;
+  const d = await api({ action:'sellerUpdateOrder', orderId, status, note }); if(!d.ok) alert(d.error); loadAll();
+}
+
+/* ---------- profile ---------- */
+function renderProfile(){
+  const s = DASH.seller;
+  $('t-profile').innerHTML = `<div class="two"><div class="card"><h3 style="margin-top:0">Business details</h3>
+    <div class="field"><label>Store name</label><input value="${esc(s.businessName)}" disabled></div>
+    <div class="row"><div class="field"><label>Contact name</label><input id="prName" value="${esc(s.contactName)}"></div><div class="field"><label>Phone</label><input id="prPhone" value="${esc(s.phone)}"></div></div>
+    <div class="row"><div class="field"><label>Flat / shop</label><input id="prFlat" value="${esc(s.flat)}"></div><div class="field"><label>Building *</label><input id="prBld" value="${esc(s.building)}"></div><div class="field"><label>Road *</label><input id="prRoad" value="${esc(s.road)}"></div></div>
+    <div class="row"><div class="field"><label>Block *</label><input id="prBlock" value="${esc(s.block)}"></div><div class="field"><label>Area *</label><input id="prArea" value="${esc(s.area)}"></div></div>
+    <div class="field"><label>CR number <span class="o">(optional)</span></label><input id="prCr" value="${esc(s.crNumber)}"></div>
+    <button class="btn" onclick="saveProfile()">Save details</button><div class="msg" id="prMsg"></div></div>
+    <div><div class="card"><h3 style="margin-top:0">Change password</h3>
+      <div class="field"><label>Current password</label><input id="cpOld" type="password"></div><div class="field"><label>New password (min 8)</label><input id="cpNew" type="password"></div>
+      <button class="btn" onclick="changePw()">Update password</button><div class="msg" id="cpMsg"></div></div>
+    <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Terms &amp; Conditions</h3><p style="color:var(--soft)">Accepted: <b>${esc(s.termsAcceptedAt || '-')}</b> (v${esc(s.termsVersion)}). The signed PDF copy was emailed to you.</p></div></div></div>`;
+}
+async function saveProfile(){
+  const d = await api({ action:'sellerUpdateProfile', contactName:$('prName').value, phone:$('prPhone').value, flat:$('prFlat').value, building:$('prBld').value, road:$('prRoad').value, block:$('prBlock').value, area:$('prArea').value, crNumber:$('prCr').value });
+  setMsg('prMsg', d.ok ? '✓ Saved.' : d.error, !!d.ok); if(d.ok) loadAll();
+}
+async function changePw(){
+  if($('cpNew').value.length < 8){ setMsg('cpMsg','Password must be at least 8 characters.',false); return; }
+  const d = await api({ action:'sellerChangePassword', oldPassword:$('cpOld').value, newPassword:$('cpNew').value });
+  setMsg('cpMsg', d.ok ? '✓ Password updated.' : d.error, !!d.ok); if(d.ok){ $('cpOld').value=$('cpNew').value=''; }
+}
+
+/* ---------- resume session ---------- */
+(async function init(){
+  if(!TOKEN) return;
+  const d = await api({ action:'sellerGetDashboard' });
+  if(d.ok){ enterPortal({ termsAccepted:d.termsAccepted, mustChangePassword:d.mustChangePassword, seller:d.seller }); }
+})();
+</script>
+</body>
+</html>
