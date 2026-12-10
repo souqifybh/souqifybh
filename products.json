@@ -29,6 +29,8 @@
     "preorder": "",
     "preorderDays": "",
     "preorderDate": "",
+    "sellerName": "",
+    "approvalStatus": "",
     "images": [
       "https://res.cloudinary.com/cxcbhpbm/image/upload/v1785307430/Screenshot_2026-07-29_093924_mxbhsu.jpg",
       "https://res.cloudinary.com/cxcbhpbm/image/upload/v1785316217/5b370144-d531-4934-b9f6-69d6c2a7199e_map6ld.avif",
@@ -73,6 +75,8 @@
     "preorder": "",
     "preorderDays": "",
     "preorderDate": "",
+    "sellerName": "",
+    "approvalStatus": "",
     "images": [
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1787211747/b18159ce-82cb-4007-be64-3363e6723194.avif",
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1787211240/c87bf18c-98d8-4608-85cc-4687ac264029.avif",
@@ -117,6 +121,8 @@
     "preorder": "",
     "preorderDays": "",
     "preorderDate": "",
+    "sellerName": "",
+    "approvalStatus": "",
     "images": [
       "https://res.cloudinary.com/cxcbhpbm/image/upload/v1785600047/IMG_8792_k8ezpt.jpg",
       "https://res.cloudinary.com/cxcbhpbm/image/upload/v1785600048/IMG_8790_b2c8ns.jpg",
@@ -161,6 +167,8 @@
     "preorder": "",
     "preorderDays": "",
     "preorderDate": "",
+    "sellerName": "",
+    "approvalStatus": "",
     "images": [
       "https://res.cloudinary.com/cxcbhpbm/image/upload/v1786362984/IMG_8976_zjs3an.jpg",
       "https://res.cloudinary.com/cxcbhpbm/image/upload/v1786362984/IMG_8977_juifih.jpg",
@@ -205,6 +213,8 @@
     "preorder": "",
     "preorderDays": "",
     "preorderDate": "",
+    "sellerName": "",
+    "approvalStatus": "",
     "images": [
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1789209816/ChatGPT_Image_Sep_12_2026_01_37_59_PM.png",
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1789209893/choco-truffle-cake0005choc-AA.jpg",
@@ -249,6 +259,8 @@
     "preorder": "",
     "preorderDays": "",
     "preorderDate": "",
+    "sellerName": "",
+    "approvalStatus": "",
     "images": [
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1789375535/1797482A-73FE-4062-8F10-D1B0A61F9828.png",
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1789375535/3F5BD647-B0D4-444B-91AC-328FE04CE06C.png"
@@ -291,6 +303,8 @@
     "preorder": false,
     "preorderDays": 0,
     "preorderDate": "",
+    "sellerName": "",
+    "approvalStatus": "",
     "images": [
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1791140909/IMG_1025.jpg",
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1789455496/IMG_0199.jpg",
@@ -335,6 +349,8 @@
     "preorder": false,
     "preorderDays": 0,
     "preorderDate": "",
+    "sellerName": "",
+    "approvalStatus": "",
     "images": [
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1791142578/IMG_1033.jpg",
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1789455494/IMG_0226.jpg",
@@ -379,6 +395,8 @@
     "preorder": false,
     "preorderDays": 0,
     "preorderDate": "",
+    "sellerName": "",
+    "approvalStatus": "",
     "images": [
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1791142579/IMG_1034.jpg",
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1789455497/IMG_0218.jpg",
@@ -424,6 +442,8 @@
     "preorder": false,
     "preorderDays": 0,
     "preorderDate": "",
+    "sellerName": "",
+    "approvalStatus": "",
     "images": [
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1791173835/IMG_1053.jpg",
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1789498009/IMG_0267.jpg",
@@ -468,6 +488,8 @@
     "preorder": false,
     "preorderDays": 0,
     "preorderDate": "",
+    "sellerName": "",
+    "approvalStatus": "",
     "images": [
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1791173835/IMG_1054.jpg",
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1789498109/IMG_0292.jpg",
@@ -512,6 +534,8 @@
     "preorder": false,
     "preorderDays": 0,
     "preorderDate": "",
+    "sellerName": "",
+    "approvalStatus": "",
     "images": [
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1791173835/IMG_1055.jpg",
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1789498134/IMG_0296.jpg",
@@ -556,6 +580,8 @@
     "preorder": false,
     "preorderDays": 0,
     "preorderDate": "",
+    "sellerName": "",
+    "approvalStatus": "",
     "images": [
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1791173835/IMG_1056.jpg",
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1789534110/IMG_0326.jpg",
@@ -600,6 +626,8 @@
     "preorder": false,
     "preorderDays": 0,
     "preorderDate": "",
+    "sellerName": "",
+    "approvalStatus": "",
     "images": [
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1791173835/IMG_1057.jpg",
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1789534183/IMG_0334.jpg",
@@ -644,6 +672,8 @@
     "preorder": "",
     "preorderDays": "",
     "preorderDate": "",
+    "sellerName": "",
+    "approvalStatus": "",
     "images": [
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1791031638/IMG_0951.jpg",
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1791031638/IMG_0964.jpg",
@@ -687,6 +717,8 @@
     "preorder": false,
     "preorderDays": 0,
     "preorderDate": "",
+    "sellerName": "",
+    "approvalStatus": "",
     "images": [
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1791032401/IMG_0972.jpg",
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1791032401/IMG_0965.jpg",
@@ -731,6 +763,8 @@
     "preorder": "",
     "preorderDays": "",
     "preorderDate": "",
+    "sellerName": "",
+    "approvalStatus": "",
     "images": [
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1791033176/IMG_0977.jpg",
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1791033177/IMG_0981.jpg",
@@ -775,6 +809,8 @@
     "preorder": "",
     "preorderDays": "",
     "preorderDate": "",
+    "sellerName": "",
+    "approvalStatus": "",
     "images": [
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1791058310/IMG_0992.jpg",
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1791058311/IMG_0994.jpg",
@@ -819,6 +855,8 @@
     "preorder": "",
     "preorderDays": "",
     "preorderDate": "",
+    "sellerName": "",
+    "approvalStatus": "",
     "images": [
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1791058884/IMG_1001.jpg",
       "https://res.cloudinary.com/bib9sqiz/image/upload/v1791058960/IMG_1005.jpg",
