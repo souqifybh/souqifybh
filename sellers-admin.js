@@ -89,9 +89,9 @@
   /* ---------- sellers ---------- */
   function rSellers(){
     $('slBody').innerHTML = `<div style="margin-bottom:12px;"><button class="primary" onclick="Sellers.sellerForm()">+ Register seller</button></div>` +
-      (SL.sellers.length ? `<div class="card" style="padding:0;overflow-x:auto;"><table><tr><th>Store</th><th>Contact</th><th>Address / CR</th><th>Fee %</th><th>Terms</th><th>Products</th><th>Status</th><th></th></tr>` +
+      (SL.sellers.length ? `<div class="card" style="padding:0;overflow-x:auto;"><table><tr><th>Store</th><th>Contact</th><th>Address / CR / CPR</th><th>Fee %</th><th>Terms</th><th>Products</th><th>Status</th><th></th></tr>` +
       SL.sellers.map(s => { const n = SL.products.filter(p => p.sellerId === s.id).length;
-        return `<tr><td><b>${esc(s.businessName)}</b><br><span class="muted">${esc(s.id)}</span></td><td>${esc(s.contactName)}<br>${esc(s.email)}<br>${esc(s.phone)}</td><td style="max-width:220px;">${esc(s.address)}<br><span class="muted">CR: ${esc(s.crNumber||'-')}</span></td>
+        return `<tr><td><b>${esc(s.businessName)}</b><br><span class="muted">${esc(s.id)}</span></td><td>${esc(s.contactName)}<br>${esc(s.email)}<br>${esc(s.phone)}</td><td style="max-width:220px;">${esc(s.address)}<br><span class="muted">${s.sellerType==='person'?'Person · CPR: '+esc(s.cprNumber||'-'):'Business · CR: '+esc(s.crNumber||'-')}</span></td>
         <td>${s.commissionPct===''||s.commissionPct===undefined?'<span class="muted">default ('+defaultFee()+')</span>':esc(s.commissionPct)}</td>
         <td>${s.termsVersion?'<span class="badge active-yes">v'+esc(s.termsVersion)+'</span><br><span class="muted">'+esc(s.termsAcceptedAt)+'</span>':'<span class="badge active-no">Not accepted</span>'}</td>
         <td>${n}</td><td><span class="badge ${s.status==='active'?'active-yes':'active-no'}">${esc(s.status)}</span></td>
@@ -105,7 +105,10 @@
       <div style="display:flex;gap:10px;flex-wrap:wrap;">${f('businessName','Store / business name',1)}${f('contactName','Contact name',1)}</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">${id?`<div class="field"><label>Email (login)</label><input value="${esc(s.email)}" disabled></div>`:f('email','Email (login)',1,'email')}${f('phone','Phone',1)}${f('whatsapp','WhatsApp',0)}</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">${f('flat','Flat / shop',0)}${f('building','Building',1)}${f('road','Road',1)}</div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">${f('block','Block',1)}${f('area','Area',1)}${f('crNumber','CR number',0)}</div>
+      <div class="field"><label>Seller type *</label><div style="display:flex;gap:18px;flex-wrap:wrap;"><label style="display:flex;gap:6px;align-items:center;font-weight:600;"><input type="radio" name="sf_sellerType" value="business" ${s.sellerType==='person'?'':'checked'} onchange="Sellers.typeToggle()"> Business</label><label style="display:flex;gap:6px;align-items:center;font-weight:600;"><input type="radio" name="sf_sellerType" value="person" ${s.sellerType==='person'?'checked':''} onchange="Sellers.typeToggle()"> Person (individual)</label></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">${f('block','Block',1)}${f('area','Area',1)}</div>
+      <div id="sf_crWrap" style="display:${s.sellerType==='person'?'none':'block'};">${f('crNumber','CR number',0)}</div>
+      <div id="sf_cprWrap" style="display:${s.sellerType==='person'?'block':'none'};">${f('cprNumber','CPR number (9 digits)',1)}</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;"><div class="field"><label>Seller fee % <span class="opt">(blank = default ${defaultFee()}%)</span></label><input id="sf_commissionPct" type="number" step="0.01" value="${esc(s.commissionPct===undefined?'':s.commissionPct)}"></div>${id?'':'<div class="field"><label>Password <span class="opt">(blank = auto-generate)</span></label><input id="sf_password"></div>'}</div>
       <div class="field"><label>Internal notes <span class="opt">(optional)</span></label><textarea id="sf_notes" rows="2">${esc(s.notes||'')}</textarea></div>
       <input type="hidden" id="sf_enquiryId" value="${esc(s.enquiryId||'')}">
@@ -113,9 +116,11 @@
       <div style="display:flex;gap:8px;"><button class="primary" onclick="Sellers.saveSeller('${id||''}')">${id?'Save':'Create &amp; email login'}</button><button class="ghost" onclick="Sellers.close()">Cancel</button></div>`);
   }
   async function saveSeller(id){
-    const keys = ['businessName','contactName','email','phone','whatsapp','flat','building','road','block','area','crNumber','commissionPct','password','notes','enquiryId'];
+    const keys = ['businessName','contactName','email','phone','whatsapp','flat','building','road','block','area','crNumber','cprNumber','commissionPct','password','notes','enquiryId'];
     const p = { action: id ? 'sellerAdminUpdate' : 'sellerAdminCreate', id: id || undefined };
     keys.forEach(k => { const el = $('sf_' + k); if(el) p[k] = el.value; });
+    const tr = document.querySelector('input[name=sf_sellerType]:checked'); p.sellerType = tr ? tr.value : 'business';
+    if(p.sellerType === 'person'){ p.crNumber = ''; if(!/^\d{9}$/.test(String(p.cprNumber||'').replace(/\s+/g,''))){ $('sfMsg').textContent = 'Individual sellers need a valid 9-digit CPR number.'; return; } } else { p.cprNumber = ''; }
     $('sfMsg').textContent = 'Saving…';
     const d = await call(p);
     if(!d.ok){ $('sfMsg').textContent = d.error; return; }
@@ -134,7 +139,7 @@
     $('slBody').innerHTML = SL.enquiries.length ? SL.enquiries.map(e => `<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
       <div><b>${esc(e.businessName)}</b> <span class="badge ${e.status==='new'?'active-yes':'active-no'}">${esc(e.status)}</span><br><span class="muted">${esc(new Date(e.createdAt).toLocaleString())} · ${esc(e.id)}</span></div>
       <div style="font-size:13px;text-align:right;">${esc(e.contactName)}<br>${esc(e.email)} · ${esc(e.phone)}</div></div>
-      <p style="font-size:13px;margin:10px 0 4px;"><b>Sells:</b> ${esc(e.productType||'-')} · <b>CR:</b> ${esc(e.crNumber||'-')}</p>${e.message?`<p style="font-size:13px;margin:0 0 8px;white-space:pre-wrap;">${esc(e.message)}</p>`:''}
+      <p style="font-size:13px;margin:10px 0 4px;"><b>Sells:</b> ${esc(e.productType||'-')} · <b>Type:</b> ${e.sellerType==='person'?'Person':'Business'} · ${e.sellerType==='person'?'<b>CPR:</b> '+esc(e.cprNumber||'-'):'<b>CR:</b> '+esc(e.crNumber||'-')}</p>${e.message?`<p style="font-size:13px;margin:0 0 8px;white-space:pre-wrap;">${esc(e.message)}</p>`:''}
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
         <select onchange="Sellers.enqStatus('${e.id}',this.value)">${['new','contacted','converted','declined'].map(s => `<option ${e.status===s?'selected':''}>${s}</option>`).join('')}</select>
         <input id="en_${e.id}" placeholder="Internal note" value="${esc(e.adminNote||'')}" style="flex:1;min-width:160px;padding:8px;border:1.5px solid var(--line);border-radius:9px;" onchange="Sellers.enqNote('${e.id}',this.value)">
@@ -144,7 +149,7 @@
   }
   async function enqStatus(id, v){ await call({ action:'sellerAdminUpdateEnquiry', id, status:v }); await load(); }
   async function enqNote(id, v){ await call({ action:'sellerAdminUpdateEnquiry', id, adminNote:v }); }
-  function convert(id){ const e = SL.enquiries.find(x => x.id === id); sellerForm('', { businessName:e.businessName, contactName:e.contactName, email:e.email, phone:e.phone, crNumber:e.crNumber, enquiryId:e.id }); }
+  function convert(id){ const e = SL.enquiries.find(x => x.id === id); sellerForm('', { businessName:e.businessName, contactName:e.contactName, email:e.email, phone:e.phone, sellerType:e.sellerType||'business', crNumber:e.crNumber, cprNumber:e.cprNumber, enquiryId:e.id }); }
 
   /* ---------- inventory (own vs each seller) ---------- */
   function rInventory(){
@@ -222,8 +227,9 @@
     SL.sellers = d.sellers; SL.enquiries = d.enquiries; SL.orders = d.sellerOrders; SL.products = d.products; SL.settings = d.settings || {}; SL.termsVersion = d.termsVersion; SL.loaded = true;
     render();
   }
+  function typeToggle(){ const r = document.querySelector('input[name=sf_sellerType]:checked'), p = r && r.value === 'person'; const c = $('sf_crWrap'), q = $('sf_cprWrap'); if(c) c.style.display = p ? 'none' : 'block'; if(q) q.style.display = p ? 'block' : 'none'; }
   window.Sellers = {
-    open(){ if(!SL.loaded) load(); else render(); }, load, sub(t){ SL.sub = t; render(); }, close:closeModal, review, sellerForm, saveSeller, resetPw, toggle,
+    open(){ if(!SL.loaded) load(); else render(); }, load, sub(t){ SL.sub = t; render(); }, close:closeModal, review, sellerForm, saveSeller, typeToggle, resetPw, toggle,
     enqStatus, enqNote, convert, invF(v){ SL.invFilter = v; render(); }, invS(v){ SL.invQ = v; clearTimeout(SL._t); SL._t = setTimeout(() => { render(); const el = document.querySelector('#slBody input[placeholder^="Search"]'); if(el){ el.focus(); el.setSelectionRange(v.length, v.length); } }, 250); },
     stock, vis, editFee, ordF(v){ SL.ordFilter = v; render(); }, ordStatus, delivery, pay, saveSettings
   };

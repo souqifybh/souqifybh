@@ -38,6 +38,7 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 .field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}.field label .o{font-weight:500;color:var(--soft)}
 .field input,.field textarea,.field select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff}
 .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--brand)}
+.typepick{display:flex;gap:10px;flex-wrap:wrap}.typepick label{display:flex;align-items:center;gap:8px;flex:1;min-width:150px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600;font-size:13px;background:#fff}.typepick input{width:auto;margin:0;accent-color:var(--brand)}.typepick label:has(input:checked){border-color:var(--brand);background:#F5F7EE}
 .row{display:flex;gap:12px;flex-wrap:wrap}.row>.field{flex:1;min-width:140px}
 .msg{font-size:13px;min-height:18px;margin-top:8px;font-weight:600}.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
 footer{padding:28px 0;text-align:center;color:var(--soft);font-size:12.5px;border-top:1px solid var(--line)}
@@ -112,7 +113,7 @@ footer{padding:28px 0;text-align:center;color:var(--soft);font-size:12.5px;borde
   <h2>Good to know</h2><p class="sub">The key rules of selling on Souqify-bh.</p>
   <details><summary>Who is responsible for product quality and complaints?</summary><p>The seller. Any complaint about a product or its quality is the seller's responsibility. The warehouse check is a visual inspection only.</p></details>
   <details><summary>What products are not allowed?</summary><p>Anything illegal, counterfeit, unsafe or restricted. If a product or store is found to be illegal, the person or store is solely responsible.</p></details>
-  <details><summary>Do I need a Commercial Registration (CR)?</summary><p>A CR number is optional at registration. We may ask for it for some product categories.</p></details>
+  <details><summary>Do I need a CR or CPR?</summary><p>Registering as a <b>Business</b>: a Commercial Registration (CR) number is optional. Registering as a <b>Person</b> (individual): your 9-digit CPR number is required. We may ask for more documents for some product categories.</p></details>
   <details><summary>How long does product approval take?</summary><p>Our team reviews products as quickly as possible and emails you each decision with reasons.</p></details>
   <details><summary>How do I get paid?</summary><p>After an order is delivered and the return window has passed, your payout (sales minus platform fee and delivery charge) is sent to you.</p></details>
 </div></section>
@@ -130,7 +131,10 @@ footer{padding:28px 0;text-align:center;color:var(--soft);font-size:12.5px;borde
     <h2 style="text-align:left;font-size:22px">Become a seller</h2><p style="color:var(--soft);margin:4px 0 16px">Tell us about your business. We'll get back to you within 1–2 working days.</p>
     <div class="row"><div class="field"><label>Business / store name *</label><input id="eBiz"></div><div class="field"><label>Contact name *</label><input id="eName"></div></div>
     <div class="row"><div class="field"><label>Email *</label><input id="eEmail" type="email"></div><div class="field"><label>Phone / WhatsApp *</label><input id="ePhone" type="tel"></div></div>
-    <div class="row"><div class="field"><label>What do you sell?</label><input id="eType" placeholder="e.g. watches, accessories"></div><div class="field"><label>CR number <span class="o">(optional)</span></label><input id="eCr"></div></div>
+    <div class="field"><label>I am registering as *</label><div class="typepick"><label><input type="radio" name="eSellerType" value="business" checked onchange="toggleSellerType()"> Business</label><label><input type="radio" name="eSellerType" value="person" onchange="toggleSellerType()"> Person (individual)</label></div></div>
+    <div class="row"><div class="field"><label>What do you sell?</label><input id="eType" placeholder="e.g. watches, accessories"></div>
+      <div class="field" id="eCrWrap"><label>CR number <span class="o">(optional)</span></label><input id="eCr"></div>
+      <div class="field" id="eCprWrap" style="display:none"><label>CPR number *</label><input id="eCpr" inputmode="numeric" maxlength="9" placeholder="9-digit CPR"></div></div>
     <div class="field"><label>Message <span class="o">(optional)</span></label><textarea id="eMsg" rows="3"></textarea></div>
     <button class="btn" id="eBtn" onclick="sendEnquiry()">Send enquiry</button>
     <div class="msg" id="eMsgOut"></div>
@@ -213,11 +217,15 @@ async function api(payload){
 function setMsg(id, text, ok){ const el = $(id); el.textContent = text || ''; el.className = 'msg ' + (text ? (ok ? 'ok' : 'err') : ''); }
 
 /* ---------- public: enquiry ---------- */
+function enqType(){ const r = document.querySelector('input[name=eSellerType]:checked'); return r ? r.value : 'business'; }
+function toggleSellerType(){ const p = enqType() === 'person'; $('eCrWrap').style.display = p ? 'none' : ''; $('eCprWrap').style.display = p ? '' : 'none'; }
 async function sendEnquiry(){
+  const type = enqType();
+  if(type === 'person' && !/^\d{9}$/.test($('eCpr').value.replace(/\s+/g,''))){ setMsg('eMsgOut','Individual sellers must enter a valid 9-digit CPR number.',false); return; }
   const b = $('eBtn'); b.disabled = true; setMsg('eMsgOut','Sending…',true);
-  const d = await api({ action:'submitSellerEnquiry', businessName:$('eBiz').value, contactName:$('eName').value, email:$('eEmail').value, phone:$('ePhone').value, productType:$('eType').value, crNumber:$('eCr').value, message:$('eMsg').value });
+  const d = await api({ action:'submitSellerEnquiry', sellerType:type, businessName:$('eBiz').value, contactName:$('eName').value, email:$('eEmail').value, phone:$('ePhone').value, productType:$('eType').value, crNumber:type==='business'?$('eCr').value:'', cprNumber:type==='person'?$('eCpr').value:'', message:$('eMsg').value });
   b.disabled = false;
-  if(d.ok){ setMsg('eMsgOut','✓ Thank you! Your enquiry was sent. Check your email for confirmation.',true); ['eBiz','eName','eEmail','ePhone','eType','eCr','eMsg'].forEach(i => $(i).value=''); }
+  if(d.ok){ setMsg('eMsgOut','✓ Thank you! Your enquiry was sent. Check your email for confirmation.',true); ['eBiz','eName','eEmail','ePhone','eType','eCr','eCpr','eMsg'].forEach(i => $(i).value=''); }
   else setMsg('eMsgOut', d.error || 'Could not send.', false);
 }
 async function forgot(){
@@ -375,7 +383,10 @@ function renderProfile(){
     <div class="row"><div class="field"><label>Contact name</label><input id="prName" value="${esc(s.contactName)}"></div><div class="field"><label>Phone</label><input id="prPhone" value="${esc(s.phone)}"></div></div>
     <div class="row"><div class="field"><label>Flat / shop</label><input id="prFlat" value="${esc(s.flat)}"></div><div class="field"><label>Building *</label><input id="prBld" value="${esc(s.building)}"></div><div class="field"><label>Road *</label><input id="prRoad" value="${esc(s.road)}"></div></div>
     <div class="row"><div class="field"><label>Block *</label><input id="prBlock" value="${esc(s.block)}"></div><div class="field"><label>Area *</label><input id="prArea" value="${esc(s.area)}"></div></div>
-    <div class="field"><label>CR number <span class="o">(optional)</span></label><input id="prCr" value="${esc(s.crNumber)}"></div>
+    <div class="field"><label>Seller type</label><input value="${s.sellerType==='person'?'Person (individual)':'Business'}" disabled></div>
+    ${s.sellerType==='person'
+      ? `<div class="field"><label>CPR number *</label><input id="prCpr" inputmode="numeric" maxlength="9" value="${esc(s.cprNumber)}"></div>`
+      : `<div class="field"><label>CR number <span class="o">(optional)</span></label><input id="prCr" value="${esc(s.crNumber)}"></div>`}
     <button class="btn" onclick="saveProfile()">Save details</button><div class="msg" id="prMsg"></div></div>
     <div><div class="card"><h3 style="margin-top:0">Change password</h3>
       <div class="field"><label>Current password</label><input id="cpOld" type="password"></div><div class="field"><label>New password (min 8)</label><input id="cpNew" type="password"></div>
@@ -383,7 +394,7 @@ function renderProfile(){
     <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Terms &amp; Conditions</h3><p style="color:var(--soft)">Accepted: <b>${esc(s.termsAcceptedAt || '-')}</b> (v${esc(s.termsVersion)}). The signed PDF copy was emailed to you.</p></div></div></div>`;
 }
 async function saveProfile(){
-  const d = await api({ action:'sellerUpdateProfile', contactName:$('prName').value, phone:$('prPhone').value, flat:$('prFlat').value, building:$('prBld').value, road:$('prRoad').value, block:$('prBlock').value, area:$('prArea').value, crNumber:$('prCr').value });
+  const d = await api({ action:'sellerUpdateProfile', contactName:$('prName').value, phone:$('prPhone').value, flat:$('prFlat').value, building:$('prBld').value, road:$('prRoad').value, block:$('prBlock').value, area:$('prArea').value, crNumber:$('prCr')?$('prCr').value:undefined, cprNumber:$('prCpr')?$('prCpr').value:undefined });
   setMsg('prMsg', d.ok ? '✓ Saved.' : d.error, !!d.ok); if(d.ok) loadAll();
 }
 async function changePw(){
