@@ -109,14 +109,14 @@
       <div style="display:flex;gap:10px;flex-wrap:wrap;">${f('block','Block',1)}${f('area','Area',1)}</div>
       <div id="sf_crWrap" style="display:${s.sellerType==='person'?'none':'block'};">${f('crNumber','CR number',0)}</div>
       <div id="sf_cprWrap" style="display:${s.sellerType==='person'?'block':'none'};">${f('cprNumber','CPR number (9 digits)',1)}</div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;"><div class="field"><label>Seller fee % <span class="opt">(blank = default ${defaultFee()}%)</span></label><input id="sf_commissionPct" type="number" step="0.01" value="${esc(s.commissionPct===undefined?'':s.commissionPct)}"></div>${id?'':'<div class="field"><label>Password <span class="opt">(blank = auto-generate)</span></label><input id="sf_password"></div>'}</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;"><div class="field"><label>Seller fee % <span class="opt">(blank = default ${defaultFee()}%)</span></label><input id="sf_commissionPct" type="number" step="0.01" value="${esc(s.commissionPct===undefined?'':s.commissionPct)}"></div>${id?'':'<div class="field"><label>Seller password <span class="opt">(min 8 characters, blank = auto-generate)</span></label><input id="sf_sellerPassword" autocomplete="new-password"></div>'}</div>
       <div class="field"><label>Internal notes <span class="opt">(optional)</span></label><textarea id="sf_notes" rows="2">${esc(s.notes||'')}</textarea></div>
       <input type="hidden" id="sf_enquiryId" value="${esc(s.enquiryId||'')}">
       <p id="sfMsg" style="color:#B34141;font-size:12.5px;min-height:16px;"></p>
       <div style="display:flex;gap:8px;"><button class="primary" onclick="Sellers.saveSeller('${id||''}')">${id?'Save':'Create &amp; email login'}</button><button class="ghost" onclick="Sellers.close()">Cancel</button></div>`);
   }
   async function saveSeller(id){
-    const keys = ['businessName','contactName','email','phone','whatsapp','flat','building','road','block','area','crNumber','cprNumber','commissionPct','password','notes','enquiryId'];
+    const keys = ['businessName','contactName','email','phone','whatsapp','flat','building','road','block','area','crNumber','cprNumber','commissionPct','sellerPassword','notes','enquiryId'];
     const p = { action: id ? 'sellerAdminUpdate' : 'sellerAdminCreate', id: id || undefined };
     keys.forEach(k => { const el = $('sf_' + k); if(el) p[k] = el.value; });
     const tr = document.querySelector('input[name=sf_sellerType]:checked'); p.sellerType = tr ? tr.value : 'business';
