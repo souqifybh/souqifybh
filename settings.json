@@ -33,6 +33,8 @@
     "mediaLayout": "grid",
     "categoryBanners": "{\"all\":[{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1796719522/Bahrain_National_Day_Watch_Sale_1.png\",\"pid\":\"\",\"cat\":\"Watches\"},{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1791104555/Smart_and_Stylish_Kitchen_Essentials.png\",\"pid\":\"\",\"cat\":\"Kitchen\"},{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1796723394/Souqified_Premium_Watch_Sale.png\",\"pid\":\"\",\"cat\":\"\"}],\"cats\":{\"Wellness\":{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1791104775/Gemini_Generated_Image_9wipzh9wipzh9wip.jpg\",\"pid\":\"P-1787169123648\"},\"Watches\":{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1796723394/Souqified_Premium_Watch_Sale.png\",\"pid\":\"\"},\"Kitchen\":{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1791104555/Smart_and_Stylish_Kitchen_Essentials.png\",\"pid\":\"\"}},\"seconds\":3.5}",
     "acctCategories": "[\"Discount Allowed\"]",
-    "promoVideoUrl": "https://res.cloudinary.com/bib9sqiz/video/upload/v1796803364/Watch_Product_Video_Full_Width.mp4"
+    "promoVideoUrl": "https://res.cloudinary.com/bib9sqiz/video/upload/v1796803364/Watch_Product_Video_Full_Width.mp4",
+    "sellerDefaultFeePct": 0,
+    "sellerDeliveryChargeBHD": 0
   }
 }
