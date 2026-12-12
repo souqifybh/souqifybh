@@ -705,52 +705,18 @@
           <div class="toggle-row">
             <label class="toggle-pill" id="heroActivePill"><input type="checkbox" id="heroActive" onchange="syncPill('heroActive','heroActivePill')"><span class="ic">✅</span> Show this banner on the homepage</label>
           </div>
-          <div class="field full">
-            <label>Banner image 1 <span class="opt">(paste an image URL, cropped to a 2:1 ratio works best)</span></label>
-            <img class="prev" id="heroImgPrev" style="width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:12px;border:1.5px dashed var(--line);margin-bottom:8px;" src="https://placehold.co/600x300/F7F5F5/8A3B3B?text=%20" onerror="this.src='https://placehold.co/600x300/F7F5F5/8A3B3B?text=%20'">
-            <input type="text" id="heroImage" placeholder="https://…" oninput="document.getElementById('heroImgPrev').src=this.value||'https://placehold.co/600x300/F7F5F5/8A3B3B?text=%20'">
-            <div class="row" style="margin-top:8px;">
-              <div class="field">
-                <label>Link image 1 to a product <span class="opt">(optional)</span></label>
-                <select id="heroProductId"><option value="">(none, just a photo)</option></select>
-              </div>
-              <div class="field">
-                <label>Or link image 1 to a category <span class="opt">(optional)</span></label>
-                <select id="heroCategory"><option value="">(none)</option></select>
-              </div>
-            </div>
-          </div>
           <div class="row">
-            <div class="field">
-              <label>Banner image 2 <span class="opt">(optional. Adds a slide)</span></label>
-              <input type="text" id="heroImage2" placeholder="https://…">
-              <div class="row" style="margin-top:8px;">
-                <div class="field">
-                  <label>Link image 2 to a product <span class="opt">(optional)</span></label>
-                  <select id="heroProductId2"><option value="">(none, just a photo)</option></select>
-                </div>
-                <div class="field">
-                  <label>Or link image 2 to a category <span class="opt">(optional)</span></label>
-                  <select id="heroCategory2"><option value="">(none)</option></select>
-                </div>
-              </div>
-            </div>
-            <div class="field">
-              <label>Banner image 3 <span class="opt">(optional. Adds a slide)</span></label>
-              <input type="text" id="heroImage3" placeholder="https://…">
-              <div class="row" style="margin-top:8px;">
-                <div class="field">
-                  <label>Link image 3 to a product <span class="opt">(optional)</span></label>
-                  <select id="heroProductId3"><option value="">(none, just a photo)</option></select>
-                </div>
-                <div class="field">
-                  <label>Or link image 3 to a category <span class="opt">(optional)</span></label>
-                  <select id="heroCategory3"><option value="">(none)</option></select>
-                </div>
-              </div>
-            </div>
+            <div class="field"><label>Number of slides</label>
+              <select id="heroSlideCount"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
+            <div class="field"><label>Slide changing time <span class="opt">(seconds, 1 to 30)</span></label>
+              <input type="number" id="heroSlideSeconds" min="1" max="30" step="0.5" value="5"></div>
           </div>
-          <p class="muted" style="margin:-4px 0 14px;">Add 2 or 3 images to turn the banner into an auto-rotating slideshow (5 seconds per slide, with dots and arrows). Leave 2 and 3 blank to show just one image. Each image can link to one product OR one category. Clicking it takes the customer straight to that product page or to the shop filtered to that category. Pick a product for a single item, or a category to send customers to that whole collection. If both are set for the same image, the product link is used.</p>
+          <div id="heroSlideRows"></div>
+          <p class="muted" style="margin:-4px 0 14px;">Only the image links you paste here show on the homepage. A blank or broken link is skipped, and if every slide is blank the banner is hidden. A 2:1 image shape works best. Each image can open one product OR one category (if both are picked, the product is used).</p>
+          <div class="field full">
+            <label>Gift banner image link <span class="opt">(the wide gift banner lower on the homepage. Blank = hidden)</span></label>
+            <input type="text" id="giftBannerImage" placeholder="https://…">
+          </div>
           <div class="row">
             <div class="field"><label>Small label above the banner</label><input id="heroEyebrow" placeholder="Order online, get it delivered easily"></div>
           </div>
@@ -767,7 +733,14 @@
           <p class="muted" style="margin-bottom:12px;">Roughly how the banner will look on the storefront.</p>
           <div style="border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--paper);">
             <div style="font-size:11px;font-weight:700;color:var(--blush-ink);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px;" id="heroPreviewEyebrow">Order online, get it delivered easily</div>
-            <img id="heroPreviewImg" src="https://placehold.co/600x300/F7F5F5/8A3B3B?text=%20" style="width:100%;border-radius:10px;object-fit:cover;aspect-ratio:2/1;">
+            <div id="heroPreviewStage" style="position:relative;width:100%;aspect-ratio:2/1;border-radius:10px;overflow:hidden;background:#F7F5F5;">
+              <div id="heroPreviewTrack"></div>
+              <div id="heroPreviewEmpty" class="muted" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:12px;"></div>
+              <div id="heroPreviewDots" style="position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;z-index:3;"></div>
+              <button type="button" id="heroPreviewNext" aria-label="Next slide" style="position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:50%;border:none;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer;z-index:4;font-weight:700;">›</button>
+            </div>
+            <div class="muted" id="heroPreviewStatus" style="font-size:12px;margin-top:8px;"></div>
+            <img id="giftPreviewImg" alt="Gift banner preview" style="display:none;width:100%;border-radius:10px;margin-top:12px;" onerror="this.style.display='none'">
           </div>
         </div>
       </div>
@@ -1268,7 +1241,7 @@ function applyProducts(data){
   try{ renderBannerEditor(); renderPreorderProducts(); renderPreorderOrders(); }catch(e){ /* pre-order / banner UI not ready yet */ }
 }
 function buildHeroProductOptions(){
-  ['heroProductId','heroProductId2','heroProductId3','promoVideoProductId'].forEach(id => {
+  ['heroProductId','heroProductId2','heroProductId3','heroProductId4','heroProductId5','heroProductId6','heroProductId7','promoVideoProductId'].forEach(id => {
     const sel = document.getElementById(id);
     if(!sel) return;
     const current = sel.value;
@@ -1279,7 +1252,7 @@ function buildHeroProductOptions(){
 }
 function buildHeroCategoryOptions(){
   const cats = [...new Set(PRODUCTS.map(p => p.category).filter(Boolean))];
-  ['heroCategory','heroCategory2','heroCategory3','promoVideoCategory'].forEach(id => {
+  ['heroCategory','heroCategory2','heroCategory3','heroCategory4','heroCategory5','heroCategory6','heroCategory7','promoVideoCategory'].forEach(id => {
     const sel = document.getElementById(id);
     if(!sel) return;
     const current = sel.value;
@@ -2360,19 +2333,10 @@ function applySettings(s){
   try{
     document.getElementById('heroActive').checked = s.heroActive === true || s.heroActive === 'TRUE';
     syncPill('heroActive','heroActivePill');
-    document.getElementById('heroImage').value = s.heroImage || '';
-    document.getElementById('heroImgPrev').src = s.heroImage || 'https://placehold.co/600x300/F7F5F5/8A3B3B?text=%20';
-    document.getElementById('heroImage2').value = s.heroImage2 || '';
-    document.getElementById('heroImage3').value = s.heroImage3 || '';
+    fillHeroSlides(s);
     document.getElementById('heroEyebrow').value = s.heroEyebrow || '';
     document.getElementById('heroBadge1').value = s.heroBadge1 || '';
     document.getElementById('heroBadge2').value = s.heroBadge2 || '';
-    document.getElementById('heroProductId').value = s.heroProductId || '';
-    document.getElementById('heroProductId2').value = s.heroProductId2 || '';
-    document.getElementById('heroProductId3').value = s.heroProductId3 || '';
-    document.getElementById('heroCategory').value = s.heroCategory || '';
-    document.getElementById('heroCategory2').value = s.heroCategory2 || '';
-    document.getElementById('heroCategory3').value = s.heroCategory3 || '';
     updateHeroPreview();
     renderBannerEditor(parseBannerCfg_(s.categoryBanners));
     document.getElementById('announcementActive').checked = s.announcementActive === true || s.announcementActive === 'TRUE';
@@ -2501,29 +2465,125 @@ async function deleteGiveawayEntryBtn(id){
   await fetch(CONFIG.API_URL, { method:'POST', body: JSON.stringify({ action:'deleteGiveawayEntry', password: ADMIN_PASSWORD, id }) });
   loadGiveawayEntries();
 }
+/* ---- hero slides: up to 7, count and timing chosen by the admin ---- */
+const HERO_MAX_SLIDES = 7;
+const heroKey_ = (name, n) => name + (n === 1 ? '' : n);
+let heroPvTimer = null, heroPvIndex = 0, heroPvSig = '';
+const heroPvBroken = new Set();
+(function buildHeroSlideRows(){
+  const box = document.getElementById('heroSlideRows');
+  box.innerHTML = Array.from({ length: HERO_MAX_SLIDES }, (_, i) => { const n = i + 1; return `
+    <div class="hero-slide-row" data-n="${n}">
+      <div class="field full" style="margin-bottom:8px;"><label>Banner image ${n} <span class="opt">(image link)</span></label>
+        <input type="text" id="${heroKey_('heroImage', n)}" placeholder="https://…"></div>
+      <div class="row">
+        <div class="field"><label>Link image ${n} to a product <span class="opt">(optional)</span></label>
+          <select id="${heroKey_('heroProductId', n)}"><option value="">(none, just a photo)</option></select></div>
+        <div class="field"><label>Or to a category <span class="opt">(optional)</span></label>
+          <select id="${heroKey_('heroCategory', n)}"><option value="">(none)</option></select></div>
+      </div>
+    </div>`; }).join('');
+})();
+function heroSlideCount_(){ return Number(document.getElementById('heroSlideCount').value) || 3; }
+function heroSeconds_(){ return Math.min(30, Math.max(1, Number(document.getElementById('heroSlideSeconds').value) || 5)); }
+function showHeroRows_(){
+  document.querySelectorAll('.hero-slide-row').forEach(r => r.style.display = Number(r.dataset.n) <= heroSlideCount_() ? '' : 'none');
+}
+function setSelectValue_(id, value){
+  const sel = document.getElementById(id);
+  value = String(value || '');
+  // keep a saved link even if the product list hasn't loaded yet
+  if(value && ![...sel.options].some(o => o.value === value)) sel.add(new Option(value, value));
+  sel.value = value;
+}
+function fillHeroSlides(s){
+  let count = Math.round(Number(s.heroSlideCount)) || 3;
+  document.getElementById('heroSlideCount').value = Math.min(HERO_MAX_SLIDES, Math.max(1, count));
+  document.getElementById('heroSlideSeconds').value = s.heroSlideSeconds || 5;
+  for(let n = 1; n <= HERO_MAX_SLIDES; n++){
+    document.getElementById(heroKey_('heroImage', n)).value = s[heroKey_('heroImage', n)] || '';
+    setSelectValue_(heroKey_('heroProductId', n), s[heroKey_('heroProductId', n)]);
+    setSelectValue_(heroKey_('heroCategory', n), s[heroKey_('heroCategory', n)]);
+  }
+  document.getElementById('giftBannerImage').value = s.giftBannerImage || '';
+  showHeroRows_();
+}
+function heroPvShow_(i){
+  const imgs = document.querySelectorAll('#heroPreviewTrack img');
+  if(!imgs.length) return;
+  heroPvIndex = (i + imgs.length) % imgs.length;
+  imgs.forEach((el, k) => el.style.opacity = k === heroPvIndex ? '1' : '0');
+  document.querySelectorAll('#heroPreviewDots span').forEach((d, k) => { d.style.width = k === heroPvIndex ? '18px' : '6px'; });
+  document.getElementById('heroPreviewStatus').textContent = `Slide ${heroPvIndex + 1} of ${imgs.length}` + (imgs.length > 1 ? `, changes every ${heroSeconds_()}s` : '');
+}
+function heroPvPlay_(){
+  clearInterval(heroPvTimer);
+  if(document.querySelectorAll('#heroPreviewTrack img').length > 1) heroPvTimer = setInterval(() => heroPvShow_(heroPvIndex + 1), heroSeconds_() * 1000);
+}
 function updateHeroPreview(){
   document.getElementById('heroPreviewEyebrow').textContent = document.getElementById('heroEyebrow').value || 'Order online, get it delivered easily';
-  document.getElementById('heroPreviewImg').src = document.getElementById('heroImage').value || 'https://placehold.co/600x300/F7F5F5/8A3B3B?text=%20';
+  showHeroRows_();
+  const active = document.getElementById('heroActive').checked;
+  const links = [];
+  for(let n = 1; n <= heroSlideCount_(); n++){
+    const v = document.getElementById(heroKey_('heroImage', n)).value.trim();
+    if(v) links.push({ n, v });
+  }
+  const good = active ? links.filter(x => !heroPvBroken.has(x.v)) : [];
+  const broken = links.filter(x => heroPvBroken.has(x.v)).map(x => x.n);
+  const track = document.getElementById('heroPreviewTrack');
+  const dots = document.getElementById('heroPreviewDots');
+  const sig = good.map(x => x.v).join('~');
+  if(sig !== heroPvSig){
+    heroPvSig = sig;
+    heroPvIndex = 0;
+    track.textContent = '';
+    dots.textContent = '';
+    good.forEach((x, i) => {
+      const img = document.createElement('img');
+      img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease;opacity:0;';
+      img.onerror = () => { heroPvBroken.add(x.v); updateHeroPreview(); };
+      img.src = x.v;
+      track.appendChild(img);
+      const d = document.createElement('span');
+      d.style.cssText = 'height:6px;border-radius:6px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.2);cursor:pointer;transition:width .2s;';
+      d.onclick = () => { heroPvShow_(i); heroPvPlay_(); };
+      dots.appendChild(d);
+    });
+  }
+  const empty = document.getElementById('heroPreviewEmpty');
+  empty.style.display = good.length ? 'none' : 'flex';
+  empty.textContent = !active ? 'Banner is switched off. It will not show on the homepage.' : 'No banner image given. The banner will not show on the homepage.';
+  dots.style.display = good.length > 1 ? 'flex' : 'none';
+  document.getElementById('heroPreviewNext').style.display = good.length > 1 ? 'block' : 'none';
+  if(good.length){ heroPvShow_(heroPvIndex); heroPvPlay_(); }
+  else { clearInterval(heroPvTimer); document.getElementById('heroPreviewStatus').textContent = ''; }
+  if(active && broken.length) document.getElementById('heroPreviewStatus').textContent += `. Image ${broken.join(', ')} link does not load, so it is skipped.`;
+  const gift = document.getElementById('giftPreviewImg');
+  const g = document.getElementById('giftBannerImage').value.trim();
+  if(!g){ gift.style.display = 'none'; gift.removeAttribute('src'); }
+  else if(gift.getAttribute('src') !== g){ gift.style.display = 'block'; gift.src = g; }
 }
-['heroEyebrow','heroImage'].forEach(id => {
-  document.addEventListener('input', (e) => { if(e.target && e.target.id === id) updateHeroPreview(); });
-});
+document.getElementById('heroPreviewNext').addEventListener('click', () => { heroPvShow_(heroPvIndex + 1); heroPvPlay_(); });
+['input','change'].forEach(type => document.addEventListener(type, e => {
+  const id = (e.target && e.target.id) || '';
+  if(/^(heroEyebrow|heroActive|heroSlideCount|heroSlideSeconds|giftBannerImage|heroImage\d?)$/.test(id)) updateHeroPreview();
+}));
 async function saveHeroSettings(){
   const settings = {
     heroActive: document.getElementById('heroActive').checked,
-    heroImage: document.getElementById('heroImage').value.trim(),
-    heroImage2: document.getElementById('heroImage2').value.trim(),
-    heroImage3: document.getElementById('heroImage3').value.trim(),
+    heroSlideCount: heroSlideCount_(),
+    heroSlideSeconds: heroSeconds_(),
+    giftBannerImage: document.getElementById('giftBannerImage').value.trim(),
     heroEyebrow: document.getElementById('heroEyebrow').value.trim(),
     heroBadge1: document.getElementById('heroBadge1').value.trim(),
-    heroBadge2: document.getElementById('heroBadge2').value.trim(),
-    heroProductId: document.getElementById('heroProductId').value,
-    heroProductId2: document.getElementById('heroProductId2').value,
-    heroProductId3: document.getElementById('heroProductId3').value,
-    heroCategory: document.getElementById('heroCategory').value,
-    heroCategory2: document.getElementById('heroCategory2').value,
-    heroCategory3: document.getElementById('heroCategory3').value
+    heroBadge2: document.getElementById('heroBadge2').value.trim()
   };
+  for(let n = 1; n <= HERO_MAX_SLIDES; n++){
+    settings[heroKey_('heroImage', n)] = document.getElementById(heroKey_('heroImage', n)).value.trim();
+    settings[heroKey_('heroProductId', n)] = document.getElementById(heroKey_('heroProductId', n)).value;
+    settings[heroKey_('heroCategory', n)] = document.getElementById(heroKey_('heroCategory', n)).value;
+  }
   const msg = document.getElementById('heroSaveMsg');
   msg.textContent = 'Saving…';
   await fetch(CONFIG.API_URL, { method:'POST', body: JSON.stringify({ action:'updateSettings', password: ADMIN_PASSWORD, settings }) });

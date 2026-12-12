@@ -57,8 +57,6 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
 <link rel="preconnect" href="https://res.cloudinary.com">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="dns-prefetch" href="https://script.googleusercontent.com">
-<link rel="preload" as="image" href="https://res.cloudinary.com/bib9sqiz/image/upload/v1787120685/ChatGPT_Image_Aug_19_2026_09_22_03_AM.png" fetchpriority="high">
-<link rel="preload" as="image" href="https://res.cloudinary.com/bib9sqiz/image/upload/v1787120684/ChatGPT_Image_Aug_19_2026_09_21_04_AM.png">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Jost:wght@300;400;500&family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -1899,6 +1897,14 @@ body.pdp-open{padding-bottom:0!important}
 .pdp-overlay .pdp-footer{margin-bottom:0}
 .pdp-overlay > *:last-child{margin-bottom:0}
 
+
+  /* ---------- footer corner: watch outline ---------- */
+  footer{position:relative;overflow:hidden;}
+  footer > *{position:relative;z-index:1;}
+  footer::after{content:"";position:absolute;z-index:0;pointer-events:none;top:-34px;right:-22px;width:190px;height:285px;opacity:.13;transform:rotate(18deg);
+    background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20300%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M66%2092%2072%208h56l6%2084M66%20208l6%2084h56l6-84M78%2084l4-70M122%2084l-4-70M78%20216l4%2070M122%20216l-4%2070%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22150%22%20r%3D%2264%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22150%22%20r%3D%2255%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22150%22%20r%3D%2246%22/%3E%3Crect%20x%3D%22165%22%20y%3D%22141%22%20width%3D%2211%22%20height%3D%2218%22%20rx%3D%223%22/%3E%3Cpath%20d%3D%22M155%20111l9-6%206%209-9%206M155%20189l9%206%206-9-9-6%22/%3E%3Cpath%20d%3D%22M100%20110v9%22%20transform%3D%22rotate%280%20100%20150%29%22/%3E%3Cpath%20d%3D%22M100%20112v4%22%20transform%3D%22rotate%2830%20100%20150%29%22/%3E%3Cpath%20d%3D%22M100%20112v4%22%20transform%3D%22rotate%2860%20100%20150%29%22/%3E%3Cpath%20d%3D%22M100%20110v9%22%20transform%3D%22rotate%2890%20100%20150%29%22/%3E%3Cpath%20d%3D%22M100%20112v4%22%20transform%3D%22rotate%28120%20100%20150%29%22/%3E%3Cpath%20d%3D%22M100%20112v4%22%20transform%3D%22rotate%28150%20100%20150%29%22/%3E%3Cpath%20d%3D%22M100%20110v9%22%20transform%3D%22rotate%28180%20100%20150%29%22/%3E%3Cpath%20d%3D%22M100%20112v4%22%20transform%3D%22rotate%28210%20100%20150%29%22/%3E%3Cpath%20d%3D%22M100%20112v4%22%20transform%3D%22rotate%28240%20100%20150%29%22/%3E%3Cpath%20d%3D%22M100%20110v9%22%20transform%3D%22rotate%28270%20100%20150%29%22/%3E%3Cpath%20d%3D%22M100%20112v4%22%20transform%3D%22rotate%28300%20100%20150%29%22/%3E%3Cpath%20d%3D%22M100%20112v4%22%20transform%3D%22rotate%28330%20100%20150%29%22/%3E%3Cpath%20d%3D%22M100%20150%2078%20130M100%20150l30-24M100%20166v-52%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22150%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22176%22%20r%3D%2211%22/%3E%3Cpath%20d%3D%22M100%20176v-8%22/%3E%3C/svg%3E") center/contain no-repeat;}
+  html[dir="rtl"] footer::after{right:auto;left:-22px;transform:rotate(-18deg);}
+  @media (max-width:640px){ footer::after{width:130px;height:195px;top:-18px;} }
 </style>
 </head>
 <body class="notranslate">
@@ -2041,16 +2047,10 @@ body.pdp-open{padding-bottom:0!important}
 <div class="top-cat-strip" id="topCatStrip"></div>
 
 
-<section class="hero-banner" id="heroBanner">
+<section class="hero-banner" id="heroBanner" style="display:none;">
   <div class="hero-full reveal" id="heroCard">
-    <img class="hs-slide active" id="heroImage" data-slide="0" src="https://res.cloudinary.com/bib9sqiz/image/upload/v1787120685/ChatGPT_Image_Aug_19_2026_09_22_03_AM.png" alt="Featured gadget" fetchpriority="high" onclick="hsSlideClick(0)">
-    <img class="hs-slide" id="heroImage2" data-slide="1" src="https://res.cloudinary.com/bib9sqiz/image/upload/v1787120684/ChatGPT_Image_Aug_19_2026_09_21_04_AM.png" alt="Featured gadget" loading="eager" onclick="hsSlideClick(1)">
-    <img class="hs-slide" id="heroImage3" data-slide="2" src="" alt="Featured gadget" loading="eager" onclick="hsSlideClick(2)">
-    <div class="hs-dots" id="hsDots">
-      <span class="active" onclick="hsGoTo(0)"></span>
-      <span onclick="hsGoTo(1)"></span>
-      <span onclick="hsGoTo(2)"></span>
-    </div>
+    <div id="hsTrack"></div>
+    <div class="hs-dots" id="hsDots"></div>
     <button class="hs-next-circle" onclick="hsGo(1)" aria-label="Next">›</button>
   </div>
 </section>
@@ -2226,8 +2226,8 @@ body.pdp-open{padding-bottom:0!important}
   <div class="rail-scroll rail-bleed reveal-stagger" id="featuredRail"></div>
 </section>
 
-<a class="gift-home-banner-img reveal" href="gift-bahrain.html" aria-label="Gift to Bahrain — Surprise your loved ones">
-  <img src="assets/webbanner.png" alt="Souqify gift box — surprise your loved ones on special days" loading="lazy">
+<a class="gift-home-banner-img reveal" id="giftHomeBanner" style="display:none;" href="gift-bahrain.html" aria-label="Gift to Bahrain — Surprise your loved ones">
+  <img id="giftHomeBannerImg" alt="Souqify gift box — surprise your loved ones on special days" loading="lazy" onerror="this.parentNode.style.display='none'">
 </a>
 
 <div class="celebrate-wrap">
@@ -5306,8 +5306,6 @@ function renderApBanner_(){
   return true;
 }
 (function(){
-  const hero = document.getElementById('heroImage');
-  if(hero && window.MutationObserver) new MutationObserver(() => safeCall(renderApValuePicks)).observe(hero, { attributes:true, attributeFilter:['src'] });
   const wrap = document.getElementById('apVpBanner');
   if(wrap){
     let x0 = null;
@@ -8325,37 +8323,48 @@ window.addEventListener('keydown', (e) => {
 
 let LAST_SETTINGS = null;
 
+/* Homepage banners show ONLY the image links saved in Admin > Homepage.
+   Slide count: heroSlideCount (1-7). Seconds per slide: heroSlideSeconds (1-30). */
+const HS_MAX_SLIDES = 7;
+let HS_SLIDES = [];
+const HS_BROKEN = new Set(); // links that failed to load are skipped
+function applyGiftBanner_(settings){
+  const wrap = document.getElementById('giftHomeBanner');
+  const img = document.getElementById('giftHomeBannerImg');
+  if(!wrap || !img) return;
+  const url = String((settings && settings.giftBannerImage) || '').trim();
+  if(!url){ wrap.style.display = 'none'; img.removeAttribute('src'); return; }
+  if(img.getAttribute('src') !== url) img.setAttribute('src', url);
+  wrap.style.display = '';
+}
+function heroSlidesFromSettings_(s){
+  if(!s || !(s.heroActive === true || s.heroActive === 'TRUE')) return [];
+  const count = Math.min(HS_MAX_SLIDES, Math.max(1, Math.round(Number(s.heroSlideCount)) || 3));
+  const out = [];
+  for(let n = 1; n <= count; n++){
+    const k = n === 1 ? '' : n;
+    const img = String(s['heroImage' + k] || '').trim();
+    if(img && !HS_BROKEN.has(img)) out.push({ img, pid: s['heroProductId' + k] || '', cat: s['heroCategory' + k] || '' });
+  }
+  return out;
+}
 function applyHeroSettings(settings){
   LAST_SETTINGS = settings || LAST_SETTINGS;
-  if(!settings || !(settings.heroActive === true || settings.heroActive === 'TRUE')) return;
+  if(!settings) return;
+  applyGiftBanner_(settings);
+  hsSeconds = Math.min(30, Math.max(1, Number(settings.heroSlideSeconds) || 5));
   applyHeroLanguage();
-  const img2El = document.getElementById('heroImage2');
-  const img3El = document.getElementById('heroImage3');
-  if(settings.heroImage2 && img2El) img2El.src = settings.heroImage2;
-  if(settings.heroImage3 && img3El) img3El.src = settings.heroImage3;
-  hsApplySlideLinks();
-  hsUpdateCount();
-}
-function hsApplySlideLinks(){
-  const s = LAST_SETTINGS;
-  if(!s) return;
-  const ids = [s.heroProductId, s.heroProductId2, s.heroProductId3];
-  const cats = [s.heroCategory, s.heroCategory2, s.heroCategory3];
-  [document.getElementById('heroImage'), document.getElementById('heroImage2'), document.getElementById('heroImage3')].forEach((img, i) => {
-    if(img) img.style.cursor = (ids[i] || cats[i]) ? 'pointer' : 'default';
-  });
+  hsBuild(heroSlidesFromSettings_(settings));
 }
 function hsSlideClick(i){
-  const s = LAST_SETTINGS;
-  if(!s) return;
-  const pid = i === 0 ? s.heroProductId : (i === 1 ? s.heroProductId2 : s.heroProductId3);
-  if(pid){ openProduct(pid); return; }
+  const sl = HS_SLIDES[i];
+  if(!sl) return;
+  if(sl.pid){ openProduct(sl.pid); return; }
   // No specific product picked for this slide — if the admin instead
   // linked it to a category, take the customer straight to the shop
   // section filtered to that collection (same behaviour as tapping a
   // category card or the top category strip).
-  const cat = i === 0 ? s.heroCategory : (i === 1 ? s.heroCategory2 : s.heroCategory3);
-  if(cat){ goToCategory(cat); }
+  if(sl.cat){ goToCategory(sl.cat); }
 }
 function applyHeroLanguage(){
   const s = LAST_SETTINGS;
@@ -8367,8 +8376,6 @@ function applyHeroLanguage(){
     eyebrowEl.innerHTML = `<span class="dot"></span> ${txt}`;
     if(ar && !translationCache.ar[s.heroEyebrow]) translateToArabic(s.heroEyebrow).then(t => { if(currentLang==='ar') eyebrowEl.innerHTML = `<span class="dot"></span> ${t}`; });
   }
-  const imgEl = document.getElementById('heroImage');
-  if(s.heroImage && imgEl) imgEl.src = s.heroImage;
   const b1El = document.getElementById('heroBadge1');
   if(s.heroBadge1 && b1El){
     const txt = ar ? (translationCache.ar[s.heroBadge1] || s.heroBadge1) : s.heroBadge1;
@@ -8635,35 +8642,55 @@ async function loadMediaLibrary(){
   }catch(err){ /* homepage still works fine without the video section */ }
 }
 
-/* ---------- hero banner slideshow (1-3 images, autoplay + dots + arrows) ---------- */
+/* ---------- hero banner slideshow (1-7 images, autoplay + dots + arrows) ---------- */
 let hsIndex = 0;
-let hsCount = 1;
+let hsCount = 0;
 let hsTimer = null;
+let hsSeconds = 5;
+let hsSig = '';
 function hsRender(){
-  document.querySelectorAll('.hs-slide').forEach((el,i) => el.classList.toggle('active', i===hsIndex));
+  document.querySelectorAll('#hsTrack .hs-slide').forEach((el,i) => el.classList.toggle('active', i===hsIndex));
   document.querySelectorAll('#hsDots span').forEach((d,i) => d.classList.toggle('active', i===hsIndex));
 }
 function hsGoTo(i){ hsIndex = i; hsRender(); hsRestart(); }
-function hsGo(delta){ hsIndex = (hsIndex + delta + hsCount) % hsCount; hsRender(); hsRestart(); }
+function hsGo(delta){ if(!hsCount) return; hsIndex = (hsIndex + delta + hsCount) % hsCount; hsRender(); hsRestart(); }
 function hsRestart(){
   if(hsTimer) clearInterval(hsTimer);
-  if(hsCount > 1) hsTimer = setInterval(() => hsGo(1), 5000);
+  hsTimer = null;
+  if(hsCount > 1) hsTimer = setInterval(() => hsGo(1), Math.round(hsSeconds * 1000));
 }
-function hsUpdateCount(){
-  const imgs = [document.getElementById('heroImage'), document.getElementById('heroImage2'), document.getElementById('heroImage3')];
-  const dots = document.querySelectorAll('#hsDots span');
-  let count = 0;
-  imgs.forEach((img, i) => {
-    const has = img && img.getAttribute('src');
-    if(img) img.style.display = has ? 'block' : 'none';
-    if(has) count++;
-    if(dots[i]) dots[i].style.display = has ? 'block' : 'none';
-  });
-  hsCount = Math.max(count, 1);
+function hsBuild(slides){
+  HS_SLIDES = slides;
+  hsCount = slides.length;
+  const banner = document.getElementById('heroBanner');
+  const track = document.getElementById('hsTrack');
+  const dots = document.getElementById('hsDots');
+  banner.style.display = hsCount ? '' : 'none';
+  const sig = slides.map(x => x.img).join('~');
+  if(sig !== hsSig){
+    hsSig = sig;
+    hsIndex = 0;
+    track.textContent = '';
+    dots.textContent = '';
+    slides.forEach((sl, i) => {
+      const img = document.createElement('img');
+      img.className = 'hs-slide';
+      if(i === 0){ img.id = 'heroImage'; img.setAttribute('fetchpriority', 'high'); }
+      img.alt = 'Featured banner';
+      img.onclick = () => hsSlideClick(i);
+      img.onerror = () => { HS_BROKEN.add(sl.img); hsBuild(HS_SLIDES.filter(x => x.img !== sl.img)); };
+      img.src = sl.img;
+      track.appendChild(img);
+      const dot = document.createElement('span');
+      dot.onclick = () => hsGoTo(i);
+      dots.appendChild(dot);
+    });
+    safeCall(renderApValuePicks); // the All products page falls back to the first banner
+  }
+  track.querySelectorAll('.hs-slide').forEach((img, i) => { img.style.cursor = (slides[i].pid || slides[i].cat) ? 'pointer' : 'default'; });
   document.querySelectorAll('.hs-next-circle').forEach(a => a.style.display = hsCount > 1 ? 'flex' : 'none');
-  const dotsWrap = document.getElementById('hsDots');
-  if(dotsWrap) dotsWrap.style.display = hsCount > 1 ? 'flex' : 'none';
-  hsIndex = 0; hsRender(); hsRestart();
+  dots.style.display = hsCount > 1 ? 'flex' : 'none';
+  hsRender(); hsRestart();
 }
 document.getElementById('heroBanner').addEventListener('mouseenter', () => { if(hsTimer) clearInterval(hsTimer); });
 document.getElementById('heroBanner').addEventListener('mouseleave', hsRestart);
