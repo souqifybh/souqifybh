@@ -222,6 +222,29 @@
   .acc-neg{color:var(--bad);} .btn-sm.acc-on{background:var(--ink);color:#fff;}
   @media print{.sidebar,.topbar,#accRoot>div:first-child,#accRoot>.card:nth-child(2){display:none !important;}}
 </style>
+<style>
+  /* homepage banner effects preview (same motion as the storefront) */
+  #heroPreviewStage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;z-index:1;}
+  #heroPreviewStage img.active{opacity:1;z-index:2;}
+  #heroPreviewStage img.active, #heroPreviewStage img.leaving{animation:var(--hz, pvZoomIn 9s ease-in-out both), var(--hs, pvStill 0s);}
+  #heroPreviewStage[data-zoom="out"]{--hz:pvZoomOut 9s ease-in-out both;}
+  #heroPreviewStage[data-zoom="pan"]{--hz:pvPan 9s ease-in-out both;}
+  #heroPreviewStage[data-zoom="none"]{--hz:pvStill 0s;}
+  #heroPreviewStage[data-slide="left"] img, #heroPreviewStage[data-slide="up"] img, #heroPreviewStage[data-slide="none"] img{transition:none;}
+  #heroPreviewStage[data-slide="left"] img.leaving, #heroPreviewStage[data-slide="up"] img.leaving{opacity:1;}
+  #heroPreviewStage[data-slide="left"] img.active.entering{--hs:pvInX .7s ease both;}
+  #heroPreviewStage[data-slide="left"] img.leaving{--hs:pvOutX .7s ease both;}
+  #heroPreviewStage[data-slide="up"] img.active.entering{--hs:pvInY .7s ease both;}
+  #heroPreviewStage[data-slide="up"] img.leaving{--hs:pvOutY .7s ease both;}
+  @keyframes pvStill{from{}to{}}
+  @keyframes pvZoomIn{from{scale:1}to{scale:1.035}}
+  @keyframes pvZoomOut{from{scale:1.035}to{scale:1}}
+  @keyframes pvPan{from{scale:1.05;translate:-1.5% 0}to{scale:1.05;translate:1.5% 0}}
+  @keyframes pvInX{from{transform:translateX(calc(var(--hsd,1) * 100%))}to{transform:none}}
+  @keyframes pvOutX{from{transform:none}to{transform:translateX(calc(var(--hsd,1) * -100%))}}
+  @keyframes pvInY{from{transform:translateY(calc(var(--hsd,1) * 100%))}to{transform:none}}
+  @keyframes pvOutY{from{transform:none}to{transform:translateY(calc(var(--hsd,1) * -100%))}}
+</style>
 </head>
 <body>
 
@@ -710,6 +733,12 @@
               <select id="heroSlideCount"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
             <div class="field"><label>Slide changing time <span class="opt">(seconds, 1 to 30)</span></label>
               <input type="number" id="heroSlideSeconds" min="1" max="30" step="0.5" value="5"></div>
+          </div>
+          <div class="row">
+            <div class="field"><label>Zoom effect <span class="opt">(movement on the banner picture)</span></label>
+              <select id="heroZoomEffect"><option value="in">Slow zoom in</option><option value="out">Slow zoom out</option><option value="pan">Zoom and pan sideways</option><option value="none">None (still picture)</option></select></div>
+            <div class="field"><label>Slide effect <span class="opt">(needs 2 or more slides)</span></label>
+              <select id="heroSlideEffect"><option value="fade">Fade</option><option value="left">Slide sideways</option><option value="up">Slide up</option><option value="none">None (change instantly)</option></select></div>
           </div>
           <div id="heroSlideRows"></div>
           <p class="muted" style="margin:-4px 0 14px;">Only the image links you paste here show on the homepage. A blank or broken link is skipped, and if every slide is blank the banner is hidden. A 2:1 image shape works best. Each image can open one product OR one category (if both are picked, the product is used).</p>
@@ -2506,13 +2535,26 @@ function fillHeroSlides(s){
     setSelectValue_(heroKey_('heroCategory', n), s[heroKey_('heroCategory', n)]);
   }
   document.getElementById('giftBannerImage').value = s.giftBannerImage || '';
+  document.getElementById('heroZoomEffect').value = ['in','out','pan','none'].includes(s.heroZoomEffect) ? s.heroZoomEffect : 'in';
+  document.getElementById('heroSlideEffect').value = ['fade','left','up','none'].includes(s.heroSlideEffect) ? s.heroSlideEffect : 'fade';
   showHeroRows_();
 }
+let heroPvShown = -1, heroPvLeaveTimer = null;
 function heroPvShow_(i){
   const imgs = document.querySelectorAll('#heroPreviewTrack img');
   if(!imgs.length) return;
   heroPvIndex = (i + imgs.length) % imgs.length;
-  imgs.forEach((el, k) => el.style.opacity = k === heroPvIndex ? '1' : '0');
+  const prev = heroPvShown;
+  if(prev !== heroPvIndex){
+    clearTimeout(heroPvLeaveTimer);
+    imgs.forEach((el, k) => {
+      el.classList.toggle('leaving', k === prev);
+      el.classList.toggle('entering', k === heroPvIndex && prev >= 0);
+      el.classList.toggle('active', k === heroPvIndex);
+    });
+    heroPvShown = heroPvIndex;
+    heroPvLeaveTimer = setTimeout(() => imgs.forEach(el => el.classList.remove('leaving')), 750);
+  }
   document.querySelectorAll('#heroPreviewDots span').forEach((d, k) => { d.style.width = k === heroPvIndex ? '18px' : '6px'; });
   document.getElementById('heroPreviewStatus').textContent = `Slide ${heroPvIndex + 1} of ${imgs.length}` + (imgs.length > 1 ? `, changes every ${heroSeconds_()}s` : '');
 }
@@ -2531,17 +2573,20 @@ function updateHeroPreview(){
   }
   const good = active ? links.filter(x => !heroPvBroken.has(x.v)) : [];
   const broken = links.filter(x => heroPvBroken.has(x.v)).map(x => x.n);
+  const stage = document.getElementById('heroPreviewStage');
+  stage.dataset.zoom = document.getElementById('heroZoomEffect').value;
+  stage.dataset.slide = document.getElementById('heroSlideEffect').value;
   const track = document.getElementById('heroPreviewTrack');
   const dots = document.getElementById('heroPreviewDots');
   const sig = good.map(x => x.v).join('~');
   if(sig !== heroPvSig){
     heroPvSig = sig;
     heroPvIndex = 0;
+    heroPvShown = -1;
     track.textContent = '';
     dots.textContent = '';
     good.forEach((x, i) => {
       const img = document.createElement('img');
-      img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease;opacity:0;';
       img.onerror = () => { heroPvBroken.add(x.v); updateHeroPreview(); };
       img.src = x.v;
       track.appendChild(img);
@@ -2567,13 +2612,15 @@ function updateHeroPreview(){
 document.getElementById('heroPreviewNext').addEventListener('click', () => { heroPvShow_(heroPvIndex + 1); heroPvPlay_(); });
 ['input','change'].forEach(type => document.addEventListener(type, e => {
   const id = (e.target && e.target.id) || '';
-  if(/^(heroEyebrow|heroActive|heroSlideCount|heroSlideSeconds|giftBannerImage|heroImage\d?)$/.test(id)) updateHeroPreview();
+  if(/^(heroEyebrow|heroActive|heroSlideCount|heroSlideSeconds|heroZoomEffect|heroSlideEffect|giftBannerImage|heroImage\d?)$/.test(id)) updateHeroPreview();
 }));
 async function saveHeroSettings(){
   const settings = {
     heroActive: document.getElementById('heroActive').checked,
     heroSlideCount: heroSlideCount_(),
     heroSlideSeconds: heroSeconds_(),
+    heroZoomEffect: document.getElementById('heroZoomEffect').value,
+    heroSlideEffect: document.getElementById('heroSlideEffect').value,
     giftBannerImage: document.getElementById('giftBannerImage').value.trim(),
     heroEyebrow: document.getElementById('heroEyebrow').value.trim(),
     heroBadge1: document.getElementById('heroBadge1').value.trim(),

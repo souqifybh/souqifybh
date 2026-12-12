@@ -1652,15 +1652,32 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
     transform: translate3d(0, 0, 0);
   }
 
-  /* A refined cinematic drift on the active homepage hero image */
-  .hero-full .hs-slide.active {
-    animation: sqHeroDrift 9s ease-in-out both;
-  }
+  /* Homepage banner effects, chosen in Admin > Homepage.
+     Zoom uses `scale`/`translate` and sliding uses `transform`, so both can run together. */
+  .hero-full .hs-slide.active,
+  .hero-full .hs-slide.leaving { animation: var(--hz, sqHeroZoomIn 9s ease-in-out both), var(--hs, sqHeroStill 0s); }
+  .hero-banner[data-zoom="out"]  { --hz: sqHeroZoomOut 9s ease-in-out both; }
+  .hero-banner[data-zoom="pan"]  { --hz: sqHeroPan 9s ease-in-out both; }
+  .hero-banner[data-zoom="none"] { --hz: sqHeroStill 0s; }
 
-  @keyframes sqHeroDrift {
-    0% { transform: scale(1); }
-    100% { transform: scale(1.035); }
-  }
+  .hero-banner[data-slide="left"] .hs-slide,
+  .hero-banner[data-slide="up"] .hs-slide,
+  .hero-banner[data-slide="none"] .hs-slide { transition: none; }
+  .hero-banner[data-slide="left"] .hs-slide.leaving,
+  .hero-banner[data-slide="up"] .hs-slide.leaving { opacity: 1; }
+  .hero-banner[data-slide="left"] .hs-slide.active.entering { --hs: sqHeroInX .7s ease both; }
+  .hero-banner[data-slide="left"] .hs-slide.leaving        { --hs: sqHeroOutX .7s ease both; }
+  .hero-banner[data-slide="up"] .hs-slide.active.entering  { --hs: sqHeroInY .7s ease both; }
+  .hero-banner[data-slide="up"] .hs-slide.leaving          { --hs: sqHeroOutY .7s ease both; }
+
+  @keyframes sqHeroStill { from {} to {} }
+  @keyframes sqHeroZoomIn  { from { scale: 1; } to { scale: 1.035; } }
+  @keyframes sqHeroZoomOut { from { scale: 1.035; } to { scale: 1; } }
+  @keyframes sqHeroPan { from { scale: 1.05; translate: -1.5% 0; } to { scale: 1.05; translate: 1.5% 0; } }
+  @keyframes sqHeroInX  { from { transform: translateX(calc(var(--hsd, 1) * 100%)); } to { transform: none; } }
+  @keyframes sqHeroOutX { from { transform: none; } to { transform: translateX(calc(var(--hsd, 1) * -100%)); } }
+  @keyframes sqHeroInY  { from { transform: translateY(calc(var(--hsd, 1) * 100%)); } to { transform: none; } }
+  @keyframes sqHeroOutY { from { transform: none; } to { transform: translateY(calc(var(--hsd, 1) * -100%)); } }
 
   /* Premium watch/product image interaction */
   .card .imgwrap {
@@ -1799,7 +1816,8 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
       will-change: auto !important;
     }
 
-    .hero-full .hs-slide.active {
+    .hero-full .hs-slide.active,
+    .hero-full .hs-slide.leaving {
       animation: none !important;
     }
 
@@ -6486,9 +6504,12 @@ function renderPdpActivity(viewers, orders){
   if(!el) return;
   if(viewers !== null) PDP_LAST_VIEWERS = viewers;
   if(orders !== null) PDP_LAST_ORDERS = orders;
+  // Display-only social-proof offsets; backend tracking values remain unchanged.
+  const displayedViewers = Math.max(0, Number(PDP_LAST_VIEWERS) || 0) + 11;
+  const displayedOrders = Math.max(0, Number(PDP_LAST_ORDERS) || 0) + 3;
   el.innerHTML = [
-    activityBadgeHtml('viewers', PDP_LAST_VIEWERS, T('activityViewerSingular'), T('activityViewerPlural')),
-    activityBadgeHtml('orders', PDP_LAST_ORDERS, T('activityOrderSingular'), T('activityOrderPlural'))
+    activityBadgeHtml('viewers', displayedViewers, T('activityViewerSingular'), T('activityViewerPlural')),
+    activityBadgeHtml('orders', displayedOrders, T('activityOrderSingular'), T('activityOrderPlural'))
   ].join('');
 }
 function startPdpActivityTracking(){
@@ -6525,7 +6546,8 @@ function fetchCardActivity(){
         const el = document.getElementById('cardActivity-' + id);
         if(!el) return;
         const orders = (data.orders && data.orders[id]) || 0;
-        el.innerHTML = activityBadgeHtml('orders', orders, T('activityOrderSingular'), T('activityOrderPlural'));
+        const displayedOrders = Math.max(0, Number(orders) || 0) + 3;
+        el.innerHTML = activityBadgeHtml('orders', displayedOrders, T('activityOrderSingular'), T('activityOrderPlural'));
       });
     })
     .catch(() => {});
@@ -8352,6 +8374,9 @@ function applyHeroSettings(settings){
   LAST_SETTINGS = settings || LAST_SETTINGS;
   if(!settings) return;
   applyGiftBanner_(settings);
+  const heroEl = document.getElementById('heroBanner');
+  heroEl.dataset.zoom = ['in','out','pan','none'].includes(settings.heroZoomEffect) ? settings.heroZoomEffect : 'in';
+  heroEl.dataset.slide = ['fade','left','up','none'].includes(settings.heroSlideEffect) ? settings.heroSlideEffect : 'fade';
   hsSeconds = Math.min(30, Math.max(1, Number(settings.heroSlideSeconds) || 5));
   applyHeroLanguage();
   hsBuild(heroSlidesFromSettings_(settings));
@@ -8648,12 +8673,26 @@ let hsCount = 0;
 let hsTimer = null;
 let hsSeconds = 5;
 let hsSig = '';
-function hsRender(){
-  document.querySelectorAll('#hsTrack .hs-slide').forEach((el,i) => el.classList.toggle('active', i===hsIndex));
+let hsShown = -1, hsLeaveTimer = null;
+function hsRender(dir){
+  const slides = document.querySelectorAll('#hsTrack .hs-slide');
+  const prev = hsShown;
+  if(prev !== hsIndex){
+    clearTimeout(hsLeaveTimer);
+    document.getElementById('heroBanner').style.setProperty('--hsd', dir < 0 ? -1 : 1);
+    slides.forEach((el,i) => {
+      el.classList.toggle('leaving', i === prev);
+      el.classList.toggle('entering', i === hsIndex && prev >= 0);
+      el.classList.toggle('active', i === hsIndex);
+    });
+    hsShown = hsIndex;
+    // drop the outgoing slide once the change is over, so its effect restarts next time
+    hsLeaveTimer = setTimeout(() => slides.forEach(el => el.classList.remove('leaving')), 750);
+  }
   document.querySelectorAll('#hsDots span').forEach((d,i) => d.classList.toggle('active', i===hsIndex));
 }
-function hsGoTo(i){ hsIndex = i; hsRender(); hsRestart(); }
-function hsGo(delta){ if(!hsCount) return; hsIndex = (hsIndex + delta + hsCount) % hsCount; hsRender(); hsRestart(); }
+function hsGoTo(i){ const dir = i < hsIndex ? -1 : 1; hsIndex = i; hsRender(dir); hsRestart(); }
+function hsGo(delta){ if(!hsCount) return; hsIndex = (hsIndex + delta + hsCount) % hsCount; hsRender(delta); hsRestart(); }
 function hsRestart(){
   if(hsTimer) clearInterval(hsTimer);
   hsTimer = null;
@@ -8670,6 +8709,7 @@ function hsBuild(slides){
   if(sig !== hsSig){
     hsSig = sig;
     hsIndex = 0;
+    hsShown = -1;
     track.textContent = '';
     dots.textContent = '';
     slides.forEach((sl, i) => {
