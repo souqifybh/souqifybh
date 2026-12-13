@@ -1109,6 +1109,8 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
   .foot-grid a{display:block;font-size:13px;color:#b8b3b3;margin-bottom:9px;}
   .foot-grid a:hover{color:var(--blush);}
   .foot-reg{display:block;font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#b8b3b3;line-height:1.5;margin:-4px 0 12px;max-width:260px;}
+  .site-visit-count{font-size:10.5px;color:#b8b3b3;white-space:nowrap;}
+  .site-visit-count strong{font-weight:700;color:#fff;}
   .foot-bottom{max-width:1180px;margin:20px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#8f8b8b;}
   .foot-social{max-width:1180px;margin:24px auto 28px;display:flex;gap:12px;align-items:center;}
   .pdp-footer{background:var(--ink);color:#d9d5d5;padding:36px 24px 22px;margin-top:56px;}
@@ -2367,6 +2369,7 @@ body.pdp-open{padding-bottom:0!important}
   <div class="foot-bottom">
     <span>© 2026 Souqify-bh</span>
     <span data-i18n="footerPricesBhd">Prices shown in BHD.</span>
+    <span class="site-visit-count" aria-live="polite">Visits on this device: <strong class="site-visit-count-value">—</strong></span>
   </div>
 </footer>
 
@@ -2802,6 +2805,7 @@ body.pdp-open{padding-bottom:0!important}
   <div class="foot-bottom">
     <span>© 2026 Souqify-bh</span>
     <span data-i18n="footerPricesBhd">Prices shown in BHD.</span>
+    <span class="site-visit-count" aria-live="polite">Visits on this device: <strong class="site-visit-count-value">—</strong></span>
   </div>
 </footer>
 </div>
@@ -4319,7 +4323,7 @@ const I18N = {
     goToCartBtn:'Go to cart', searchResultsFor:'Search results for "{q}"', noResultsForQuery:'No results found for "{q}"',
     productsAvailable:'{n} products available now', productAvailable:'1 product available now',
     inStock:'✓ In stock', outOfStock:'✕ Out of stock', onlyLeftStock:'⚠ Only {n} left in stock', saveLabel:'Save',
-    activityViewerSingular:'1 person viewing now', activityViewerPlural:'{n} people viewing now',
+    activityViewerSingular:'View website now', activityViewerPlural:'View website now',
     activityOrderSingular:'1 ordered in the last hour', activityOrderPlural:'{n} ordered in the last hour',
     outOfStockBtn:'Out of stock', outOfStockAlert:'Sorry, this product is out of stock.', maxStockAlert:'Sorry, only {n} left in stock.',
     shopCrumb:'Shop', pdpBack:'← Back', zoomClose:'✕ Close', nudgeTitle:'🔥 Selling fast!', nudgeText:'Limited stock left. Complete your order now before it’s gone!', nudgeHurry:'Hurry! Only {n} left. Buy before it’s out of stock!', nudgeClose:'Close', nudgeGo:'Checkout', pdpColorLabel:'Color', pdpAddToCart:'Add to cart', pdpBuyNow:'Buy now',
@@ -4415,7 +4419,7 @@ const I18N = {
     goToCartBtn:'الذهاب إلى السلة', searchResultsFor:'نتائج البحث عن "{q}"', noResultsForQuery:'لا توجد نتائج لـ "{q}"',
     productsAvailable:'{n} منتج متوفر الآن', productAvailable:'منتج واحد متوفر الآن',
     inStock:'✓ متوفر', outOfStock:'✕ غير متوفر', onlyLeftStock:'⚠ {n} فقط متبقي في المخزون', saveLabel:'وفّر',
-    activityViewerSingular:'يشاهده شخص واحد الآن', activityViewerPlural:'يشاهده {n} أشخاص الآن',
+    activityViewerSingular:'عرض الموقع الآن', activityViewerPlural:'عرض الموقع الآن',
     activityOrderSingular:'تم طلبه مرة واحدة خلال الساعة الأخيرة', activityOrderPlural:'تم طلبه {n} مرات خلال الساعة الأخيرة',
     outOfStockBtn:'غير متوفر', outOfStockAlert:'عذرًا، هذا المنتج غير متوفر حاليًا.', maxStockAlert:'عذرًا، يتبقى {n} فقط في المخزون.',
     shopCrumb:'المتجر', pdpBack:'← رجوع', zoomClose:'✕ إغلاق', nudgeTitle:'🔥 يُباع بسرعة!', nudgeText:'الكمية محدودة. أكمل طلبك الآن قبل نفاد المخزون!', nudgeHurry:'أسرع! بقي {n} فقط. اشترِ قبل نفاد المخزون!', nudgeClose:'إغلاق', nudgeGo:'إتمام الطلب', pdpColorLabel:'اللون', pdpAddToCart:'أضف إلى السلة', pdpBuyNow:'اشترِ الآن',
@@ -6305,6 +6309,25 @@ function gmSessionId(){
   }
 }
 
+/* ================= local page-load counter =================
+ * Counts page loads (including refreshes) in this browser only.
+ * A true all-visitors total requires a shared server-side counter endpoint.
+ */
+(function initLocalVisitCounter(){
+  try{
+    const key = 'souqify_page_load_count_v1';
+    const next = Math.max(0, Number(localStorage.getItem(key)) || 0) + 1;
+    localStorage.setItem(key, String(next));
+    document.querySelectorAll('.site-visit-count-value').forEach(el => {
+      el.textContent = next.toLocaleString();
+    });
+  }catch(e){
+    document.querySelectorAll('.site-visit-count').forEach(el => {
+      el.textContent = 'Visit count unavailable';
+    });
+  }
+})();
+
 /* ================= abandoned cart tracking =================
  * A persistent (not per-tab) id so the same cart is recognised across page
  * reloads and repeat visits until the cart is cleared. Every time the cart
@@ -6504,9 +6527,10 @@ function renderPdpActivity(viewers, orders){
   if(!el) return;
   if(viewers !== null) PDP_LAST_VIEWERS = viewers;
   if(orders !== null) PDP_LAST_ORDERS = orders;
-  // Display-only social-proof offsets; backend tracking values remain unchanged.
-  const displayedViewers = Math.max(0, Number(PDP_LAST_VIEWERS) || 0) + 11;
-  const displayedOrders = Math.max(0, Number(PDP_LAST_ORDERS) || 0) + 3;
+  // Show the live backend viewer count and genuine recent orders only.
+  // No order badge is rendered when the product has no recorded orders.
+  const displayedViewers = Math.max(0, Number(PDP_LAST_VIEWERS) || 0);
+  const displayedOrders = Math.max(0, Number(PDP_LAST_ORDERS) || 0);
   el.innerHTML = [
     activityBadgeHtml('viewers', displayedViewers, T('activityViewerSingular'), T('activityViewerPlural')),
     activityBadgeHtml('orders', displayedOrders, T('activityOrderSingular'), T('activityOrderPlural'))
@@ -6546,7 +6570,7 @@ function fetchCardActivity(){
         const el = document.getElementById('cardActivity-' + id);
         if(!el) return;
         const orders = (data.orders && data.orders[id]) || 0;
-        const displayedOrders = Math.max(0, Number(orders) || 0) + 3;
+        const displayedOrders = Math.max(0, Number(orders) || 0);
         el.innerHTML = activityBadgeHtml('orders', displayedOrders, T('activityOrderSingular'), T('activityOrderPlural'));
       });
     })
