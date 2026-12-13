@@ -178,6 +178,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:14px}
 .trustrow div{background:var(--sage);border-radius:14px;padding:16px 18px;font-size:14px;font-weight:600;color:var(--olive)}
 </style>
 <link rel="stylesheet" href="footer.css">
+<script src="lang.js"></script>
 </head>
 <body>
 <header>
@@ -197,8 +198,8 @@ table.tb{width:100%;border-collapse:collapse;font-size:14px}
   </nav>
   <div class="wrap"><a class="back-link" href="index.html" style="margin:10px 0 14px;">← Back to shop</a></div>
 </header>
-<section class="dh"><div class="wrap"><svg viewBox="0 0 1000 500" role="img" aria-label="Deals: up to 70 percent off" preserveAspectRatio="xMidYMid slice"><rect width="1000" height="500" fill="#2d3410"/><g transform="translate(790 250) rotate(-14)" fill="none" stroke="#A5BA4A" stroke-width="3" stroke-linejoin="round" opacity=".9"><path d="M-130-110h190l90 110-90 110h-190z"/><circle cx="-90" cy="0" r="16"/><text x="30" y="34" text-anchor="middle" font-family="Sora" font-weight="800" font-size="110" fill="#A5BA4A" stroke="none">%</text></g><g font-family="Sora" fill="#fff"><text x="80" y="150" font-family="Inter" font-weight="600" font-size="22" fill="#A5BA4A">Souqify-bh deals</text><text x="80" y="268" font-weight="800" font-size="104">Up to <tspan id="maxPct">70</tspan>% off</text><text x="80" y="326" font-family="Inter" font-size="24" fill="#d5dcb8">Handpicked discounts of 45% and more. Pay on delivery.</text></g><a href="#deals"><g class="cta-b"><rect x="80" y="368" width="214" height="56" rx="28" fill="#A5BA4A"/><text x="187" y="404" text-anchor="middle" font-family="Sora" font-weight="800" font-size="19" fill="#181B09">Shop the deals</text></g></a></svg></div></section><section class="dsec" id="deals"><div class="wrap"><div class="dbar"><h2 id="dealsCount">Loading deals…</h2><div class="dctl"><span id="cats" style="display:contents"></span><label><span style="position:absolute;left:-9999px">Sort deals</span><select id="sort"><option value="pct">Biggest discount</option><option value="low">Price: low to high</option></select></label></div></div>
-<div class="dgrid" id="dealsGrid"></div><div class="empty-state" id="dealsEmpty" style="display:none;">No deals right now. Check back soon!</div>
+<section class="dh"><div class="wrap"><svg viewBox="0 0 1000 500" role="img" aria-label="Deals: up to 70 percent off" preserveAspectRatio="xMidYMid slice"><rect width="1000" height="500" fill="#2d3410"/><g transform="translate(790 250) rotate(-14)" fill="none" stroke="#A5BA4A" stroke-width="3" stroke-linejoin="round" opacity=".9"><path d="M-130-110h190l90 110-90 110h-190z"/><circle cx="-90" cy="0" r="16"/><text x="30" y="34" text-anchor="middle" font-family="Sora" font-weight="800" font-size="110" fill="#A5BA4A" stroke="none">%</text></g><g font-family="Sora" fill="#fff"><text x="80" y="150" font-family="Inter" font-weight="600" font-size="22" fill="#A5BA4A">Souqify-bh deals</text><text x="80" y="268" font-weight="800" font-size="104">Up to <tspan id="maxPct">70</tspan>% off</text><text x="80" y="326" font-family="Inter" font-size="24" fill="#d5dcb8">Handpicked discounts of 45% and more. Pay on delivery.</text></g><a href="#deals"><g class="cta-b"><rect x="80" y="368" width="214" height="56" rx="28" fill="#A5BA4A"/><text x="187" y="404" text-anchor="middle" font-family="Sora" font-weight="800" font-size="19" fill="#181B09">Shop the deals</text></g></a></svg></div></section><section class="dsec" id="deals"><div class="wrap"><div class="dbar"><h2 id="dealsCount">Loading deals…</h2><div class="dctl"><span id="cats" style="display:contents" data-auto-translate></span><label><span style="position:absolute;left:-9999px">Sort deals</span><select id="sort"><option value="pct">Biggest discount</option><option value="low">Price: low to high</option></select></label></div></div>
+<div class="dgrid" id="dealsGrid" data-auto-translate></div><div class="empty-state" id="dealsEmpty" style="display:none;">No deals right now. Check back soon!</div>
 <div class="trustrow"><div>🚚 Free delivery in 1–2 business days</div><div>💵 Pay only when it arrives</div><div>🔄 7-day returns on unused items</div><div>💬 Real people on WhatsApp</div></div></div></section>
 <footer class="sq-footer">
   <div class="sqf-inner">
@@ -233,7 +234,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:14px}
   </div>
   <div class="sqf-bottom">
     <div class="sqf-visitors"><span class="foot-visitors" title="Visitors"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Visitors</span> <b class="vc">—</b></span></div>
-    <div class="sqf-legal"><span>© 2026 Souqify-bh</span><span data-i18n="footerPricesBhd">Prices shown in BHD.</span></div>
+    <div class="sqf-legal"><div class="sqf-copy"><div class="sqf-copylogo" aria-label="Souqify-bh"><span class="sqf-mark" role="img" aria-label="Souqify-bh"></span><span class="sqf-word" role="img" aria-label="Souqify-bh"></span></div><span>© 2026 Souqify-bh</span></div><span data-i18n="footerPricesBhd">Prices shown in BHD.</span></div>
   </div>
 </footer>
 <script>
