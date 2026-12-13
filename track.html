@@ -138,6 +138,7 @@
 
 <footer>
   &copy; <span id="yr"></span> Souqify-bh &middot; AIN ZAHARA GENERAL TRADING W.L.L &middot; <a href="/">souqify-bh.com</a> &middot; <a href="seller.html">Sell with us</a>
+  <div class="foot-visitors-wrap"><span class="foot-visitors" title="Visitors"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Visitors</span> <b class="vc">—</b></span></div>
 </footer>
 
 <script>
@@ -322,5 +323,6 @@ $('lookupForm').addEventListener('submit', e => { e.preventDefault(); track($('o
 const startId = new URLSearchParams(location.search).get('id');
 if(startId) track(startId, false);
 </script>
+<script src="visitors.js" defer></script>
 </body>
 </html>

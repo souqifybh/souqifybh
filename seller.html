@@ -198,7 +198,7 @@ footer{padding:28px 0;text-align:center;color:var(--soft);font-size:12.5px;borde
   <button class="btn" id="pmBtn" onclick="saveProduct()">Submit for approval</button><div class="msg" id="pmMsg"></div>
 </div></div>
 
-<footer><div class="wrap">© <span class="wm" role="img" aria-label="Souqify-bh" style="--h:15px"></span> · Shop more. Pay less. · Questions? <a href="#" id="waLink" target="_blank">WhatsApp us</a></div></footer>
+<footer><div class="wrap">© <span class="wm" role="img" aria-label="Souqify-bh" style="--h:15px"></span> · Shop more. Pay less. · Questions? <a href="#" id="waLink" target="_blank">WhatsApp us</a></div><div class="foot-visitors-wrap"><span class="foot-visitors" title="Visitors"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Visitors</span> <b class="vc">—</b></span></div></footer>
 
 <script>
 const CONFIG = {
@@ -418,5 +418,6 @@ async function changePw(){
   if(d.ok){ enterPortal({ termsAccepted:d.termsAccepted, mustChangePassword:d.mustChangePassword, seller:d.seller }); }
 })();
 </script>
+<script src="visitors.js" defer></script>
 </body>
 </html>

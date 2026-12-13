@@ -50,7 +50,7 @@
   .back-link:hover{color:var(--ink);}
 
   footer{background:var(--ink);color:#d9d5d5;padding:56px 24px 26px;margin-top:40px;}
-  .foot-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,0.1);}
+  .foot-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;padding-bottom:36px;}
   .foot-grid h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:0.06em;margin:0 0 14px;}
   .foot-grid a{display:block;font-size:13px;color:#b8b3b3;margin-bottom:9px;text-decoration:none;}
   .foot-grid a.logo{display:flex;margin-bottom:14px;}
@@ -169,6 +169,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:14px}
   </div>
   <div class="foot-bottom">
     <span>© 2026 Souqify-bh </span>
+    <span class="foot-visitors" title="Visitors"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Visitors</span> <b class="vc">—</b></span>
     <span>Prices shown in BHD.</span>
   </div>
 </footer>
@@ -176,5 +177,6 @@ table.tb{width:100%;border-collapse:collapse;font-size:14px}
 <script>
   document.getElementById('waFooterLink').href = `https://wa.me/97335184023?text=${encodeURIComponent('Hi Souqify-bh, I have a question.')}`;
 </script>
+<script src="visitors.js" defer></script>
 </body>
 </html>
