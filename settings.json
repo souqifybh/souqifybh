@@ -37,7 +37,7 @@
     "sellerDefaultFeePct": 0,
     "sellerDeliveryChargeBHD": 0,
     "heroSlideCount": 2,
-    "heroSlideSeconds": 8,
+    "heroSlideSeconds": 5,
     "giftBannerImage": "",
     "heroImage4": "",
     "heroProductId4": "",
@@ -50,6 +50,8 @@
     "heroCategory6": "",
     "heroImage7": "",
     "heroProductId7": "",
-    "heroCategory7": ""
+    "heroCategory7": "",
+    "heroZoomEffect": "none",
+    "heroSlideEffect": "up"
   }
 }
