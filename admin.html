@@ -305,10 +305,10 @@
   .sqs-tiles{display:flex;gap:.8em;direction:ltr;}
   .sqs-tile{width:8.8em;text-align:center;}
   .sqs-tile[hidden]{display:none;}
-  .sqs-pad{position:relative;height:3.3em;perspective:400px;}
-  .sqs-pad::before{content:'';position:absolute;left:0;right:0;top:0;height:.8em;border-radius:.5em .5em 0 0;background:#BDCE75;z-index:30;}
-  .sqs-pad::after{content:'';position:absolute;left:24%;right:24%;top:-.2em;height:.6em;z-index:31;background:linear-gradient(#f8f7ed,#f8f7ed) left/.28em 100% no-repeat,linear-gradient(#f8f7ed,#f8f7ed) right/.28em 100% no-repeat;}
-  .sqs-page{position:absolute;left:0;right:0;top:.7em;bottom:0;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:0 0 .5em .5em;box-shadow:0 .18em 0 -.05em #cfd4b4;transform-origin:0 0;backface-visibility:hidden;}
+  .sqs-pad{position:relative;width:var(--sqw,4.4em);height:1.8em;margin:0 auto;perspective:400px;}
+  .sqs-pad::before{content:'';position:absolute;left:0;right:0;top:0;height:.3em;border-radius:.3em .3em 0 0;background:#BDCE75;z-index:30;}
+  .sqs-pad::after{content:'';position:absolute;left:24%;right:24%;top:-.12em;height:.34em;z-index:31;background:linear-gradient(#f8f7ed,#f8f7ed) left/.18em 100% no-repeat,linear-gradient(#f8f7ed,#f8f7ed) right/.18em 100% no-repeat;}
+  .sqs-page{position:absolute;left:0;right:0;top:.27em;bottom:0;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:0 0 .3em .3em;box-shadow:0 .18em 0 -.05em #cfd4b4;transform-origin:0 0;backface-visibility:hidden;}
   .sqs-num{font-family:'Sora',sans-serif;font-weight:800;font-size:1.55em;color:#2C3310;font-variant-numeric:tabular-nums;line-height:1;}
   .sqs-page.torn{box-shadow:0 8px 16px rgba(0,0,0,.25);clip-path:polygon(0 9%,8% 0,17% 8%,26% 1%,37% 9%,46% 0,57% 7%,68% 1%,79% 9%,90% 0,100% 7%,100% 100%,0 100%);}
   .sqs-label{margin-top:.5em;font-size:1em;font-weight:600;line-height:1.2;white-space:nowrap;color:rgba(246,246,230,.75);}
@@ -3265,6 +3265,9 @@ const SqStats = (function(){
       tile.querySelector('.sqs-label').textContent = data[k + 'Label'];
       tile.hidden = v === null || v === undefined;
       if(tile.hidden) return;
+      // half-size pad, widened only if a longer number needs it (both pads stay equal)
+      const longest = Math.max(...[data.visitors, data.delivered].map(n => n === null || n === undefined ? 0 : show(n).length));
+      host.style.setProperty('--sqw', Math.max(4.4, longest * .95 + .5) + 'em');
       tile.setAttribute('aria-label', `${data[k + 'Label']}: ${show(v)}`);
       if(!play){ stop(pad); pad.sqValue = undefined; pad.appendChild(page('', 1)); return; }
       if(replay || pad.sqValue === undefined) run(pad, v);
