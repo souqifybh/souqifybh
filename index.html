@@ -611,6 +611,28 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
   }
   .btn-primary:disabled,.btn-ghost:disabled{background:#e2e2e2;color:#999;border-color:#e2e2e2;cursor:not-allowed;transform:none;box-shadow:none;}
 
+  /* ---- SQ stats: confidence line + tear-off counters inside the clock hero. Same block in index.html and admin.html ---- */
+  .sqs{margin-top:1.6cqw;font-size:clamp(8px,1.15cqw,13px);max-width:25em;}
+  .sqs-title{font-family:'Sora',sans-serif;font-weight:700;font-size:1.1em;line-height:1.3;color:#BDCE75;margin:0 0 .65em;}
+  .sqs-tiles{display:flex;gap:.8em;direction:ltr;}
+  .sqs-tile{width:8.8em;text-align:center;}
+  .sqs-tile[hidden]{display:none;}
+  .sqs-pad{position:relative;height:3.3em;perspective:400px;}
+  .sqs-pad::before{content:'';position:absolute;left:0;right:0;top:0;height:.8em;border-radius:.5em .5em 0 0;background:#BDCE75;z-index:30;}
+  .sqs-pad::after{content:'';position:absolute;left:24%;right:24%;top:-.2em;height:.6em;z-index:31;background:linear-gradient(#f8f7ed,#f8f7ed) left/.28em 100% no-repeat,linear-gradient(#f8f7ed,#f8f7ed) right/.28em 100% no-repeat;}
+  .sqs-page{position:absolute;left:0;right:0;top:.7em;bottom:0;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:0 0 .5em .5em;box-shadow:0 .18em 0 -.05em #cfd4b4;transform-origin:0 0;backface-visibility:hidden;}
+  .sqs-num{font-family:'Sora',sans-serif;font-weight:800;font-size:1.55em;color:#2C3310;font-variant-numeric:tabular-nums;line-height:1;}
+  .sqs-page.torn{box-shadow:0 8px 16px rgba(0,0,0,.25);clip-path:polygon(0 9%,8% 0,17% 8%,26% 1%,37% 9%,46% 0,57% 7%,68% 1%,79% 9%,90% 0,100% 7%,100% 100%,0 100%);}
+  .sqs-label{margin-top:.5em;font-size:1em;font-weight:600;line-height:1.2;white-space:nowrap;color:rgba(246,246,230,.75);}
+  html[dir="rtl"] .sqs-title,html[dir="rtl"] .sqs-label{direction:rtl;}
+  @media (max-width:560px){
+    #sqChronographHero.sq-chrono-hero{aspect-ratio:5/3;}
+    #sqChronographHero .sq-chrono-stage{top:auto;bottom:0;}
+    #sqChronographHero .sq-chrono-copy{top:53%;width:46cqw;}
+    #sqChronographHero .sq-chrono-title{font-size:clamp(13px,4.3cqw,24px);margin-bottom:1.8cqw;}
+    .sqs{margin-top:2.4cqw;}
+  }
+
   /* ---------- Full-width hero banner: announcement strip, 2:1 slideshow, tags below ---------- */
   .hero-banner{position:relative;width:100%;overflow:hidden;background:var(--paper-soft);}
   .hero-announce{width:100%;background:linear-gradient(120deg,#FFF3F3,var(--paper-soft));padding:16px 20px;text-align:center;border-bottom:1px solid var(--line);}
@@ -725,8 +747,25 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
   /* ---------- Announcement bar (site-wide, admin editable) ---------- */
   .announce-bar{display:none;background:var(--ink);color:#fff;text-align:center;font-size:12.5px;font-weight:700;letter-spacing:0.01em;padding:9px 16px;}
   .announce-bar.show{display:block;}
-  .announce-bar span{display:inline-flex;align-items:center;gap:8px;}
   @media (max-width:640px){ .announce-bar{font-size:11px;padding:8px 14px;} }
+  /* ---- SQ ticker: announcement slide effects. Same block in index.html and admin.html ---- */
+  .announce-bar{position:relative;overflow:hidden;line-height:1.5;}
+  .announce-bar.tk-scrolling{padding-left:0;padding-right:0;}
+  .tk-stage{display:grid;direction:ltr;perspective:500px;overflow:hidden;}
+  .tk-msg{grid-area:1/1;align-self:center;justify-self:stretch;visibility:hidden;text-align:center;unicode-bidi:isolate;overflow-wrap:anywhere;backface-visibility:hidden;}
+  .tk-msg.on{visibility:visible;}
+  .tk-view{direction:ltr;overflow:hidden;white-space:nowrap;text-align:left;}
+  .tk-track,.tk-set{display:inline-flex;align-items:center;white-space:pre;}
+  .tk-track{will-change:transform;}
+  .tk-item{unicode-bidi:isolate;}
+  .tk-sep{opacity:.55;padding:0 22px;}
+  .tk-letter{display:inline-block;white-space:pre;}
+  .tk-caret{display:inline-block;width:2px;height:1em;margin-inline-start:2px;vertical-align:-0.15em;background:currentColor;animation:tkBlink .8s steps(1) infinite;}
+  @keyframes tkBlink{50%{opacity:0;}}
+  .tk-shine::after{content:'';position:absolute;top:0;bottom:0;left:-30%;width:22%;pointer-events:none;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:tkShine 3.6s ease-in-out infinite;}
+  @keyframes tkShine{0%{left:-30%;}55%,100%{left:130%;}}
+  .tk-paused.tk-shine::after,.tk-paused .tk-caret{animation-play-state:paused;}
+  @media (prefers-reduced-motion: reduce){ .tk-shine::after,.tk-caret{display:none;} }
 
   /* ---------- top category strip (Myntra-style, above the banner) ---------- */
   .top-cat-strip{display:flex;gap:20px;overflow-x:auto;padding:14px 18px;background:#fff;border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch;}
@@ -1960,7 +1999,7 @@ body.pdp-open{padding-bottom:0!important}
   </div>
 </div>
 
-<div class="announce-bar" id="announceBar"><span id="announceBarText"></span></div>
+<div class="announce-bar" id="announceBar"></div>
 <header id="siteHeader">
   <nav>
     <div class="nav-left-mobile">
@@ -4546,6 +4585,7 @@ function applyLanguage(lang){
 
   safeCall(applyHeroLanguage);
   safeCall(applyAnnouncementLanguage);
+  safeCall(renderStatsBox);
 
   // re-render dynamic content so product names, categories, badges, etc. pick up the new
   // language. Each call is isolated so one failure (e.g. a DOM node touched by something
@@ -8415,21 +8455,229 @@ function applyAnnouncementSettings(settings){
   LAST_SETTINGS = Object.assign({}, LAST_SETTINGS, settings);
   applyAnnouncementLanguage();
 }
+/* ---- SQ ticker: announcement slide effects. Same block in index.html and admin.html ---- */
+const SqTicker = (function(){
+  const EFFECTS = ['none','scroll-left','scroll-right','bounce','slide-left','slide-right','slide-up','slide-down','fade','zoom','flip','cube','blur','wipe','curtain','elastic','swing','wave','typewriter'];
+  const RTL = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+  const SPRING = 'cubic-bezier(.34,1.7,.5,1)', SMOOTH = 'cubic-bezier(.22,.8,.24,1)';
+  const t = (transform, opacity) => ({ transform, opacity });
+  // [incoming from, outgoing to, both move together?, easing]; "to" for incoming is the resting state
+  const MOVES = {
+    'slide-left':  [t('translateX(100%)',1), t('translateX(-100%)',1), true],
+    'slide-right': [t('translateX(-100%)',1), t('translateX(100%)',1), true],
+    'slide-up':    [t('translateY(110%)',0), t('translateY(-110%)',0), true],
+    'slide-down':  [t('translateY(-110%)',0), t('translateY(110%)',0), true],
+    'cube':        [t('translateY(100%) rotateX(-90deg)',0), t('translateY(-100%) rotateX(90deg)',0), true],
+    'fade':        [{ opacity:0 }, { opacity:0 }],
+    'zoom':        [t('scale(.3)',0), t('scale(1.5)',0)],
+    'flip':        [t('rotateX(-95deg)',0), t('rotateX(95deg)',0)],
+    'blur':        [{ filter:'blur(12px)', opacity:0, transform:'scale(1.08)' }, { filter:'blur(12px)', opacity:0, transform:'scale(.94)' }],
+    'wipe':        [{ clipPath:'inset(0 100% 0 0)' }, { clipPath:'inset(0 0 0 100%)' }],
+    'curtain':     [{ clipPath:'inset(0 50% 0 50%)' }, { clipPath:'inset(0 50% 0 50%)' }],
+    'elastic':     [t('translateY(-130%)',0), t('translateY(130%)',0), false, SPRING],
+    'swing':       [t('rotateX(-100deg)',0), { opacity:0 }, false, SPRING]
+  };
+  const REST = { transform:'none', opacity:1, filter:'blur(0px)', clipPath:'inset(0 0 0 0)' };
+  const rest = from => Object.fromEntries(Object.keys(from).map(k => [k, REST[k]]));
+  const clamp = (v, lo, hi, d) => { v = Number(v); return v ? Math.min(hi, Math.max(lo, v)) : d; };
+  const flag = (v, d) => v === undefined || v === '' || v === null ? d : (v === true || v === 'TRUE' || v === 'true');
+  const lines = text => String(text || '').split('\n').map(x => x.trim()).filter(Boolean).slice(0, 10);
+  const config = s => ({
+    effect: EFFECTS.includes(s.announcementEffect) ? s.announcementEffect : 'none',
+    speed: clamp(s.announcementSpeed, 1, 10, 5),
+    hold: clamp(s.announcementHold, 1, 30, 4),
+    pause: flag(s.announcementPauseOnHover, true),
+    shine: flag(s.announcementShine, false)
+  });
+  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; if(text !== undefined) e.textContent = text; return e; };
+  const textEl = (tag, cls, text) => { const e = el(tag, cls, text); e.dir = RTL.test(text) ? 'rtl' : 'ltr'; return e; };
+
+  function create(host, msgs, cfg){
+    const effect = reduced() ? 'none' : cfg.effect;
+    const scrolling = effect === 'scroll-left' || effect === 'scroll-right' || effect === 'bounce';
+    const dur = Math.round(1500 - cfg.speed * 130);        // one transition, ms
+    const pxPerSec = 20 + cfg.speed * 16;                  // scrolling speed
+    const charMs = 130 - cfg.speed * 11;                   // typing speed
+    const anims = new Set();
+    let dead = false, paused = false, timer = null, observer = null, width = -1;
+
+    function later(fn, ms){ timer = { fn, left: ms }; if(!paused) arm(); }
+    function arm(){ timer.at = Date.now(); timer.id = setTimeout(() => { const f = timer.fn; timer = null; if(!dead) f(); }, timer.left); }
+    function animate(node, frames, opts, done){
+      const a = node.animate(frames, Object.assign({ fill:'both' }, opts));
+      anims.add(a);
+      if(paused) a.pause();
+      if(done) a.onfinish = () => { if(!dead) done(a); };
+      return a;
+    }
+    function drop(a){ a.cancel(); anims.delete(a); }
+    function setPaused(p){
+      if(p === paused) return;
+      paused = p;
+      host.classList.toggle('tk-paused', p);
+      anims.forEach(a => p ? a.pause() : (a.playState === 'paused' && a.play()));
+      if(timer){ if(p){ clearTimeout(timer.id); timer.left = Math.max(0, timer.left - (Date.now() - timer.at)); } else arm(); }
+    }
+    const enter = e => { if(e.pointerType === 'mouse') setPaused(true); };
+    const leave = () => setPaused(false);
+
+    host.textContent = '';
+    host.classList.remove('tk-paused');
+    host.classList.toggle('tk-shine', !!cfg.shine);
+    host.classList.toggle('tk-scrolling', scrolling);
+    host.setAttribute('aria-label', msgs.join('. '));
+    if(cfg.pause){ host.addEventListener('pointerenter', enter); host.addEventListener('pointerleave', leave); }
+
+    if(scrolling){
+      // Arabic reads right to left, so its scroll direction is mirrored.
+      const rtl = msgs.every(m => RTL.test(m));
+      const view = el('div', 'tk-view'), track = el('div', 'tk-track');
+      view.setAttribute('aria-hidden', 'true');
+      view.appendChild(track);
+      host.appendChild(view);
+      const addUnit = (set, trailing) => msgs.forEach((m, i) => {
+        set.appendChild(textEl('span', 'tk-item', m));
+        if(trailing || i < msgs.length - 1) set.appendChild(el('span', 'tk-sep', '✦'));
+      });
+      const build = () => {
+        anims.forEach(drop);
+        track.textContent = '';
+        const viewW = view.clientWidth;
+        if(!viewW) return;                                 // hidden: rebuilt when it becomes visible
+        const set = el('span', 'tk-set');
+        track.appendChild(set);
+        if(effect === 'bounce'){
+          addUnit(set, false);
+          set.style.padding = '0 16px';
+          const travel = viewW - set.offsetWidth;          // negative when the text is wider than the bar
+          const ms = Math.max(1200, Math.abs(travel) / pxPerSec * 1000);
+          const ends = [t('translateX(0px)',1), t(`translateX(${travel}px)`,1)];
+          if((travel < 0) === rtl && travel < 0) ends.reverse();
+          animate(track, ends, { duration: ms, iterations: Infinity, direction:'alternate', easing:'ease-in-out' });
+          return;
+        }
+        addUnit(set, true);
+        const unit = set.offsetWidth, copies = Math.max(1, Math.ceil(viewW / unit));
+        for(let i = 1; i < copies; i++) addUnit(set, true);
+        const w = set.offsetWidth;
+        track.appendChild(set.cloneNode(true));
+        const toLeft = (effect === 'scroll-left') !== rtl;
+        const ends = [t('translateX(0px)',1), t(`translateX(${-w}px)`,1)];
+        animate(track, toLeft ? ends : ends.reverse(), { duration: w / pxPerSec * 1000, iterations: Infinity, easing:'linear' });
+      };
+      width = view.clientWidth; build();
+      observer = new ResizeObserver(() => { if(view.clientWidth !== width){ width = view.clientWidth; build(); } });
+      observer.observe(view);
+      if(document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if(!dead) build(); });
+    }else{
+      const stage = el('div', 'tk-stage');
+      stage.setAttribute('aria-hidden', 'true');
+      host.appendChild(stage);
+      const nodes = msgs.map(m => { const n = textEl('span', 'tk-msg', m); stage.appendChild(n); return n; });
+      let i = 0;
+      const next = () => (i + 1) % nodes.length;
+      const hold = () => cfg.hold * 1000;
+
+      if(effect === 'typewriter'){
+        // every message stays in the grid (hidden) so the bar keeps one steady height
+        const line = el('span', 'tk-msg on'), txt = el('span', 'tk-item'), caret = el('span', 'tk-caret');
+        line.append(txt, caret); stage.appendChild(line);
+        const type = () => {
+          const chars = Array.from(msgs[i]);
+          line.dir = RTL.test(msgs[i]) ? 'rtl' : 'ltr';
+          let n = 0;
+          const add = () => { txt.textContent = chars.slice(0, ++n).join(''); n < chars.length ? later(add, charMs) : later(erase, hold()); };
+          const erase = () => { txt.textContent = chars.slice(0, --n).join(''); if(n > 0) later(erase, charMs / 2); else { i = next(); later(type, 250); } };
+          add();
+        };
+        type();
+      }else if(effect === 'wave'){
+        const show = () => {
+          nodes.forEach((n, k) => { n.classList.toggle('on', k === i); });
+          const n = nodes[i], m = msgs[i];
+          // Arabic letters join, so Arabic moves word by word instead of letter by letter
+          const parts = RTL.test(m) ? m.split(/(\s+)/) : (window.Intl && Intl.Segmenter ? Array.from(new Intl.Segmenter().segment(m), x => x.segment) : Array.from(m));
+          n.textContent = '';
+          let word = null;
+          const spans = parts.map(p => {
+            const s = el('span', 'tk-letter', p);
+            if(/^\s+$/.test(p)){ n.appendChild(s); word = null; return s; }
+            if(!word){ word = el('span', 'tk-letter'); n.appendChild(word); }   // keeps words whole when wrapping
+            word.appendChild(s);
+            return s;
+          });
+          const step = Math.min(45, dur / spans.length * 1.5);
+          const made = spans.map((s, k) => animate(s, [t('translateY(110%) scale(.6)',0), t('none',1)], { duration: dur * .7, delay: k * step, easing: SPRING }));
+          later(() => animate(n, [{ opacity:1 }, { opacity:0 }], { duration: dur * .4 }, out => {
+            made.forEach(drop); n.classList.remove('on'); drop(out); n.textContent = m; i = next(); show();
+          }), dur * .7 + spans.length * step + hold());
+        };
+        show();
+      }else if(MOVES[effect]){
+        const [from, to, together, easing = SMOOTH] = MOVES[effect];
+        const comeIn = (n, done) => { n.classList.add('on'); animate(n, [from, rest(from)], { duration: dur, easing }, a => { drop(a); done && done(); }); };
+        const goOut = (n, ms, done) => animate(n, [rest(to), to], { duration: ms, easing: together ? easing : 'ease-in' }, a => { n.classList.remove('on'); drop(a); done && done(); });
+        const cycle = () => {
+          const old = nodes[i];
+          i = next();
+          const fresh = nodes[i];
+          if(fresh === old) goOut(old, dur * .6, () => comeIn(old, () => later(cycle, hold())));   // one message: replay it
+          else if(together){ goOut(old, dur); comeIn(fresh, () => later(cycle, hold())); }
+          else goOut(old, dur * .6, () => comeIn(fresh, () => later(cycle, hold())));
+        };
+        comeIn(nodes[0], () => later(cycle, hold()));
+      }else{                                               // no effect: swap instantly
+        const show = () => {
+          nodes.forEach((n, k) => n.classList.toggle('on', k === i));
+          if(nodes.length > 1) later(() => { i = next(); show(); }, hold());
+        };
+        show();
+      }
+    }
+
+    return {
+      destroy(){
+        dead = true;
+        if(timer) clearTimeout(timer.id);
+        if(observer) observer.disconnect();
+        anims.forEach(drop);
+        host.removeEventListener('pointerenter', enter);
+        host.removeEventListener('pointerleave', leave);
+        host.textContent = '';
+        host.classList.remove('tk-paused', 'tk-shine', 'tk-scrolling');
+      }
+    };
+  }
+
+  // Restarts only when the messages or settings actually change.
+  function render(host, msgs, cfg, force){
+    const sig = JSON.stringify([msgs, cfg]);
+    if(!force && host.sqTk && host.sqTk.sig === sig) return;
+    stop(host);
+    if(!msgs.length) return;
+    host.sqTk = create(host, msgs, cfg);
+    host.sqTk.sig = sig;
+  }
+  function stop(host){ if(host.sqTk){ host.sqTk.destroy(); host.sqTk = null; } }
+  return { render, stop, lines, config, reduced };
+})();
+
 function applyAnnouncementLanguage(){
   const bar = document.getElementById('announceBar');
   const s = LAST_SETTINGS;
   if(!bar || !s) return;
   const active = s.announcementActive === true || s.announcementActive === 'TRUE';
+  const msgs = SqTicker.lines(s.announcementText);
+  if(!active || !msgs.length){ SqTicker.stop(bar); bar.classList.remove('show'); return; }
+  bar.classList.add('show'); // must be visible before the ticker measures itself
+  const cfg = SqTicker.config(s);
   const ar = currentLang === 'ar';
-  const text = ar ? (translationCache.ar[s.announcementText] || s.announcementText) : s.announcementText;
-  if(active && text){
-    document.getElementById('announceBarText').textContent = text;
-    bar.classList.add('show');
-    if(ar && s.announcementText && !translationCache.ar[s.announcementText]){
-      translateToArabic(s.announcementText).then(t => { if(currentLang==='ar') document.getElementById('announceBarText').textContent = t; });
-    }
-  }else{
-    bar.classList.remove('show');
+  SqTicker.render(bar, ar ? msgs.map(m => translationCache.ar[m] || m) : msgs, cfg);
+  if(ar && msgs.some(m => !translationCache.ar[m])){
+    Promise.all(msgs.map(translateToArabic)).then(done => {
+      if(currentLang === 'ar' && LAST_SETTINGS.announcementText === s.announcementText) SqTicker.render(bar, done, cfg);
+    });
   }
 }
 
@@ -8732,6 +8980,130 @@ function hsBuild(slides){
 document.getElementById('heroBanner').addEventListener('mouseenter', () => { if(hsTimer) clearInterval(hsTimer); });
 document.getElementById('heroBanner').addEventListener('mouseleave', hsRestart);
 
+/* ---- SQ stats box: tear-off calendar counters. Same block in index.html and admin.html ---- */
+const SqStats = (function(){
+  const TOTAL = 2000, TEAR = 450, PAGES = 8;            // whole animation = 2 seconds
+  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = v => typeof v === 'number' ? v.toLocaleString('en-US') : String(v);
+  function page(text, z){
+    const e = document.createElement('div');
+    e.className = 'sqs-page'; e.style.zIndex = z;
+    const n = document.createElement('span'); n.className = 'sqs-num'; n.textContent = text; e.appendChild(n);
+    return e;
+  }
+  function tear(pad, old, side){
+    old.classList.add('torn');
+    const a = old.animate([
+      { transform:'none', opacity:1 },
+      { transform:`translate(${side * 4}%,8%) rotate(${side * 7}deg) rotateX(12deg)`, opacity:1, offset:.3 },
+      { transform:`translate(${side * 30}%,135%) rotate(${side * 27}deg) rotateX(48deg)`, opacity:0 }
+    ], { duration: TEAR, easing:'cubic-bezier(.45,.05,.75,.5)', fill:'forwards' });
+    a.onfinish = () => old.remove();
+  }
+  function stop(pad){ (pad.sqTimers || []).forEach(clearTimeout); pad.sqTimers = []; pad.textContent = ''; }
+  // value: number (counts up) or text. from: the number to start tearing from.
+  function run(pad, value, from){
+    stop(pad);
+    pad.sqValue = value;
+    if(reduced()){ pad.appendChild(page(show(value), 1)); return; }
+    const counting = typeof value === 'number';
+    const start = counting ? (from === undefined ? Math.floor(value * .6) : from) : value;
+    const steps = from === undefined ? PAGES - 1 : 1;
+    const at = i => counting ? show(Math.round(start + (value - start) * (1 - Math.pow(1 - i / steps, 2)))) : show(value);
+    let top = page(at(0), 20);
+    pad.appendChild(top);
+    const gap = steps > 1 ? (TOTAL - TEAR) / (steps - 1) : 0;
+    for(let i = 1; i <= steps; i++){
+      pad.sqTimers.push(setTimeout(() => {
+        const next = page(at(i), 20 - i), old = top;
+        pad.insertBefore(next, old);
+        top = next;
+        tear(pad, old, i % 2 ? 1 : -1);
+      }, (i - 1) * gap));
+    }
+  }
+  function build(host){
+    if(host.querySelector('.sqs-box')) return;
+    host.innerHTML = '<div class="sqs-box"><p class="sqs-title"></p><div class="sqs-tiles">' +
+      ['visitors','delivered'].map(k => `<div class="sqs-tile" data-k="${k}" hidden><div class="sqs-pad" aria-hidden="true"></div><div class="sqs-label"></div></div>`).join('') +
+      '</div></div>';
+  }
+  // data: {title, visitors, delivered, visitorsLabel, deliveredLabel}. A null count hides its tile.
+  function render(host, data, play, replay){
+    build(host);
+    host.querySelector('.sqs-title').textContent = data.title;
+    ['visitors','delivered'].forEach(k => {
+      const tile = host.querySelector(`[data-k="${k}"]`), pad = tile.querySelector('.sqs-pad'), v = data[k];
+      tile.querySelector('.sqs-label').textContent = data[k + 'Label'];
+      tile.hidden = v === null || v === undefined;
+      if(tile.hidden) return;
+      tile.setAttribute('aria-label', `${data[k + 'Label']}: ${show(v)}`);
+      if(!play){ stop(pad); pad.sqValue = undefined; pad.appendChild(page('', 1)); return; }
+      if(replay || pad.sqValue === undefined) run(pad, v);
+      else if(pad.sqValue !== v) run(pad, v, typeof v === 'number' && typeof pad.sqValue === 'number' ? pad.sqValue : undefined);
+    });
+  }
+  return { render };
+})();
+
+/* ---------- visitors + delivered orders inside the clock hero ---------- */
+const SQ_STATS_TEXT = {
+  en: { title:'Trusted across Bahrain', visitors:'Visitors', delivered:'Orders delivered' },
+  ar: { title:'موضع ثقة في البحرين', visitors:'الزوّار', delivered:'طلب تم توصيله' }
+};
+let sqStatsSettings = {}, sqStatsStarted = false;
+function applyStatsSettings(settings){
+  sqStatsSettings = Object.assign({}, sqStatsSettings, settings);
+  renderStatsBox();
+}
+// The visitor number is whatever visitors.js writes into the footer.
+function sqVisitorCount_(){
+  for(const n of document.querySelectorAll('.foot-visitors .vc')){
+    const text = n.textContent.trim();
+    if(!/\d/.test(text)) continue;
+    return /^[\d,\s]+$/.test(text) ? Number(text.replace(/\D/g, '')) : text;
+  }
+  return null;
+}
+function renderStatsBox(){
+  const host = document.getElementById('sqStats');
+  if(!host) return;
+  const s = sqStatsSettings;
+  if(s.statsActive === false || s.statsActive === 'FALSE'){ host.hidden = true; return; }
+  host.hidden = false;
+  const ar = currentLang === 'ar', d = SQ_STATS_TEXT[ar ? 'ar' : 'en'];
+  const own = key => {
+    const v = String(s[key] || '').trim();
+    if(!v || !ar) return v;
+    if(translationCache.ar[v]) return translationCache.ar[v];
+    translateToArabic(v).then(t => { if(t !== v) renderStatsBox(); });
+    return v;
+  };
+  SqStats.render(host, {
+    title: own('statsTitle') || d.title,
+    visitors: sqVisitorCount_(), visitorsLabel: d.visitors,
+    delivered: Number(s.statsDelivered) || 213, deliveredLabel: d.delivered
+  }, sqStatsStarted);
+}
+// Start the tear only once the box is really on screen (not behind the intro or language popup).
+(function(){
+  const copy = document.querySelector('#sqChronographHero .sq-chrono-copy');
+  if(!copy) return;
+  copy.insertAdjacentHTML('beforeend', '<div class="sqs" id="sqStats" hidden></div>');
+  const host = document.getElementById('sqStats');
+  let inView = false, pending = null;
+  new IntersectionObserver(e => { inView = e[0].isIntersecting; }, { threshold:.6 }).observe(host);
+  const wait = setInterval(() => {
+    const intro = document.getElementById('introScreen'), lang = document.getElementById('langPopupOverlay');
+    if(!inView || (intro && !intro.classList.contains('hide')) || (lang && lang.classList.contains('show'))) return;
+    clearInterval(wait);
+    setTimeout(() => { sqStatsStarted = true; renderStatsBox(); }, 350);
+  }, 300);
+  const observer = new MutationObserver(() => { clearTimeout(pending); pending = setTimeout(renderStatsBox, 400); });
+  document.querySelectorAll('.foot-visitors .vc').forEach(n => observer.observe(n, { childList:true, characterData:true, subtree:true }));
+  renderStatsBox();
+})();
+
 const SETTINGS_CACHE_KEY = 'gm_settings_cache_v3';
 function readSettingsCache(){
   try{
@@ -8757,6 +9129,7 @@ async function loadSettings(){
     applyPaymentSettings(cached);
     applyOrderChargesSettings(cached);
     applyBannerSettings(cached);
+    applyStatsSettings(cached);
   }
 
   // Instant path #2 (first-ever visit, nothing cached yet): the static
@@ -8777,6 +9150,7 @@ async function loadSettings(){
           applyPaymentSettings(data2.settings);
           applyOrderChargesSettings(data2.settings);
           applyBannerSettings(data2.settings);
+    applyStatsSettings(data2.settings);
           writeSettingsCache(data2.settings);
         }
       }
@@ -8798,6 +9172,7 @@ async function loadSettings(){
       applyPaymentSettings(data.settings);
       applyOrderChargesSettings(data.settings);
       applyBannerSettings(data.settings);
+    applyStatsSettings(data.settings);
       writeSettingsCache(data.settings);
     }
   }catch(err){ /* static file or cache is already showing — fine to skip this round */ }

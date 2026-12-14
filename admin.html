@@ -221,6 +221,105 @@
   .btn-sm:hover{border-color:var(--blush-deep);}
   .acc-neg{color:var(--bad);} .btn-sm.acc-on{background:var(--ink);color:#fff;}
   @media print{.sidebar,.topbar,#accRoot>div:first-child,#accRoot>.card:nth-child(2){display:none !important;}}
+  .announce-bar{background:var(--ink);color:#fff;text-align:center;font-size:12.5px;font-weight:700;letter-spacing:0.01em;padding:9px 16px;}
+  .announce-bar.phone{font-size:11px;padding:8px 14px;}
+  /* ---- SQ ticker: announcement slide effects. Same block in index.html and admin.html ---- */
+  .announce-bar{position:relative;overflow:hidden;line-height:1.5;}
+  .announce-bar.tk-scrolling{padding-left:0;padding-right:0;}
+  .tk-stage{display:grid;direction:ltr;perspective:500px;overflow:hidden;}
+  .tk-msg{grid-area:1/1;align-self:center;justify-self:stretch;visibility:hidden;text-align:center;unicode-bidi:isolate;overflow-wrap:anywhere;backface-visibility:hidden;}
+  .tk-msg.on{visibility:visible;}
+  .tk-view{direction:ltr;overflow:hidden;white-space:nowrap;text-align:left;}
+  .tk-track,.tk-set{display:inline-flex;align-items:center;white-space:pre;}
+  .tk-track{will-change:transform;}
+  .tk-item{unicode-bidi:isolate;}
+  .tk-sep{opacity:.55;padding:0 22px;}
+  .tk-letter{display:inline-block;white-space:pre;}
+  .tk-caret{display:inline-block;width:2px;height:1em;margin-inline-start:2px;vertical-align:-0.15em;background:currentColor;animation:tkBlink .8s steps(1) infinite;}
+  @keyframes tkBlink{50%{opacity:0;}}
+  .tk-shine::after{content:'';position:absolute;top:0;bottom:0;left:-30%;width:22%;pointer-events:none;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:tkShine 3.6s ease-in-out infinite;}
+  @keyframes tkShine{0%{left:-30%;}55%,100%{left:130%;}}
+  .tk-paused.tk-shine::after,.tk-paused .tk-caret{animation-play-state:paused;}
+  @media (prefers-reduced-motion: reduce){ .tk-shine::after,.tk-caret{display:none;} }
+.sq-chrono-hero{
+  position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;
+  width:min(1180px,calc(100% - 28px));aspect-ratio:2/1;margin:18px auto 22px;
+  border-radius:clamp(14px,2.2vw,26px);color:#f8f7ed;
+  background:linear-gradient(118deg,var(--blush-ink,#181B09) 0%,#2a3215 58%,var(--blush-deep,#46501B) 135%);
+  box-shadow:0 18px 48px rgba(24,27,9,.18);
+}
+.sq-bh-bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.sq-chrono-copy{position:absolute;z-index:2;left:6cqw;top:50%;transform:translateY(-50%);width:40cqw}
+.sq-chrono-title{
+  font-family:'Sora',sans-serif;font-weight:700;letter-spacing:-.045em;line-height:1.08;color:#fff;
+  font-size:clamp(15px,4.3cqw,52px);margin:0 0 2.2cqw;
+  opacity:0;transform:translateY(14px);animation:sqChronoTitleIn .8s cubic-bezier(.2,.7,.2,1) .15s forwards;
+}
+.sq-chrono-sub{
+  max-width:32cqw;margin:0 0 3cqw;color:rgba(246,246,230,.72);line-height:1.7;
+  font-size:clamp(8px,1.3cqw,15px);opacity:0;animation:sqChronoFade .7s ease .5s forwards;
+}
+.sq-chrono-cta{
+  display:inline-flex;align-items:center;justify-content:center;border-radius:999px;
+  background:var(--blush,#BDCE75);color:var(--blush-ink,#181B09);font-weight:700;letter-spacing:.01em;
+  font-size:clamp(8.5px,1.25cqw,14px);padding:1.05cqw 2.4cqw;min-height:clamp(24px,3.6cqw,46px);
+  opacity:0;animation:sqChronoFade .7s ease .7s forwards;transition:transform .2s ease,box-shadow .2s ease;
+}
+.sq-chrono-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(189,206,117,.28)}
+.sq-chrono-cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes sqChronoTitleIn{to{opacity:1;transform:translateY(0)}}
+@keyframes sqChronoFade{to{opacity:1}}
+@media(max-width:560px){ .sq-chrono-sub{display:none} .sq-chrono-copy{width:42cqw} }
+@media(prefers-reduced-motion:reduce){
+  .sq-chrono-title,.sq-chrono-sub,.sq-chrono-cta{opacity:1;transform:none;animation:none}
+  .sq-watch-tilt{transition:none}
+}
+
+/* small supporting text in the hero background */
+.sq-chrono-note{position:absolute;z-index:2;left:6cqw;top:4cqw;display:flex;gap:2.2cqw;font-size:clamp(7px,1.05cqw,12px);letter-spacing:.02em;color:rgba(246,246,230,.55)}
+.sq-chrono-note span{display:inline-flex;align-items:center;gap:.7cqw}
+.sq-chrono-note span:before{content:"";width:.5cqw;height:.5cqw;min-width:3px;min-height:3px;border-radius:50%;background:var(--blush,#BDCE75)}
+
+/* ===== Riffa Clock Tower hero (replaces the watch) ===== */
+.sq-chrono-stage{position:absolute;z-index:1;right:5cqw;top:0;width:40cqw;height:50cqw;perspective:1000px}
+.sq-watch-tilt{width:100%;height:100%;transform-style:preserve-3d;transition:transform .16s ease-out;filter:drop-shadow(0 1.6cqw 2cqw rgba(0,0,0,.4))}
+.sq-tw-svg{display:block;width:100%;height:100%;overflow:visible}
+.sq-tw-h,.sq-tw-m,.sq-tw-s{transform-origin:200px 322px}
+.sq-tw-live .sq-tw-s{transition:transform .26s cubic-bezier(.3,1.9,.5,1)}
+.sq-tw-live .sq-tw-m{transition:transform .3s ease-out}
+.sq-flag-wave{animation:sqFlagWave 1.9s ease-in-out infinite}
+@keyframes sqFlagWave{0%,100%{transform:translateY(calc(var(--a) * -1))}50%{transform:translateY(var(--a))}}
+.sq-tw-cap{position:absolute;z-index:3;right:46.5cqw;bottom:2.2cqw;font-size:clamp(6.5px,1cqw,11px);letter-spacing:.2em;text-transform:uppercase;color:rgba(246,232,190,.8);text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.sq-tw-cap:before{content:"";display:inline-block;width:2.4cqw;height:1px;background:rgba(246,232,190,.6);vertical-align:middle;margin-right:1cqw}
+@media(prefers-reduced-motion:reduce){.sq-flag-wave{animation:none}.sq-tw-live .sq-tw-s,.sq-tw-live .sq-tw-m{transition:none}}
+/* the same hero, dropped between product rows */
+.sq-chrono-inline{grid-column:1/-1;width:100%;margin:6px 0}
+@media(max-width:560px){.sq-tw-cap{letter-spacing:.12em}}
+
+.sq-chrono-tag{position:absolute;z-index:2;left:6cqw;bottom:2.2cqw;font-size:clamp(7px,1cqw,11px);letter-spacing:.14em;color:rgba(189,206,117,.55)}
+@media(max-width:560px){.sq-chrono-note{gap:1.6cqw;font-size:6.5px}.sq-chrono-tag{display:none}}
+.sq-chrono-hero a.sq-chrono-cta{text-decoration:none;pointer-events:none;}
+  /* ---- SQ stats: confidence line + tear-off counters inside the clock hero. Same block in index.html and admin.html ---- */
+  .sqs{margin-top:1.6cqw;font-size:clamp(8px,1.15cqw,13px);max-width:25em;}
+  .sqs-title{font-family:'Sora',sans-serif;font-weight:700;font-size:1.1em;line-height:1.3;color:#BDCE75;margin:0 0 .65em;}
+  .sqs-tiles{display:flex;gap:.8em;direction:ltr;}
+  .sqs-tile{width:8.8em;text-align:center;}
+  .sqs-tile[hidden]{display:none;}
+  .sqs-pad{position:relative;height:3.3em;perspective:400px;}
+  .sqs-pad::before{content:'';position:absolute;left:0;right:0;top:0;height:.8em;border-radius:.5em .5em 0 0;background:#BDCE75;z-index:30;}
+  .sqs-pad::after{content:'';position:absolute;left:24%;right:24%;top:-.2em;height:.6em;z-index:31;background:linear-gradient(#f8f7ed,#f8f7ed) left/.28em 100% no-repeat,linear-gradient(#f8f7ed,#f8f7ed) right/.28em 100% no-repeat;}
+  .sqs-page{position:absolute;left:0;right:0;top:.7em;bottom:0;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:0 0 .5em .5em;box-shadow:0 .18em 0 -.05em #cfd4b4;transform-origin:0 0;backface-visibility:hidden;}
+  .sqs-num{font-family:'Sora',sans-serif;font-weight:800;font-size:1.55em;color:#2C3310;font-variant-numeric:tabular-nums;line-height:1;}
+  .sqs-page.torn{box-shadow:0 8px 16px rgba(0,0,0,.25);clip-path:polygon(0 9%,8% 0,17% 8%,26% 1%,37% 9%,46% 0,57% 7%,68% 1%,79% 9%,90% 0,100% 7%,100% 100%,0 100%);}
+  .sqs-label{margin-top:.5em;font-size:1em;font-weight:600;line-height:1.2;white-space:nowrap;color:rgba(246,246,230,.75);}
+  html[dir="rtl"] .sqs-title,html[dir="rtl"] .sqs-label{direction:rtl;}
+  @media (max-width:560px){
+    #sqChronographHero.sq-chrono-hero{aspect-ratio:5/3;}
+    #sqChronographHero .sq-chrono-stage{top:auto;bottom:0;}
+    #sqChronographHero .sq-chrono-copy{top:53%;width:46cqw;}
+    #sqChronographHero .sq-chrono-title{font-size:clamp(13px,4.3cqw,24px);margin-bottom:1.8cqw;}
+    .sqs{margin-top:2.4cqw;}
+  }
 </style>
 <style>
   /* homepage banner effects preview (same motion as the storefront) */
@@ -805,29 +904,72 @@
         <span class="muted" id="promoVideoMsg" style="margin-left:12px;"></span>
       </div>
 
-      <div class="grid2" style="margin-top:20px;">
+      <div style="margin-top:20px;">
+        <div class="card">
+          <h2>Live preview</h2>
+          <p class="muted" style="margin-bottom:12px;">Runs the same animation as the live site, before you save.</p>
+          <div style="display:flex;gap:8px;margin-bottom:10px;">
+            <button type="button" class="ghost small" id="annViewDesktop" onclick="setAnnouncementView(false)">🖥️ Computer</button>
+            <button type="button" class="ghost small" id="annViewPhone" onclick="setAnnouncementView(true)">📱 Phone</button>
+            <button type="button" class="ghost small" onclick="updateAnnouncementPreview(true)">↻ Replay</button>
+          </div>
+          <div id="announcementPreviewFrame" style="border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin:0 auto;">
+            <div class="announce-bar" id="announcementPreviewBar"></div>
+            <div style="padding:14px;background:var(--paper);color:var(--ink-soft);font-size:12.5px;">(rest of the site below)</div>
+          </div>
+          <p class="muted" id="announcementPreviewStatus" style="margin-top:8px;"></p>
+        </div>
         <div class="card">
           <h2>Announcement bar</h2>
           <p class="muted" style="margin-bottom:12px;">A thin strip shown at the very top of every page, above the header. Good for site-wide promos or notices.</p>
           <div class="toggle-row">
-            <label class="toggle-pill" id="announcementActivePill"><input type="checkbox" id="announcementActive" onchange="syncPill('announcementActive','announcementActivePill')"><span class="ic">✅</span> Show this bar site-wide</label>
+            <label class="toggle-pill" id="announcementActivePill"><input type="checkbox" id="announcementActive" onchange="syncPill('announcementActive','announcementActivePill');updateAnnouncementPreview()"><span class="ic">✅</span> Show this bar site-wide</label>
           </div>
           <div class="field full">
-            <label>Message <span class="opt">(keep it short so it fits on one line)</span></label>
-            <input type="text" id="announcementText" placeholder="🎉 Free delivery all over Bahrain. Every order, no minimum" oninput="updateAnnouncementPreview()">
+            <label>Slide text <span class="opt">(one message per line, up to 10)</span></label>
+            <textarea id="announcementText" rows="4" style="resize:vertical;" placeholder="🎉 Free delivery all over Bahrain. Every order, no minimum&#10;⌚ New watch arrivals every week&#10;💵 Cash on delivery available" oninput="updateAnnouncementPreview()"></textarea>
           </div>
-          <p class="muted" style="margin:6px 0;">Translated to Arabic automatically for customers browsing in Arabic.</p>
+          <div class="field full">
+            <label>Slide effect</label>
+            <select id="announcementEffect" onchange="updateAnnouncementPreview()"><optgroup label="Still"><option value="none">None (no animation)</option></optgroup><optgroup label="Continuous scrolling"><option value="scroll-left">Ticker: scroll to the left</option><option value="scroll-right">Ticker: scroll to the right</option><option value="bounce">Bounce side to side</option></optgroup><optgroup label="Slide"><option value="slide-left">Slide left</option><option value="slide-right">Slide right</option><option value="slide-up">Slide up</option><option value="slide-down">Slide down</option></optgroup><optgroup label="Advanced"><option value="fade">Fade</option><option value="zoom">Zoom through</option><option value="flip">Flip</option><option value="cube">3D cube roll</option><option value="blur">Blur dissolve</option><option value="wipe">Wipe reveal</option><option value="curtain">Curtain open</option><option value="elastic">Elastic drop</option><option value="swing">Swing down</option><option value="wave">Letter wave</option><option value="typewriter">Typewriter</option></optgroup></select>
+          </div>
+          <div class="field full">
+            <label>Slide speed: <span id="announcementSpeedLabel">5 of 10</span></label>
+            <input type="range" id="announcementSpeed" min="1" max="10" step="1" value="5" style="padding:0;accent-color:var(--ink);" oninput="updateAnnouncementPreview()">
+            <div class="muted" style="display:flex;justify-content:space-between;"><span>Slower</span><span>Faster</span></div>
+          </div>
+          <div class="field full">
+            <label>Seconds each message stays <span class="opt" id="announcementHoldNote">(1 to 30)</span></label>
+            <input type="number" id="announcementHold" min="1" max="30" step="1" value="4" oninput="updateAnnouncementPreview()">
+          </div>
+          <div class="toggle-row">
+            <label class="toggle-pill" id="announcementPausePill"><input type="checkbox" id="announcementPause" checked onchange="syncPill('announcementPause','announcementPausePill');updateAnnouncementPreview()"><span class="ic">⏸️</span> Pause when the mouse is over it</label>
+            <label class="toggle-pill" id="announcementShinePill"><input type="checkbox" id="announcementShine" onchange="syncPill('announcementShine','announcementShinePill');updateAnnouncementPreview()"><span class="ic">✨</span> Light shine sweep</label>
+          </div>
+          <p class="muted" style="margin:6px 0;">Translated to Arabic automatically for customers browsing in Arabic. Scrolling runs the opposite way in Arabic so it reads correctly.</p>
           <button class="primary" onclick="saveAnnouncementSettings()">Save announcement bar</button>
           <span class="muted" id="announcementSaveMsg" style="margin-left:12px;"></span>
         </div>
-        <div class="card">
-          <h2>Live preview</h2>
-          <p class="muted" style="margin-bottom:12px;">How the bar will look above the header.</p>
-          <div style="border:1.5px solid var(--line);border-radius:14px;overflow:hidden;">
-            <div id="announcementPreviewBar" style="background:#1C1C1E;color:#fff;text-align:center;font-size:12.5px;font-weight:700;padding:9px 16px;">🎉 Free delivery all over Bahrain. Every order, no minimum</div>
-            <div style="padding:14px;background:var(--paper);color:var(--ink-soft);font-size:12.5px;">(rest of the site below)</div>
-          </div>
+      </div>
+      <div class="card" style="margin-top:20px;">
+        <h2>Clock hero: visitors &amp; delivered orders</h2>
+        <p class="muted" style="margin-bottom:12px;">Shown inside the Riffa Clock Tower hero on the homepage. The numbers tear in like a tear-off calendar in 2 seconds.</p>
+        <div class="toggle-row">
+          <label class="toggle-pill" id="statsActivePill"><input type="checkbox" id="statsActive" checked onchange="syncPill('statsActive','statsActivePill');updateStatsPreview()"><span class="ic">✅</span> Show in the clock hero</label>
         </div>
+        <div class="row">
+          <div class="field"><label>Orders delivered count <span class="opt">(current number)</span></label>
+            <input type="number" id="statsDelivered" min="0" step="1" value="213" oninput="updateStatsPreview()"></div>
+          <div class="field"><label>Add 1 to the count when an order is</label>
+            <select id="statsCountOn"><option value="confirmed">Confirmed</option><option value="delivered">Marked delivered</option></select></div>
+        </div>
+        <div class="field full"><label>Confidence line <span class="opt">(keep it short)</span></label>
+          <input type="text" id="statsTitle" maxlength="34" placeholder="Trusted across Bahrain" oninput="updateStatsPreview()"></div>
+        <p class="muted" style="margin:0 0 10px;">The count updates while you confirm or cancel orders in this admin panel. The visitor number is the same one shown in your site footer (1,234 below is only a sample).</p>
+        <button class="primary" onclick="saveStatsSettings()">Save</button>
+        <button type="button" class="ghost small" onclick="updateStatsPreview(true)">↻ Replay animation</button>
+        <span class="muted" id="statsSaveMsg" style="margin-left:12px;"></span>
+        <div style="margin:16px auto 0;max-width:720px;"><section class="sq-chrono-hero" id="sqChronographHero" aria-label="Clock hero preview" style="width:100%;margin:0;"></section></div>
       </div>
       <div class="grid2" style="margin-top:20px;">
         <div class="card">
@@ -1640,6 +1782,7 @@ function applyOrders(data){
   // or silently added into the BHD revenue stat.
   // Pre-orders (orderType === 'preorder') also stay out of this tab until the
   // admin converts them to normal orders, from the Pre-orders tab.
+  if(Array.isArray(data.orders)){ STATS_ORDERS = data.orders; scheduleStatsSync(); }
   PREORDERS = (data.orders || []).filter(o => o.orderType === 'preorder').slice().reverse();
   ORDERS = (data.orders || []).filter(o => o.orderType !== 'gift' && o.orderType !== 'preorder').slice().reverse();
   renderOrderRows();
@@ -2051,6 +2194,7 @@ function orderDiscountsHtml(o){
 
 /* ---------------- dashboard ---------------- */
 function renderDashboard(){
+  scheduleStatsSync();
   // amountCollected is the real cash/BenefitPay amount received (total minus
   // promo discount minus wallet redeemed). Older orders placed before this
   // field existed fall back to computing the equivalent value.
@@ -2371,6 +2515,8 @@ function applySettings(s){
     document.getElementById('announcementActive').checked = s.announcementActive === true || s.announcementActive === 'TRUE';
     syncPill('announcementActive','announcementActivePill');
     document.getElementById('announcementText').value = s.announcementText || '';
+    fillAnnouncementStyle_(s);
+    loadStatsSettings_(s);
     document.getElementById('promoVideoUrl').value = s.promoVideoUrl || '';
     updatePromoVideoPreview();
     buildHeroProductOptions();
@@ -2638,10 +2784,258 @@ async function saveHeroSettings(){
   setTimeout(() => msg.textContent = '', 3000);
 }
 
-function updateAnnouncementPreview(){
-  const text = document.getElementById('announcementText').value.trim() || '🎉 Free delivery all over Bahrain. Every order, no minimum';
-  document.getElementById('announcementPreviewBar').textContent = text;
+/* ---- SQ ticker: announcement slide effects. Same block in index.html and admin.html ---- */
+const SqTicker = (function(){
+  const EFFECTS = ['none','scroll-left','scroll-right','bounce','slide-left','slide-right','slide-up','slide-down','fade','zoom','flip','cube','blur','wipe','curtain','elastic','swing','wave','typewriter'];
+  const RTL = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+  const SPRING = 'cubic-bezier(.34,1.7,.5,1)', SMOOTH = 'cubic-bezier(.22,.8,.24,1)';
+  const t = (transform, opacity) => ({ transform, opacity });
+  // [incoming from, outgoing to, both move together?, easing]; "to" for incoming is the resting state
+  const MOVES = {
+    'slide-left':  [t('translateX(100%)',1), t('translateX(-100%)',1), true],
+    'slide-right': [t('translateX(-100%)',1), t('translateX(100%)',1), true],
+    'slide-up':    [t('translateY(110%)',0), t('translateY(-110%)',0), true],
+    'slide-down':  [t('translateY(-110%)',0), t('translateY(110%)',0), true],
+    'cube':        [t('translateY(100%) rotateX(-90deg)',0), t('translateY(-100%) rotateX(90deg)',0), true],
+    'fade':        [{ opacity:0 }, { opacity:0 }],
+    'zoom':        [t('scale(.3)',0), t('scale(1.5)',0)],
+    'flip':        [t('rotateX(-95deg)',0), t('rotateX(95deg)',0)],
+    'blur':        [{ filter:'blur(12px)', opacity:0, transform:'scale(1.08)' }, { filter:'blur(12px)', opacity:0, transform:'scale(.94)' }],
+    'wipe':        [{ clipPath:'inset(0 100% 0 0)' }, { clipPath:'inset(0 0 0 100%)' }],
+    'curtain':     [{ clipPath:'inset(0 50% 0 50%)' }, { clipPath:'inset(0 50% 0 50%)' }],
+    'elastic':     [t('translateY(-130%)',0), t('translateY(130%)',0), false, SPRING],
+    'swing':       [t('rotateX(-100deg)',0), { opacity:0 }, false, SPRING]
+  };
+  const REST = { transform:'none', opacity:1, filter:'blur(0px)', clipPath:'inset(0 0 0 0)' };
+  const rest = from => Object.fromEntries(Object.keys(from).map(k => [k, REST[k]]));
+  const clamp = (v, lo, hi, d) => { v = Number(v); return v ? Math.min(hi, Math.max(lo, v)) : d; };
+  const flag = (v, d) => v === undefined || v === '' || v === null ? d : (v === true || v === 'TRUE' || v === 'true');
+  const lines = text => String(text || '').split('\n').map(x => x.trim()).filter(Boolean).slice(0, 10);
+  const config = s => ({
+    effect: EFFECTS.includes(s.announcementEffect) ? s.announcementEffect : 'none',
+    speed: clamp(s.announcementSpeed, 1, 10, 5),
+    hold: clamp(s.announcementHold, 1, 30, 4),
+    pause: flag(s.announcementPauseOnHover, true),
+    shine: flag(s.announcementShine, false)
+  });
+  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; if(text !== undefined) e.textContent = text; return e; };
+  const textEl = (tag, cls, text) => { const e = el(tag, cls, text); e.dir = RTL.test(text) ? 'rtl' : 'ltr'; return e; };
+
+  function create(host, msgs, cfg){
+    const effect = reduced() ? 'none' : cfg.effect;
+    const scrolling = effect === 'scroll-left' || effect === 'scroll-right' || effect === 'bounce';
+    const dur = Math.round(1500 - cfg.speed * 130);        // one transition, ms
+    const pxPerSec = 20 + cfg.speed * 16;                  // scrolling speed
+    const charMs = 130 - cfg.speed * 11;                   // typing speed
+    const anims = new Set();
+    let dead = false, paused = false, timer = null, observer = null, width = -1;
+
+    function later(fn, ms){ timer = { fn, left: ms }; if(!paused) arm(); }
+    function arm(){ timer.at = Date.now(); timer.id = setTimeout(() => { const f = timer.fn; timer = null; if(!dead) f(); }, timer.left); }
+    function animate(node, frames, opts, done){
+      const a = node.animate(frames, Object.assign({ fill:'both' }, opts));
+      anims.add(a);
+      if(paused) a.pause();
+      if(done) a.onfinish = () => { if(!dead) done(a); };
+      return a;
+    }
+    function drop(a){ a.cancel(); anims.delete(a); }
+    function setPaused(p){
+      if(p === paused) return;
+      paused = p;
+      host.classList.toggle('tk-paused', p);
+      anims.forEach(a => p ? a.pause() : (a.playState === 'paused' && a.play()));
+      if(timer){ if(p){ clearTimeout(timer.id); timer.left = Math.max(0, timer.left - (Date.now() - timer.at)); } else arm(); }
+    }
+    const enter = e => { if(e.pointerType === 'mouse') setPaused(true); };
+    const leave = () => setPaused(false);
+
+    host.textContent = '';
+    host.classList.remove('tk-paused');
+    host.classList.toggle('tk-shine', !!cfg.shine);
+    host.classList.toggle('tk-scrolling', scrolling);
+    host.setAttribute('aria-label', msgs.join('. '));
+    if(cfg.pause){ host.addEventListener('pointerenter', enter); host.addEventListener('pointerleave', leave); }
+
+    if(scrolling){
+      // Arabic reads right to left, so its scroll direction is mirrored.
+      const rtl = msgs.every(m => RTL.test(m));
+      const view = el('div', 'tk-view'), track = el('div', 'tk-track');
+      view.setAttribute('aria-hidden', 'true');
+      view.appendChild(track);
+      host.appendChild(view);
+      const addUnit = (set, trailing) => msgs.forEach((m, i) => {
+        set.appendChild(textEl('span', 'tk-item', m));
+        if(trailing || i < msgs.length - 1) set.appendChild(el('span', 'tk-sep', '✦'));
+      });
+      const build = () => {
+        anims.forEach(drop);
+        track.textContent = '';
+        const viewW = view.clientWidth;
+        if(!viewW) return;                                 // hidden: rebuilt when it becomes visible
+        const set = el('span', 'tk-set');
+        track.appendChild(set);
+        if(effect === 'bounce'){
+          addUnit(set, false);
+          set.style.padding = '0 16px';
+          const travel = viewW - set.offsetWidth;          // negative when the text is wider than the bar
+          const ms = Math.max(1200, Math.abs(travel) / pxPerSec * 1000);
+          const ends = [t('translateX(0px)',1), t(`translateX(${travel}px)`,1)];
+          if((travel < 0) === rtl && travel < 0) ends.reverse();
+          animate(track, ends, { duration: ms, iterations: Infinity, direction:'alternate', easing:'ease-in-out' });
+          return;
+        }
+        addUnit(set, true);
+        const unit = set.offsetWidth, copies = Math.max(1, Math.ceil(viewW / unit));
+        for(let i = 1; i < copies; i++) addUnit(set, true);
+        const w = set.offsetWidth;
+        track.appendChild(set.cloneNode(true));
+        const toLeft = (effect === 'scroll-left') !== rtl;
+        const ends = [t('translateX(0px)',1), t(`translateX(${-w}px)`,1)];
+        animate(track, toLeft ? ends : ends.reverse(), { duration: w / pxPerSec * 1000, iterations: Infinity, easing:'linear' });
+      };
+      width = view.clientWidth; build();
+      observer = new ResizeObserver(() => { if(view.clientWidth !== width){ width = view.clientWidth; build(); } });
+      observer.observe(view);
+      if(document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if(!dead) build(); });
+    }else{
+      const stage = el('div', 'tk-stage');
+      stage.setAttribute('aria-hidden', 'true');
+      host.appendChild(stage);
+      const nodes = msgs.map(m => { const n = textEl('span', 'tk-msg', m); stage.appendChild(n); return n; });
+      let i = 0;
+      const next = () => (i + 1) % nodes.length;
+      const hold = () => cfg.hold * 1000;
+
+      if(effect === 'typewriter'){
+        // every message stays in the grid (hidden) so the bar keeps one steady height
+        const line = el('span', 'tk-msg on'), txt = el('span', 'tk-item'), caret = el('span', 'tk-caret');
+        line.append(txt, caret); stage.appendChild(line);
+        const type = () => {
+          const chars = Array.from(msgs[i]);
+          line.dir = RTL.test(msgs[i]) ? 'rtl' : 'ltr';
+          let n = 0;
+          const add = () => { txt.textContent = chars.slice(0, ++n).join(''); n < chars.length ? later(add, charMs) : later(erase, hold()); };
+          const erase = () => { txt.textContent = chars.slice(0, --n).join(''); if(n > 0) later(erase, charMs / 2); else { i = next(); later(type, 250); } };
+          add();
+        };
+        type();
+      }else if(effect === 'wave'){
+        const show = () => {
+          nodes.forEach((n, k) => { n.classList.toggle('on', k === i); });
+          const n = nodes[i], m = msgs[i];
+          // Arabic letters join, so Arabic moves word by word instead of letter by letter
+          const parts = RTL.test(m) ? m.split(/(\s+)/) : (window.Intl && Intl.Segmenter ? Array.from(new Intl.Segmenter().segment(m), x => x.segment) : Array.from(m));
+          n.textContent = '';
+          let word = null;
+          const spans = parts.map(p => {
+            const s = el('span', 'tk-letter', p);
+            if(/^\s+$/.test(p)){ n.appendChild(s); word = null; return s; }
+            if(!word){ word = el('span', 'tk-letter'); n.appendChild(word); }   // keeps words whole when wrapping
+            word.appendChild(s);
+            return s;
+          });
+          const step = Math.min(45, dur / spans.length * 1.5);
+          const made = spans.map((s, k) => animate(s, [t('translateY(110%) scale(.6)',0), t('none',1)], { duration: dur * .7, delay: k * step, easing: SPRING }));
+          later(() => animate(n, [{ opacity:1 }, { opacity:0 }], { duration: dur * .4 }, out => {
+            made.forEach(drop); n.classList.remove('on'); drop(out); n.textContent = m; i = next(); show();
+          }), dur * .7 + spans.length * step + hold());
+        };
+        show();
+      }else if(MOVES[effect]){
+        const [from, to, together, easing = SMOOTH] = MOVES[effect];
+        const comeIn = (n, done) => { n.classList.add('on'); animate(n, [from, rest(from)], { duration: dur, easing }, a => { drop(a); done && done(); }); };
+        const goOut = (n, ms, done) => animate(n, [rest(to), to], { duration: ms, easing: together ? easing : 'ease-in' }, a => { n.classList.remove('on'); drop(a); done && done(); });
+        const cycle = () => {
+          const old = nodes[i];
+          i = next();
+          const fresh = nodes[i];
+          if(fresh === old) goOut(old, dur * .6, () => comeIn(old, () => later(cycle, hold())));   // one message: replay it
+          else if(together){ goOut(old, dur); comeIn(fresh, () => later(cycle, hold())); }
+          else goOut(old, dur * .6, () => comeIn(fresh, () => later(cycle, hold())));
+        };
+        comeIn(nodes[0], () => later(cycle, hold()));
+      }else{                                               // no effect: swap instantly
+        const show = () => {
+          nodes.forEach((n, k) => n.classList.toggle('on', k === i));
+          if(nodes.length > 1) later(() => { i = next(); show(); }, hold());
+        };
+        show();
+      }
+    }
+
+    return {
+      destroy(){
+        dead = true;
+        if(timer) clearTimeout(timer.id);
+        if(observer) observer.disconnect();
+        anims.forEach(drop);
+        host.removeEventListener('pointerenter', enter);
+        host.removeEventListener('pointerleave', leave);
+        host.textContent = '';
+        host.classList.remove('tk-paused', 'tk-shine', 'tk-scrolling');
+      }
+    };
+  }
+
+  // Restarts only when the messages or settings actually change.
+  function render(host, msgs, cfg, force){
+    const sig = JSON.stringify([msgs, cfg]);
+    if(!force && host.sqTk && host.sqTk.sig === sig) return;
+    stop(host);
+    if(!msgs.length) return;
+    host.sqTk = create(host, msgs, cfg);
+    host.sqTk.sig = sig;
+  }
+  function stop(host){ if(host.sqTk){ host.sqTk.destroy(); host.sqTk = null; } }
+  return { render, stop, lines, config, reduced };
+})();
+
+function announcementSettings_(){
+  return {
+    announcementActive: document.getElementById('announcementActive').checked,
+    announcementText: SqTicker.lines(document.getElementById('announcementText').value).join('\n'),
+    announcementEffect: document.getElementById('announcementEffect').value,
+    announcementSpeed: Number(document.getElementById('announcementSpeed').value) || 5,
+    announcementHold: Math.min(30, Math.max(1, Number(document.getElementById('announcementHold').value) || 4)),
+    announcementPauseOnHover: document.getElementById('announcementPause').checked,
+    announcementShine: document.getElementById('announcementShine').checked
+  };
 }
+function fillAnnouncementStyle_(s){
+  const c = SqTicker.config(s);
+  document.getElementById('announcementEffect').value = c.effect;
+  document.getElementById('announcementSpeed').value = c.speed;
+  document.getElementById('announcementHold').value = c.hold;
+  document.getElementById('announcementPause').checked = c.pause;
+  document.getElementById('announcementShine').checked = c.shine;
+  syncPill('announcementPause','announcementPausePill');
+  syncPill('announcementShine','announcementShinePill');
+}
+function updateAnnouncementPreview(replay){
+  const s = announcementSettings_(), cfg = SqTicker.config(s);
+  const typed = SqTicker.lines(s.announcementText);
+  const msgs = typed.length ? typed : ['🎉 Free delivery all over Bahrain. Every order, no minimum'];
+  const scrolling = ['scroll-left','scroll-right','bounce'].includes(cfg.effect);
+  document.getElementById('announcementSpeedLabel').textContent = `${cfg.speed} of 10`;
+  document.getElementById('announcementSpeed').disabled = cfg.effect === 'none';
+  document.getElementById('announcementHold').disabled = scrolling;
+  document.getElementById('announcementHoldNote').textContent = scrolling ? '(not used while scrolling)' : '(1 to 30)';
+  SqTicker.render(document.getElementById('announcementPreviewBar'), msgs, cfg, replay === true);
+  const notes = [];
+  if(!s.announcementActive) notes.push('The bar is switched off, so customers will not see it.');
+  else if(!typed.length) notes.push('No text yet, so customers will not see the bar. This is a sample.');
+  if(SqTicker.reduced() && cfg.effect !== 'none') notes.push('This device has "reduce motion" turned on, so animation is off here and for visitors with the same setting.');
+  document.getElementById('announcementPreviewStatus').textContent = notes.join(' ');
+}
+function setAnnouncementView(phone){
+  document.getElementById('announcementPreviewFrame').style.maxWidth = phone ? '375px' : '';
+  document.getElementById('announcementPreviewBar').classList.toggle('phone', phone);
+  updateAnnouncementPreview(true);
+}
+updateAnnouncementPreview();
+
 function updatePromoVideoPreview(){
   const url = document.getElementById('promoVideoUrl').value.trim();
   const wrap = document.getElementById('promoVideoPreviewWrap'), v = document.getElementById('promoVideoPreview');
@@ -2662,16 +3056,330 @@ async function savePromoVideo(){
 }
 
 async function saveAnnouncementSettings(){
-  const settings = {
-    announcementActive: document.getElementById('announcementActive').checked,
-    announcementText: document.getElementById('announcementText').value.trim()
-  };
+  const settings = announcementSettings_();
   const msg = document.getElementById('announcementSaveMsg');
   msg.textContent = 'Saving…';
-  await fetch(CONFIG.API_URL, { method:'POST', body: JSON.stringify({ action:'updateSettings', password: ADMIN_PASSWORD, settings }) });
-  msg.textContent = '✓ Saved. Live site-wide now.';
+  try{
+    const res = await fetch(CONFIG.API_URL, { method:'POST', body: JSON.stringify({ action:'updateSettings', password: ADMIN_PASSWORD, settings }) });
+    const data = await res.json();
+    if(!data.ok){ msg.textContent = data.error || 'Could not save. Please try again.'; return; }
+    msg.textContent = '✓ Saved. Live site-wide now.';
+  }catch(err){ msg.textContent = 'Could not save. Check your connection and try again.'; return; }
   setTimeout(() => msg.textContent = '', 3000);
 }
+
+/* Souqify | Riffa Clock Tower hero (shared by the homepage and the product-list pages) */
+(function(){
+  if(window.sqTowerHeroMarkup) return;
+  var CX=200, CY=322;
+
+  function flagStrips(uid){
+    var n=16, w=80/n, out='', defs='';
+    for(var i=0;i<n;i++){
+      var a=(0.35+i*0.2).toFixed(2), d=(-(i*0.16)).toFixed(2);
+      defs+='<clipPath id="sqFc'+uid+i+'"><rect x="'+(i*w).toFixed(2)+'" y="-6" width="'+(w+0.25).toFixed(2)+'" height="60"/></clipPath>';
+      out+='<g class="sq-flag-wave" style="--a:'+a+'px;animation-delay:'+d+'s"><g clip-path="url(#sqFc'+uid+i+')"><use href="#sqFlagArt'+uid+'"/></g></g>';
+    }
+    return {defs:defs,out:out};
+  }
+
+  function clockFace(){
+    var t='', i, a, r1, r2, x1, y1, x2, y2, maj;
+    for(i=0;i<60;i++){
+      a=i*Math.PI/30-Math.PI/2; maj=i%5===0; r1=maj?41:44.5; r2=47;
+      x1=CX+Math.cos(a)*r1; y1=CY+Math.sin(a)*r1; x2=CX+Math.cos(a)*r2; y2=CY+Math.sin(a)*r2;
+      t+='<line x1="'+x1.toFixed(2)+'" y1="'+y1.toFixed(2)+'" x2="'+x2.toFixed(2)+'" y2="'+y2.toFixed(2)+'" stroke-width="'+(maj?1.8:.7)+'"/>';
+    }
+    var nums='';
+    for(i=1;i<=12;i++){
+      a=i*Math.PI/6-Math.PI/2;
+      nums+='<text x="'+(CX+Math.cos(a)*33.5).toFixed(2)+'" y="'+(CY+Math.sin(a)*33.5).toFixed(2)+'">'+i+'</text>';
+    }
+    return '<g stroke="#1b1b1b" stroke-linecap="round">'+t+'</g>'+
+           '<g fill="#1b1b1b" font-family="Georgia,\'Times New Roman\',serif" font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="central">'+nums+'</g>';
+  }
+
+  function towerSvg(uid){
+    var f=flagStrips(uid), rails='', i;
+    for(i=0;i<14;i++) rails+='<rect x="'+(163+i*5.2).toFixed(1)+'" y="172" width="2" height="9" rx=".6"/>';
+    var dent='';
+    for(i=0;i<7;i++){ dent+='<rect x="'+(126+i*0)+'" y="'+(254+i*12)+'" width="9" height="7" rx="1"/><rect x="265" y="'+(254+i*12)+'" width="9" height="7" rx="1"/>'; }
+    return '<svg class="sq-tw-svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Riffa Clock Tower in Bahrain with a waving Bahrain flag and a clock showing the current time">'+
+    '<defs>'+
+      '<radialGradient id="sqTwGlow'+uid+'" cx="200" cy="300" r="230" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f6c777" stop-opacity=".42"/><stop offset=".6" stop-color="#f6c777" stop-opacity=".10"/><stop offset="1" stop-color="#f6c777" stop-opacity="0"/></radialGradient>'+
+      '<linearGradient id="sqTwStone'+uid+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3bf88"/><stop offset=".42" stop-color="#f6e0b4"/><stop offset=".58" stop-color="#ead0a0"/><stop offset="1" stop-color="#a97f4d"/></linearGradient>'+
+      '<linearGradient id="sqTwStoneD'+uid+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9a169"/><stop offset=".5" stop-color="#dcb982"/><stop offset="1" stop-color="#8f6a3c"/></linearGradient>'+
+      '<linearGradient id="sqTwVoid'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1b0d"/><stop offset=".65" stop-color="#7a4a22"/><stop offset="1" stop-color="#e59a4e"/></linearGradient>'+
+      '<linearGradient id="sqTwGold'+uid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e5b8"/><stop offset=".3" stop-color="#b79c5c"/><stop offset=".55" stop-color="#f6e8bd"/><stop offset="1" stop-color="#8d7640"/></linearGradient>'+
+      '<linearGradient id="sqFlagShade'+uid+'" x1="0" y1="0" x2="16" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="repeat"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>'+
+      '<g id="sqFlagArt'+uid+'"><rect width="80" height="48" fill="#CE1126"/><path d="M0 0H22L32 4.8 22 9.6 32 14.4 22 19.2 32 24 22 28.8 32 33.6 22 38.4 32 43.2 22 48H0Z" fill="#fff"/><rect width="80" height="48" fill="url(#sqFlagShade'+uid+')"/></g>'+
+      f.defs+
+    '</defs>'+
+    '<circle cx="200" cy="300" r="230" fill="url(#sqTwGlow'+uid+')"/>'+
+    /* flag pole + animated flag */
+    '<rect x="199" y="12" width="2.4" height="84" fill="#d9c58f"/><circle cx="200.2" cy="10" r="3.6" fill="url(#sqTwGold'+uid+')"/>'+
+    '<g class="sq-flag" transform="translate(202.4 17) scale(.82)">'+f.out+'</g>'+
+    /* cupola */
+    '<path d="M170 114Q170 92 200 90Q230 92 230 114Z" fill="#4f6d3c"/><path d="M178 108Q184 96 200 94" fill="none" stroke="#7d9a62" stroke-width="2" opacity=".7"/>'+
+    '<rect x="166" y="112" width="68" height="6" rx="1.5" fill="url(#sqTwStoneD'+uid+')"/>'+
+    /* lantern */
+    '<rect x="172" y="118" width="56" height="54" fill="url(#sqTwStone'+uid+')"/>'+
+    '<g fill="#2b1b0d"><path d="M179 150V133a5.5 5.5 0 0 1 11 0V150Z"/><path d="M194.5 150V131a5.5 5.5 0 0 1 11 0V150Z"/><path d="M210 150V133a5.5 5.5 0 0 1 11 0V150Z"/></g>'+
+    '<g fill="#e59a4e" opacity=".55"><rect x="179" y="142" width="11" height="8"/><rect x="194.5" y="142" width="11" height="8"/><rect x="210" y="142" width="11" height="8"/></g>'+
+    /* balcony */
+    '<rect x="160" y="168" width="80" height="5" rx="1.5" fill="url(#sqTwStoneD'+uid+')"/><g fill="#caa56d">'+rails+'</g><rect x="160" y="181" width="80" height="4" rx="1.5" fill="url(#sqTwStoneD'+uid+')"/>'+
+    /* emblem block */
+    '<rect x="150" y="185" width="100" height="70" fill="url(#sqTwStone'+uid+')"/><rect x="144" y="185" width="112" height="7" rx="1.5" fill="url(#sqTwStoneD'+uid+')"/>'+
+    '<rect x="171" y="198" width="58" height="46" rx="2" fill="#d2ad76" stroke="#8f6a3c" stroke-width="1.4"/>'+
+    '<path d="M178 205H222V237H185V214H214V229H196V221H205" fill="none" stroke="#7a5530" stroke-width="2.4" stroke-linejoin="miter"/>'+
+    '<path d="M190 191.5l5-5 5 5 5-5 5 5" fill="none" stroke="#8f6a3c" stroke-width="1.4"/>'+
+    /* clock body */
+    '<path d="M132 396V304Q132 254 200 254Q268 254 268 304V396Z" fill="url(#sqTwStone'+uid+')" stroke="#a97f4d" stroke-width="1.2"/>'+
+    '<g fill="#bf9660" opacity=".85">'+dent+'</g>'+
+    '<circle cx="'+CX+'" cy="'+CY+'" r="60" fill="#8f6a3c" opacity=".35"/>'+
+    '<circle cx="'+CX+'" cy="'+CY+'" r="57" fill="#0b0b0b" stroke="#5f5636" stroke-width="1.5"/>'+
+    '<circle cx="'+CX+'" cy="'+CY+'" r="55" fill="none" stroke="url(#sqTwGold'+uid+')" stroke-width="4"/>'+
+    '<circle cx="'+CX+'" cy="'+CY+'" r="51" fill="#fbf7ea" stroke="#b79c5c" stroke-width="1.2"/>'+
+    clockFace()+
+    '<path class="sq-tw-h" d="M200 331L196.8 313 200 292 203.2 313Z" fill="#1b1b1b"/>'+
+    '<path class="sq-tw-m" d="M200 333L198.2 316 200 280 201.8 316Z" fill="#1b1b1b"/>'+
+    '<g class="sq-tw-s"><line x1="200" y1="338" x2="200" y2="277" stroke="#c0262f" stroke-width="1.1" stroke-linecap="round"/><circle cx="200" cy="332" r="2.2" fill="#c0262f"/></g>'+
+    '<circle cx="'+CX+'" cy="'+CY+'" r="3.4" fill="#1b1b1b"/><circle cx="'+CX+'" cy="'+CY+'" r="1.2" fill="#e8d49b"/>'+
+    '<path d="M158 290A52 52 0 0 1 226 272" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="9" stroke-linecap="round"/>'+
+    /* belfry */
+    '<rect x="122" y="396" width="156" height="10" rx="2" fill="url(#sqTwStoneD'+uid+')"/>'+
+    '<rect x="130" y="406" width="140" height="100" fill="url(#sqTwStone'+uid+')"/>'+
+    '<path d="M146 506V438Q146 418 163 418Q180 418 180 438V506Z" fill="url(#sqTwVoid'+uid+')"/>'+
+    '<path d="M220 506V438Q220 418 237 418Q254 418 254 438V506Z" fill="url(#sqTwVoid'+uid+')"/>'+
+    '<path d="M146 438Q146 418 163 418Q180 418 180 438" fill="none" stroke="#8f6a3c" stroke-width="2"/><path d="M220 438Q220 418 237 418Q254 418 254 438" fill="none" stroke="#8f6a3c" stroke-width="2"/>'+
+    '</svg>';
+  }
+
+  window.sqTowerHeroMarkup = function(uid, opts){
+    opts = opts || {};
+    return '<svg class="sq-bh-bg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><radialGradient id="sqPearl'+uid+'" cx="760" cy="250" r="260" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#BDCE75" stop-opacity=".28"/><stop offset=".55" stop-color="#BDCE75" stop-opacity=".07"/><stop offset="1" stop-color="#BDCE75" stop-opacity="0"/></radialGradient></defs><circle cx="760" cy="250" r="260" fill="url(#sqPearl'+uid+')"/><path d="M0 0H10L22 50 10 100 22 150 10 200 22 250 10 300 22 350 10 400 22 450 10 500H0Z" fill="#fff" opacity=".07"/><path d="M0 486q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0q25 -7 50 0t50 0" fill="none" stroke="#BDCE75" stroke-width="1.2" opacity=".25"/></svg>'+
+      '<div class="sq-chrono-note"><span>Free delivery in Bahrain</span><span>Cash on delivery</span><span>Express delivery</span></div>'+
+      '<div class="sq-chrono-tag">Shop more. Pay less.</div>'+
+      '<div class="sq-chrono-copy"><h2 class="sq-chrono-title">Every second<br>makes a statement.</h2>'+
+      '<p class="sq-chrono-sub">Classic watches with timeless details, delivered across Bahrain.</p>'+
+      (opts.cta ? '<a class="sq-chrono-cta" href="#suggestedSection">Shop watches</a>' : '')+'</div>'+
+      '<div class="sq-chrono-stage"><div class="sq-watch-tilt">'+towerSvg(uid)+'</div></div>'+
+      '<div class="sq-tw-cap">Riffa Clock Tower</div>';
+  };
+
+  /* ---- live Bahrain time (UTC+3, no daylight saving) on every tower clock on the page ---- */
+  var last={h:0,m:0,s:0}, off={h:0,m:0,s:0}, lastKey='';
+  function bahrainHMS(){ var d=new Date(Date.now()+3*3600*1000); return {h:d.getUTCHours(),m:d.getUTCMinutes(),s:d.getUTCSeconds()}; }
+  function unwrap(k,raw){ if(raw<last[k]-180) off[k]+=360; last[k]=raw; return raw+off[k]; }
+  function sync(force){
+    var t=bahrainHMS(), key=t.h+':'+t.m+':'+t.s;
+    if(!force && key===lastKey) return;
+    lastKey=key;
+    var ah=unwrap('h',(t.h%12)*30+t.m*.5), am=unwrap('m',t.m*6+t.s*.1), as=unwrap('s',t.s*6);
+    var set=function(sel,a){ var els=document.querySelectorAll(sel); for(var i=0;i<els.length;i++) els[i].style.transform='rotate('+a+'deg)'; };
+    set('.sq-tw-h',ah); set('.sq-tw-m',am); set('.sq-tw-s',as);
+  }
+  window.sqTowerClockSync=function(){ sync(true); };
+  var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setInterval(function(){ sync(false); },250);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) sync(true); });
+
+  /* home page hero */
+  var home=document.getElementById('sqChronographHero');
+  if(home){
+    home.innerHTML=window.sqTowerHeroMarkup('H',{cta:true});
+    home.style.cursor='pointer';
+    home.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a'); if(a) e.preventDefault(); if(window.sqGoWatches) window.sqGoWatches(); });
+    sync(true);
+    setTimeout(function(){ document.documentElement.classList.add('sq-tw-live'); },80);
+    if(!reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+      var stage=home.querySelector('.sq-chrono-stage'), tilt=home.querySelector('.sq-watch-tilt');
+      if(stage&&tilt){
+        stage.addEventListener('pointermove',function(e){ var r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5; tilt.style.transform='rotateX('+(-y*6)+'deg) rotateY('+(x*9)+'deg)'; });
+        stage.addEventListener('pointerleave',function(){ tilt.style.transform=''; });
+      }
+    }
+  }
+})();
+
+
+(function(){
+  var copy = document.querySelector('#sqChronographHero .sq-chrono-copy');
+  copy.insertAdjacentHTML('beforeend', '<div class="sqs" id="sqStats"></div>');
+})();
+
+/* ---- SQ stats box: tear-off calendar counters. Same block in index.html and admin.html ---- */
+const SqStats = (function(){
+  const TOTAL = 2000, TEAR = 450, PAGES = 8;            // whole animation = 2 seconds
+  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = v => typeof v === 'number' ? v.toLocaleString('en-US') : String(v);
+  function page(text, z){
+    const e = document.createElement('div');
+    e.className = 'sqs-page'; e.style.zIndex = z;
+    const n = document.createElement('span'); n.className = 'sqs-num'; n.textContent = text; e.appendChild(n);
+    return e;
+  }
+  function tear(pad, old, side){
+    old.classList.add('torn');
+    const a = old.animate([
+      { transform:'none', opacity:1 },
+      { transform:`translate(${side * 4}%,8%) rotate(${side * 7}deg) rotateX(12deg)`, opacity:1, offset:.3 },
+      { transform:`translate(${side * 30}%,135%) rotate(${side * 27}deg) rotateX(48deg)`, opacity:0 }
+    ], { duration: TEAR, easing:'cubic-bezier(.45,.05,.75,.5)', fill:'forwards' });
+    a.onfinish = () => old.remove();
+  }
+  function stop(pad){ (pad.sqTimers || []).forEach(clearTimeout); pad.sqTimers = []; pad.textContent = ''; }
+  // value: number (counts up) or text. from: the number to start tearing from.
+  function run(pad, value, from){
+    stop(pad);
+    pad.sqValue = value;
+    if(reduced()){ pad.appendChild(page(show(value), 1)); return; }
+    const counting = typeof value === 'number';
+    const start = counting ? (from === undefined ? Math.floor(value * .6) : from) : value;
+    const steps = from === undefined ? PAGES - 1 : 1;
+    const at = i => counting ? show(Math.round(start + (value - start) * (1 - Math.pow(1 - i / steps, 2)))) : show(value);
+    let top = page(at(0), 20);
+    pad.appendChild(top);
+    const gap = steps > 1 ? (TOTAL - TEAR) / (steps - 1) : 0;
+    for(let i = 1; i <= steps; i++){
+      pad.sqTimers.push(setTimeout(() => {
+        const next = page(at(i), 20 - i), old = top;
+        pad.insertBefore(next, old);
+        top = next;
+        tear(pad, old, i % 2 ? 1 : -1);
+      }, (i - 1) * gap));
+    }
+  }
+  function build(host){
+    if(host.querySelector('.sqs-box')) return;
+    host.innerHTML = '<div class="sqs-box"><p class="sqs-title"></p><div class="sqs-tiles">' +
+      ['visitors','delivered'].map(k => `<div class="sqs-tile" data-k="${k}" hidden><div class="sqs-pad" aria-hidden="true"></div><div class="sqs-label"></div></div>`).join('') +
+      '</div></div>';
+  }
+  // data: {title, visitors, delivered, visitorsLabel, deliveredLabel}. A null count hides its tile.
+  function render(host, data, play, replay){
+    build(host);
+    host.querySelector('.sqs-title').textContent = data.title;
+    ['visitors','delivered'].forEach(k => {
+      const tile = host.querySelector(`[data-k="${k}"]`), pad = tile.querySelector('.sqs-pad'), v = data[k];
+      tile.querySelector('.sqs-label').textContent = data[k + 'Label'];
+      tile.hidden = v === null || v === undefined;
+      if(tile.hidden) return;
+      tile.setAttribute('aria-label', `${data[k + 'Label']}: ${show(v)}`);
+      if(!play){ stop(pad); pad.sqValue = undefined; pad.appendChild(page('', 1)); return; }
+      if(replay || pad.sqValue === undefined) run(pad, v);
+      else if(pad.sqValue !== v) run(pad, v, typeof v === 'number' && typeof pad.sqValue === 'number' ? pad.sqValue : undefined);
+    });
+  }
+  return { render };
+})();
+
+/* ---------- visitors + delivered orders in the homepage clock hero ---------- */
+let STATS_SETTINGS = null, STATS_ORDERS = null, STATS_TIMER = null, STATS_BUSY = false, STATS_WROTE = false;
+const STATS_FIRST = 213;
+// Short fingerprints are stored instead of order IDs, because settings are publicly readable.
+function statsHash_(id){
+  let h = 2166136261;
+  for(const c of String(id)) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return (h >>> 0).toString(36);
+}
+function statsQualifies_(o, mode){
+  if(o.orderType === 'preorder') return false;
+  const st = String(o.orderStatus || '').toLowerCase();
+  return mode === 'delivered' ? st === 'delivered' : ['confirmed','shipped','delivered'].includes(st);
+}
+// state = "v1|<orders already inside the starting number>|<orders added since>"
+function statsCompute_(total, state, mode){
+  const parts = String(state || '').split('|');
+  if(parts[0] !== 'v1'){
+    const base = STATS_ORDERS.filter(o => statsQualifies_(o, mode)).map(o => statsHash_(o.id));
+    return { total, state: `v1|${base.join(',')}|` };
+  }
+  const base = new Set((parts[1] || '').split(',').filter(Boolean));
+  const added = new Set((parts[2] || '').split(',').filter(Boolean));
+  STATS_ORDERS.forEach(o => {
+    const h = statsHash_(o.id);
+    if(base.has(h)) return;
+    if(statsQualifies_(o, mode)){ if(!added.has(h)){ added.add(h); total++; } }
+    else if(added.delete(h)) total--;              // cancelled or moved back
+  });
+  return { total, state: `v1|${[...base].join(',')}|${[...added].join(',')}` };
+}
+async function statsPost_(settings){
+  const res = await fetch(CONFIG.API_URL, { method:'POST', body: JSON.stringify({ action:'updateSettings', password: ADMIN_PASSWORD, settings }) });
+  const data = await res.json();
+  if(!data.ok) throw new Error(data.error || 'Could not save.');
+  Object.assign(STATS_SETTINGS, settings);
+  STATS_WROTE = true;
+}
+function scheduleStatsSync(){ clearTimeout(STATS_TIMER); STATS_TIMER = setTimeout(syncStats, 1200); }
+async function syncStats(){
+  if(!STATS_SETTINGS || !STATS_ORDERS || !ADMIN_PASSWORD) return;
+  if(STATS_BUSY){ scheduleStatsSync(); return; }
+  STATS_BUSY = true;
+  try{
+    const s = STATS_SETTINGS, mode = s.statsCountOn === 'delivered' ? 'delivered' : 'confirmed';
+    const next = statsCompute_(Number(s.statsDelivered) || STATS_FIRST, s.statsState, mode);
+    if(next.state !== s.statsState || next.total !== Number(s.statsDelivered)){
+      await statsPost_({ statsDelivered: next.total, statsState: next.state });
+      fillStatsCount_();
+    }
+  }catch(e){ /* tried again on the next order change */ }
+  finally{ STATS_BUSY = false; }
+}
+function fillStatsCount_(){
+  const input = document.getElementById('statsDelivered');
+  const n = Number(STATS_SETTINGS.statsDelivered) || STATS_FIRST;
+  if(document.activeElement !== input){ input.value = n; input.dataset.loaded = n; }
+  updateStatsPreview();
+}
+function loadStatsSettings_(s){
+  if(!s || !Object.keys(s).length) return;          // failed load: never overwrite the saved count
+  const keep = STATS_WROTE ? STATS_SETTINGS : {};
+  STATS_SETTINGS = Object.assign({}, s, keep);
+  const v = STATS_SETTINGS;
+  document.getElementById('statsActive').checked = !(v.statsActive === false || v.statsActive === 'FALSE');
+  syncPill('statsActive','statsActivePill');
+  document.getElementById('statsTitle').value = v.statsTitle || '';
+  document.getElementById('statsCountOn').value = v.statsCountOn === 'delivered' ? 'delivered' : 'confirmed';
+  fillStatsCount_();
+  scheduleStatsSync();
+}
+function updateStatsPreview(replay){
+  SqStats.render(document.getElementById('sqStats'), {
+    title: document.getElementById('statsTitle').value.trim() || document.getElementById('statsTitle').placeholder,
+    visitors: 1234, visitorsLabel: 'Visitors',
+    delivered: Number(document.getElementById('statsDelivered').value) || STATS_FIRST, deliveredLabel: 'Orders delivered'
+  }, true, replay === true);
+  document.getElementById('sqStats').hidden = !document.getElementById('statsActive').checked;
+}
+async function saveStatsSettings(){
+  const msg = document.getElementById('statsSaveMsg');
+  if(!STATS_SETTINGS || !STATS_ORDERS){ msg.textContent = 'Wait for the orders to finish loading, then save.'; return; }
+  const input = document.getElementById('statsDelivered');
+  const total = Math.max(0, Math.round(Number(input.value) || 0));
+  const mode = document.getElementById('statsCountOn').value;
+  const settings = {
+    statsActive: document.getElementById('statsActive').checked,
+    statsTitle: document.getElementById('statsTitle').value.trim(),
+    statsCountOn: mode
+  };
+  // A hand-edited number (or a new counting rule) restarts counting from that number.
+  const changedMode = mode !== (STATS_SETTINGS.statsCountOn === 'delivered' ? 'delivered' : 'confirmed');
+  if(String(total) !== input.dataset.loaded || changedMode){
+    Object.assign(settings, { statsDelivered: total }, { statsState: statsCompute_(total, '', mode).state });
+  }
+  msg.textContent = 'Saving…';
+  try{
+    await statsPost_(settings);
+    input.dataset.loaded = input.value;
+    msg.textContent = '✓ Saved. Live on the homepage now.';
+    scheduleStatsSync();
+  }catch(e){ msg.textContent = 'Could not save. Check your connection and try again.'; return; }
+  setTimeout(() => msg.textContent = '', 3000);
+}
+
+updateStatsPreview();
 
 async function saveReferEarnSettings(){
   const settings = {
@@ -3369,6 +4077,7 @@ async function loadGiftOrders(){
   const data = await res.json();
   if(!data.ok) return;
   GIFT_ORDERS_CACHE = (data.orders || []).filter(o => o.orderType === 'gift');
+  if(Array.isArray(data.orders)){ STATS_ORDERS = data.orders; scheduleStatsSync(); }
   renderGiftOrderRows();
 }
 
