@@ -13,7 +13,7 @@
     "heroProductId3": "",
     "referEarnActive": false,
     "announcementActive": true,
-    "announcementText": "🇧🇭 HAPPY NATIONAL DAY     *  UP TO 60% OFF ON WATCHES 🚚",
+    "announcementText": "🇧🇭 HAPPY NATIONAL DAY  🇧🇭\nUP TO 60% OFF ON WATCHES 🚚",
     "razorpayKeyId": "rzp_live_TXicGytbZcJELZ",
     "benefitpayName": "",
     "benefitpayIban": "",
@@ -52,6 +52,15 @@
     "heroProductId7": "",
     "heroCategory7": "",
     "heroZoomEffect": "none",
-    "heroSlideEffect": "up"
+    "heroSlideEffect": "up",
+    "statsDelivered": 214,
+    "statsState": "v1|cc6wn2,zn6w9p,1ee1gv4,1wf1j8f,1tncyoz,1lj5f2s,1vhdhf5,78t02l,1gc5jtu,qvi0tq,1ay8dc6,5b6mw0,1k6sn8f,un88xn,lxml2g,widbip,148onc0,10kr0c,23uvon,1rqytxh,53p52l,1v24ow4|5h4y0l",
+    "announcementEffect": "typewriter",
+    "announcementSpeed": 2,
+    "announcementHold": 3,
+    "announcementPauseOnHover": true,
+    "announcementShine": true,
+    "promoVideoProductId": "",
+    "promoVideoCategory": "Watches"
   }
 }
