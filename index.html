@@ -6513,17 +6513,26 @@ function activityBadgeHtml(type, count, labelSingular, labelPlural){
 
 // ---- product page (PDP): live viewer count via heartbeat ----
 let PDP_ACTIVITY_TIMER = null;
+// Live viewers are SITE-WIDE: every visitor on the site pings the same shared id,
+// so the count is the number of people on the website, not on one product.
+const SITE_PRESENCE_ID = '__site__';
+let SITE_PRESENCE_TIMER = null;
 function pdpActivityHeartbeat(){
-  if(!PDP_PRODUCT) return;
-  const productId = PDP_PRODUCT.id;
-  fetch(CONFIG.API_URL, { method:'POST', body: JSON.stringify({ action:'trackProductView', productId, sessionId: gmSessionId() }) })
+  fetch(CONFIG.API_URL, { method:'POST', body: JSON.stringify({ action:'trackProductView', productId: SITE_PRESENCE_ID, sessionId: gmSessionId() }) })
     .then(r => r.json())
     .then(data => {
-      if(!data.ok || !PDP_PRODUCT || PDP_PRODUCT.id !== productId) return;
+      if(!data.ok) return;
       renderPdpActivity(data.viewers, null);
     })
     .catch(() => {});
 }
+// Runs from page load (not only on product pages) so visitors browsing anywhere are counted.
+function startSitePresence(){
+  if(SITE_PRESENCE_TIMER) return;
+  pdpActivityHeartbeat();
+  SITE_PRESENCE_TIMER = setInterval(pdpActivityHeartbeat, 25000);
+}
+startSitePresence();
 function pdpOrderActivityFetch(){
   if(!PDP_PRODUCT) return;
   const productId = PDP_PRODUCT.id;
@@ -6541,7 +6550,7 @@ function renderPdpActivity(viewers, orders){
   if(!el) return;
   if(viewers !== null) PDP_LAST_VIEWERS = viewers;
   if(orders !== null) PDP_LAST_ORDERS = orders;
-  // Viewer count has a display offset; order count is the actual backend value.
+  // Live visitors = fixed base of 11 + real site-wide visitors; order count is the actual backend value.
   const displayedViewers = Math.max(0, Number(PDP_LAST_VIEWERS) || 0) + 11;
   const displayedOrders = Math.max(0, Number(PDP_LAST_ORDERS) || 0);
   el.innerHTML = [
@@ -6551,13 +6560,10 @@ function renderPdpActivity(viewers, orders){
 }
 function startPdpActivityTracking(){
   stopPdpActivityTracking();
-  PDP_LAST_VIEWERS = 0; PDP_LAST_ORDERS = 0;
-  renderPdpActivity(0, 0);
+  PDP_LAST_ORDERS = 0;
+  renderPdpActivity(null, 0);
   pdpActivityHeartbeat();
   pdpOrderActivityFetch();
-  PDP_ACTIVITY_TIMER = setInterval(() => {
-    pdpActivityHeartbeat();
-  }, 25000); // heartbeat/live viewer refresh — keeps this visitor "present" and the count current
   PDP_ORDER_TIMER = setInterval(() => {
     pdpOrderActivityFetch();
   }, 5 * 60 * 1000); // recent-orders count — refreshed every 5 minutes as requested
