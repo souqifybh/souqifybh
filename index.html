@@ -326,6 +326,11 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
     text-transform:uppercase;color:#6B7A33;opacity:0;animation:ispTag .6s ease 4.75s both;}
   @keyframes ispTag{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
 
+  /* desktop only: enlarge whole intro (logo, cart, falling products, tag). Mobile unchanged */
+  @media (min-width: 900px){
+    #introScreen .isp-stage{transform:scale(1.7);transform-origin:center center;}
+  }
+
   @media (prefers-reduced-motion: reduce){
     .isp-item,.isp-cartwrap{display:none;}
     .isp-logo,.isp-tag{animation:none;opacity:1;}
