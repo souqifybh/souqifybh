@@ -2,7 +2,7 @@
   "ok": true,
   "settings": {
     "heroActive": true,
-    "heroImage": "https://res.cloudinary.com/bib9sqiz/image/upload/v1791723207/Tik_Tik_Watch_Deal_Banner.png",
+    "heroImage": "https://res.cloudinary.com/bib9sqiz/image/upload/v1797595562/VALDUS_Air_Band_Tracker_Advertisement.png",
     "heroImage2": "https://res.cloudinary.com/bib9sqiz/image/upload/v1796723394/Souqified_Premium_Watch_Sale.png",
     "heroImage3": "",
     "heroEyebrow": "“United by pride, inspired by heritage ! Happy Bahrain National Day!” 🇧🇭",
@@ -27,13 +27,13 @@
     "giveawayPriceINR": 0,
     "giveawayPriceBHD": 0,
     "giveawayHamperShortDesc": "",
-    "heroCategory": "Watches",
+    "heroCategory": "Handband",
     "heroCategory2": "Watches",
     "heroCategory3": "",
     "mediaLayout": "grid",
-    "categoryBanners": "{\"all\":[{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1796719522/Bahrain_National_Day_Watch_Sale_1.png\",\"pid\":\"\",\"cat\":\"Watches\"},{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1791104555/Smart_and_Stylish_Kitchen_Essentials.png\",\"pid\":\"\",\"cat\":\"Kitchen\"},{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1796723394/Souqified_Premium_Watch_Sale.png\",\"pid\":\"\",\"cat\":\"\"}],\"cats\":{\"Wellness\":{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1791104775/Gemini_Generated_Image_9wipzh9wipzh9wip.jpg\",\"pid\":\"P-1787169123648\"},\"Watches\":{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1796723394/Souqified_Premium_Watch_Sale.png\",\"pid\":\"\"},\"Kitchen\":{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1791104555/Smart_and_Stylish_Kitchen_Essentials.png\",\"pid\":\"\"}},\"seconds\":3.5}",
+    "categoryBanners": "{\"all\":[{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1796719522/Bahrain_National_Day_Watch_Sale_1.png\",\"pid\":\"\",\"cat\":\"Watches\"},{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1791104555/Smart_and_Stylish_Kitchen_Essentials.png\",\"pid\":\"\",\"cat\":\"Kitchen\"},{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1796723394/Souqified_Premium_Watch_Sale.png\",\"pid\":\"\",\"cat\":\"\"},{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1797595562/VALDUS_Air_Band_Tracker_Advertisement.png\",\"pid\":\"P-1797594953696\",\"cat\":\"\"},{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1797595545/Valdus_Air_Band_Tracker_Promotion.png\",\"pid\":\"\",\"cat\":\"\"}],\"cats\":{\"Wellness\":{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1791104775/Gemini_Generated_Image_9wipzh9wipzh9wip.jpg\",\"pid\":\"P-1787169123648\"},\"Watches\":{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1796723394/Souqified_Premium_Watch_Sale.png\",\"pid\":\"\"},\"Kitchen\":{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1791104555/Smart_and_Stylish_Kitchen_Essentials.png\",\"pid\":\"\"},\"Handband\":{\"img\":\"https://res.cloudinary.com/bib9sqiz/image/upload/v1797595545/VALDUS_Air_Band_Tracker_Ad.png\",\"pid\":\"P-1797594953696\"}},\"seconds\":3.5}",
     "acctCategories": "[\"Discount Allowed\"]",
-    "promoVideoUrl": "https://res.cloudinary.com/bib9sqiz/video/upload/v1796803364/Watch_Product_Video_Full_Width.mp4",
+    "promoVideoUrl": "https://res.cloudinary.com/bib9sqiz/video/upload/v1797591975/b4603e7c-a880-11f1-a8db-522264be224f.mp4",
     "sellerDefaultFeePct": 0,
     "sellerDeliveryChargeBHD": 0,
     "heroSlideCount": 2,
@@ -60,7 +60,7 @@
     "announcementHold": 3,
     "announcementPauseOnHover": true,
     "announcementShine": true,
-    "promoVideoProductId": "",
-    "promoVideoCategory": "Watches"
+    "promoVideoProductId": "P-1797594953696",
+    "promoVideoCategory": ""
   }
 }
