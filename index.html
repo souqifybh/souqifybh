@@ -253,31 +253,84 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
   /* ---------- intro splash ---------- */
   #introScreen{
     position:fixed; inset:0; z-index:1000;
-    /* splash background: soft cream (matches reference screenshot) - desktop + mobile */
     background:#F9F8F3 linear-gradient(90deg,#F9F8F3 0%,#F9F8F3 40%,#F1F1E7 100%);
     display:flex; align-items:center; justify-content:center;
     transition:opacity .6s ease, visibility .6s ease;
   }
   #introScreen.hide{opacity:0; visibility:hidden; pointer-events:none;}
-  .intro-inner{text-align:center;padding:0 32px;}
-  /* Watch-inspired opening: the existing Souqify logo remains the centrepiece. */
-  .intro-watch-stage{position:relative;width:min(72vw,310px);aspect-ratio:1;margin:0 auto 15px;display:grid;place-items:center;isolation:isolate;}
-  .intro-watch-stage:before,.intro-watch-stage:after{content:"";position:absolute;left:50%;width:34%;height:27%;transform:translateX(-50%);border:1px solid rgba(174,145,65,.55);background:linear-gradient(110deg,#68723d,#a7b66a 48%,#566032);z-index:-2;box-shadow:0 8px 24px rgba(57,65,33,.12);}
-  .intro-watch-stage:before{top:-1%;border-radius:24px 24px 10px 10px;clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);}
-  .intro-watch-stage:after{bottom:-1%;border-radius:10px 10px 24px 24px;clip-path:polygon(0 0,100% 0,84% 100%,16% 100%);}
-  .intro-watch-bezel{position:absolute;inset:12%;border:2px solid #a88b43;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fffef7 0%,#f4f0df 58%,#e6e0c9 100%);box-shadow:0 0 0 7px rgba(126,143,76,.12),0 0 0 10px rgba(168,139,67,.28),0 18px 45px rgba(38,46,22,.16);z-index:-1;animation:introWatchReveal 1s cubic-bezier(.2,.8,.2,1) both;}
-  .intro-watch-bezel:before{content:"";position:absolute;inset:7%;border:1px dashed rgba(168,139,67,.42);border-radius:50%;}
-  .intro-watch-hand{position:absolute;left:50%;top:50%;width:2px;height:34%;border-radius:2px;background:#68733f;transform-origin:50% 100%;animation:introHandSpin 2.2s cubic-bezier(.2,.7,.2,1) both;}
-  .intro-watch-hand:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#b18d3c;left:50%;top:100%;transform:translate(-50%,-50%);}
-  .intro-watch-crown{position:absolute;right:3.5%;top:48%;width:10px;height:22px;border-radius:4px;background:linear-gradient(90deg,#80682f,#d2b66c,#8d7335);box-shadow:0 0 0 2px rgba(168,139,67,.16);animation:introCrownPulse 1.8s ease-in-out infinite;}
-  .intro-logo-full{width:min(39vw,165px);aspect-ratio:560/424;margin:0 auto;opacity:0;transform:translateY(10px) scale(.78);animation:introLogoReveal .75s cubic-bezier(.2,.8,.2,1) .55s forwards;filter:drop-shadow(0 2px 2px rgba(55,60,35,.08));}
-  .intro-tagline{font:600 10px 'Inter',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#7d8750;opacity:0;animation:introTagline .6s ease 1.05s forwards;}
-  @keyframes introWatchReveal{from{opacity:0;transform:scale(.58) rotate(-28deg)}to{opacity:1;transform:scale(1) rotate(0)}}
-  @keyframes introHandSpin{from{transform:translate(-50%,-100%) rotate(-140deg)}to{transform:translate(-50%,-100%) rotate(220deg)}}
-  @keyframes introLogoReveal{0%{opacity:0;transform:translateY(10px) scale(.78)}70%{opacity:1;transform:translateY(-3px) scale(1.04)}100%{opacity:1;transform:translateY(0) scale(1)}}
-  @keyframes introTagline{to{opacity:1;letter-spacing:.2em}}
-  @keyframes introCrownPulse{50%{filter:brightness(1.25);transform:scale(1.08)}}
-  @media (prefers-reduced-motion: reduce){.intro-logo-full,.intro-watch-bezel,.intro-watch-hand,.intro-tagline,.intro-watch-crown{animation:none;opacity:1;transform:none;}#introScreen{transition:none;}}
+
+  .isp-stage{position:relative;width:min(84vw,320px);height:290px;}
+  .isp-stage > *{position:absolute;}
+
+  /* falling products */
+  .isp-item{left:50%;top:0;font-size:34px;line-height:1;z-index:4;opacity:0;
+    transform-origin:center;
+    animation:ispFall .78s cubic-bezier(.42,.02,.78,.48) var(--d) both;}
+  @keyframes ispFall{
+    0%  {opacity:0;transform:translate(calc(-50% + var(--x)),-30px) rotate(var(--r)) scale(1);}
+    12% {opacity:1;}
+    52% {opacity:1;transform:translate(calc(-50% + var(--x)*.62),66px) rotate(8deg) scale(.94);}
+    78% {opacity:1;transform:translate(calc(-50% + var(--x)*.28),98px) rotate(-3deg) scale(.76);}
+    92% {opacity:.85;transform:translate(calc(-50% + var(--x)*.10),113px) rotate(0deg) scale(.48);}
+    100%{opacity:0;transform:translate(calc(-50% + var(--x)*.04),119px) rotate(0deg) scale(.16);}
+  }
+
+  /* cart */
+  .isp-cartwrap{left:50%;bottom:58px;width:120px;margin-left:-60px;z-index:3;
+    animation:ispCart 4.4s ease both;}
+  .isp-cart{width:120px;aspect-ratio:396/330;background-size:contain;background-repeat:no-repeat;
+    background-position:center;animation:ispBump 1.56s ease 1.45s both;}
+  @keyframes ispCart{
+    0%    {transform:translateX(-130vw) rotate(-6deg);opacity:1;}
+    16%   {transform:translateX(10px) rotate(2deg);}
+    20.5% {transform:translateX(0) rotate(0deg);}
+    77%   {transform:translate(0,0);opacity:1;}
+    88%   {transform:translateX(0) rotate(0deg);opacity:1;}
+    96%   {transform:translateX(calc(50vw + 120px)) rotate(4deg);opacity:1;}
+    100%  {transform:translateX(calc(50vw + 190px)) rotate(5deg) scale(.94);opacity:0;}
+  }
+  @keyframes ispBump{
+    0%,18%,36%,54%,72%,90%{transform:scale(1);}
+    9%,27%,45%,63%,81%,98%{transform:scale(.95,1.04);}
+  }
+
+  /* red discount stamp */
+  .isp-stamp{position:absolute;top:30px;right:-7px;min-width:0;height:15px;padding:0 4px;border-radius:3px;
+    background:#D62828;color:#fff;display:flex;align-items:center;justify-content:center;
+    border:1.5px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px #D62828,0 3px 7px rgba(214,40,40,.4);
+    font-family:'Sora',sans-serif;line-height:1;opacity:0;white-space:nowrap;
+    animation:ispStamp .5s cubic-bezier(.3,1.4,.5,1) 2.85s both;}
+  .isp-stamp b{font-size:6.5px;font-weight:800;letter-spacing:.04em;}
+  .isp-stamp i{display:none;}
+  @keyframes ispStamp{
+    0%  {opacity:0;transform:scale(2.8) rotate(-34deg);}
+    55% {opacity:1;transform:scale(.88) rotate(-14deg);}
+    78% {transform:scale(1.08) rotate(-14deg);}
+    100%{opacity:1;transform:scale(1) rotate(-14deg);}
+  }
+
+  /* Single centred logo reveal as the cart exits to the right */
+  body:has(#introScreen:not(.hide)) header .logo{visibility:hidden!important;}
+  .isp-logo{left:50%;top:84px;width:170px;aspect-ratio:560/424;margin-left:-85px;
+    background-size:contain;background-repeat:no-repeat;background-position:center;opacity:0;
+    animation:ispLogoIn .7s ease 3.85s both,ispGlow 1.1s ease 4.45s both;}
+  .isp-logo::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;
+    background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.95) 50%,transparent 62%);
+    background-size:260% 100%;background-position:160% 0;animation:ispShine 1.1s ease 4.45s both;}
+  @keyframes ispLogoIn{from{opacity:0;transform:scale(.92);}to{opacity:1;transform:scale(1);}}
+  @keyframes ispShine{to{background-position:-60% 0;}}
+  @keyframes ispGlow{0%,100%{filter:brightness(1);}50%{filter:brightness(1.18) drop-shadow(0 0 8px rgba(189,206,117,.7));}}
+
+  /* tagline */
+  .isp-tag{left:0;right:0;top:226px;text-align:center;font:700 13px 'Sora',sans-serif;letter-spacing:.14em;
+    text-transform:uppercase;color:#6B7A33;opacity:0;animation:ispTag .6s ease 4.75s both;}
+  @keyframes ispTag{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  @media (prefers-reduced-motion: reduce){
+    .isp-item,.isp-cartwrap{display:none;}
+    .isp-logo,.isp-tag{animation:none;opacity:1;}
+    .isp-logo::after{display:none;}
+  }
 
   header{
     position:sticky; top:0; z-index:200;
@@ -1960,14 +2013,27 @@ body.pdp-open{padding-bottom:0!important}
 </head>
 <body class="notranslate">
 
-<div id="introScreen" aria-label="Souqify watch collection loading">
-  <div class="intro-inner">
-    <div class="intro-watch-stage" aria-hidden="true">
-      <div class="intro-watch-bezel"><span class="intro-watch-hand"></span></div>
-      <span class="intro-watch-crown"></span>
-      <div class="intro-logo-full brand-full-logo" role="img" aria-label="Souqify-bh: Shop More. Pay Less."></div>
+<div id="introScreen" aria-label="Souqify loading">
+  <div class="isp-stage" aria-hidden="true">
+    <!-- falling products -->
+    <span class="isp-item" style="--d:1.00s;--x:-38px;--r:-18deg">⌚</span>
+    <span class="isp-item" style="--d:1.26s;--x:30px;--r:14deg">
+      <svg viewBox="0 0 24 32" width="22" height="30"><rect x="8" y="0" width="8" height="32" rx="3" fill="#46501B"/><rect x="5" y="9" width="14" height="14" rx="4" fill="#181B09"/><rect x="7.5" y="11.5" width="9" height="9" rx="2.5" fill="#BDCE75"/></svg>
+    </span>
+    <span class="isp-item" style="--d:1.52s;--x:-12px;--r:22deg">🍳</span>
+    <span class="isp-item" style="--d:1.78s;--x:40px;--r:-12deg">🧴</span>
+    <span class="isp-item" style="--d:2.04s;--x:-30px;--r:10deg">📷</span>
+    <span class="isp-item" style="--d:2.30s;--x:8px;--r:-20deg">🕶️</span>
+
+    <!-- cart + stamp -->
+    <div class="isp-cartwrap">
+      <div class="isp-cart brand-cart-icon"></div>
+      <div class="isp-stamp"><b>Discount</b></div>
     </div>
-    <div class="intro-tagline">TIMELESS STYLE · EVERYDAY VALUE</div>
+
+    <!-- logo reveal -->
+    <div class="isp-logo brand-full-logo" role="img" aria-label="Souqify-bh"></div>
+    <div class="isp-tag">Shop More. Pay Less.</div>
   </div>
 </div>
 
@@ -8356,7 +8422,7 @@ document.addEventListener('click', (e) => {
   const dismiss = () => { intro.classList.add('hide'); sessionStorage.setItem('gm_intro_seen','1'); maybeShowLangPopup(); };
   if(seen){ intro.classList.add('hide'); maybeShowLangPopup(); }
   else{
-    setTimeout(dismiss, 2600);
+    setTimeout(dismiss, 5000);
     intro.addEventListener('click', dismiss);
   }
 })();
