@@ -458,11 +458,20 @@
         <div class="field full"><label>Description <span class="opt">(the full description, shown in the product page's Description tab)</span></label><textarea id="pDesc" placeholder="Full, honest description customers will see on the product page."></textarea></div>
         <div class="field full"><label>Features <span class="opt">(optional, one per line. Shown as a bullet list in the product page's Features tab)</span></label><textarea id="pFeatures" placeholder="e.g.&#10;40-hour battery life&#10;Bluetooth 5.3&#10;IPX5 sweat &amp; splash resistant"></textarea></div>
         <div class="field full"><label>More details <span class="opt">(optional, one per line. Shown in the product page's More details tab (materials, dimensions, what's in the box, warranty, etc.))</span></label><textarea id="pMoreDetails" placeholder="e.g.&#10;Material: Aluminum &amp; silicone&#10;Dimensions: 5.4 x 2.1 x 2.1 cm&#10;In the box: Earbuds, case, USB-C cable"></textarea></div>
-        <div class="field full"><label>Color variants <span class="opt">(optional, comma separated (e.g. Black, White, Blue))</span></label><input id="pColors" placeholder="e.g. Black, White, Blue"></div>
+        <div class="field full"><label>Color variants <span class="opt">(optional, comma separated (e.g. Black, White, Blue))</span></label><input id="pColors" placeholder="e.g. Black, White, Blue" oninput="renderVariantImages()"></div>
 
         <div class="field full">
-          <label>Product images <span class="opt">(paste up to 5 image URLs · image 1 is the main photo)</span></label>
+          <div id="imgModeWrap" style="display:none;margin-bottom:12px;">
+            <label>Variant images <span class="opt">(how should the photos change when a customer picks a color?)</span></label>
+            <select id="pImgMode" onchange="renderVariantImages()">
+              <option value="same">All images same for every variant</option>
+              <option value="separate">Each variant has its own set of 5 images</option>
+              <option value="first">Only the 1st image changes per variant (images 2-5 shared)</option>
+            </select>
+          </div>
+          <label id="imgGridLabel">Product images <span class="opt">(paste up to 5 image URLs · image 1 is the main photo)</span></label>
           <div class="img-grid" id="imgGrid"></div>
+          <div id="variantImgBox"></div>
         </div>
 
         <div class="toggle-row">
@@ -1394,6 +1403,61 @@ function buildImgGrid(){
 }
 buildImgGrid();
 
+/* ---------------- variant image modes ---------------- */
+let VAR_IMG_DATA = {};   // color -> [5 urls] (separate) or [1 url] (first)
+const IMG_PLACEHOLDER = 'https://placehold.co/200x200/F7F5F5/8A3B3B?text=%20';
+function escAttr_(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function parseColorList_(){ return document.getElementById('pColors').value.split(',').map(s => s.trim()).filter(Boolean); }
+function currentImgMode_(){ return parseColorList_().length ? document.getElementById('pImgMode').value : 'same'; }
+function captureVarImgs_(){
+  document.querySelectorAll('#variantImgBox input[data-color]').forEach(inp => {
+    const c = inp.dataset.color, i = Number(inp.dataset.i);
+    if(!VAR_IMG_DATA[c]) VAR_IMG_DATA[c] = [];
+    VAR_IMG_DATA[c][i] = inp.value.trim();
+  });
+}
+function renderVariantImages(){
+  captureVarImgs_();
+  const colors = parseColorList_();
+  const wrap = document.getElementById('imgModeWrap');
+  wrap.style.display = colors.length ? 'block' : 'none';
+  const mode = colors.length ? document.getElementById('pImgMode').value : 'same';
+  const grid = document.getElementById('imgGrid');
+  const label = document.getElementById('imgGridLabel');
+  const box = document.getElementById('variantImgBox');
+  grid.style.display = mode === 'separate' ? 'none' : '';
+  label.style.display = mode === 'separate' ? 'none' : '';
+  const slot1 = grid.querySelector('.img-slot');
+  if(slot1) slot1.style.display = mode === 'first' ? 'none' : '';
+  if(mode === 'first') label.innerHTML = 'Shared images <span class="opt">(images 2-5 are the same for every variant · image 1 is set per variant below)</span>';
+  else label.innerHTML = 'Product images <span class="opt">(paste up to 5 image URLs · image 1 is the main photo)</span>';
+  if(mode === 'same'){ box.innerHTML = ''; return; }
+  const per = mode === 'first' ? 1 : 5;
+  box.innerHTML = colors.map(c => {
+    const vals = VAR_IMG_DATA[c] || [];
+    const slots = Array.from({length: per}, (_, i) => {
+      const v = vals[i] || '';
+      return `<div class="img-slot ${i===0?'main':''}">
+        <span class="num">${i===0?'Main':'#'+(i+1)}</span>
+        <img class="prev" src="${escAttr_(v) || IMG_PLACEHOLDER}" onerror="this.src='${IMG_PLACEHOLDER}'">
+        <input type="text" data-color="${escAttr_(c)}" data-i="${i}" value="${escAttr_(v)}" placeholder="${escAttr_(c)} · image ${i+1}" oninput="this.previousElementSibling.src=this.value||'${IMG_PLACEHOLDER}'">
+      </div>`;
+    }).join('');
+    return `<div style="border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;">
+      <div style="font-weight:800;font-size:13px;margin-bottom:8px;">🎨 ${escAttr_(c)} <span class="opt" style="font-weight:500;">${mode==='first'?'(this variant\'s 1st image)':'(this variant\'s 5 images)'}</span></div>
+      <div class="img-grid" style="${mode==='first'?'grid-template-columns:minmax(0,160px);':''}">${slots}</div>
+    </div>`;
+  }).join('');
+}
+function setVariantImageForm_(p){
+  VAR_IMG_DATA = {};
+  document.getElementById('variantImgBox').innerHTML = '';
+  const map = (p && p.variantImgMap) || {};
+  Object.keys(map).forEach(c => { VAR_IMG_DATA[c] = Array.isArray(map[c]) ? map[c].slice() : [String(map[c])]; });
+  document.getElementById('pImgMode').value = (p && p.variantImageMode) || 'same';
+  renderVariantImages();
+}
+
 function syncPill(inputId, pillId){
   document.getElementById(pillId).classList.toggle('on', document.getElementById(inputId).checked);
 }
@@ -1595,6 +1659,7 @@ function editProduct(id){
     document.getElementById('pImg'+(i+1)).value = v;
     document.getElementById('imgPrev'+(i+1)).src = v || 'https://placehold.co/200x200/F7F5F5/8A3B3B?text=%20';
   }
+  setVariantImageForm_(p);
   document.getElementById('pActive').checked = isYes(p.active);
   document.getElementById('pValueAmount').value = p.valueAmount || '';
   document.getElementById('pFeatured').checked = isYes(p.featured);
@@ -1610,6 +1675,7 @@ function resetForm(){
   document.getElementById('formTitle').textContent = 'Add a product';
   ['pId','pName','pPrice','pCompareAt','pCategory','pStock','pShortDesc','pDesc','pFeatures','pMoreDetails','pColors'].forEach(id => document.getElementById(id).value='');
   for(let i=1;i<=5;i++){ document.getElementById('pImg'+i).value=''; document.getElementById('imgPrev'+i).src='https://placehold.co/200x200/F7F5F5/8A3B3B?text=%20'; }
+  setVariantImageForm_(null);
   document.getElementById('pActive').checked = true;
   document.getElementById('pValueAmount').value = '';
   document.getElementById('pFeatured').checked = false;
@@ -1627,7 +1693,22 @@ async function saveProduct(){
   const compareAtRaw = document.getElementById('pCompareAt').value;
   const compareAtPrice = compareAtRaw ? Number(compareAtRaw) : '';
   const id = document.getElementById('pId').value;
-  const images = [1,2,3,4,5].map(n => document.getElementById('pImg'+n).value.trim());
+  let images = [1,2,3,4,5].map(n => document.getElementById('pImg'+n).value.trim());
+  captureVarImgs_();
+  const colorList = parseColorList_();
+  const imgMode = currentImgMode_();
+  const variantImageData = {};
+  if(imgMode !== 'same'){
+    const per = imgMode === 'first' ? 1 : 5;
+    for(const c of colorList){
+      const arr = Array.from({length: per}, (_, i) => ((VAR_IMG_DATA[c] || [])[i] || '').trim());
+      if(!arr[0]){ alert('Please add the main image for the "' + c + '" variant.'); return; }
+      variantImageData[c] = arr;
+    }
+    const first = variantImageData[colorList[0]];
+    // the normal images array always mirrors the FIRST variant, so product cards, shares and orders keep working
+    images = imgMode === 'separate' ? first.slice() : [first[0], images[1], images[2], images[3], images[4]];
+  }
   const wasEdit = !!id;
   const payload = {
     action: id ? 'updateProduct' : 'addProduct',
@@ -1642,6 +1723,8 @@ async function saveProduct(){
     moreDetails: document.getElementById('pMoreDetails').value.trim(),
     colors: document.getElementById('pColors').value.trim(),
     images,
+    variantImageMode: imgMode,
+    variantImageData,
     active: document.getElementById('pActive').checked,
     featured: document.getElementById('pFeatured').checked,
     bestseller: document.getElementById('pBestseller').checked,

@@ -5930,10 +5930,10 @@ function addToCart(id, qty, evt, color){
   const qtyToAdd = Math.min(qty, allowed);
   if(qtyToAdd < qty) alert(T('maxStockAlert').replace('{n}', stock));
   if(existing) existing.qty += qtyToAdd;
-  else CART.push({ id, name:p.name, price:Number(p.price), image:p.images[0], qty: qtyToAdd, color: color || null, preorder: isPre, eta: isPre ? preorderEtaYmd_(p) : '' });
+  else CART.push({ id, name:p.name, price:Number(p.price), image:(variantImages_(p, color)[0] || p.images[0]), qty: qtyToAdd, color: color || null, preorder: isPre, eta: isPre ? preorderEtaYmd_(p) : '' });
   saveCart();
   metaTrack('AddToCart', { content_ids:[p.id], content_type:'product', content_name:p.name, contents:[{ id:p.id, quantity:qtyToAdd, item_price:Number(p.price) }], value:Number(p.price)*qtyToAdd, currency:'BHD' });
-  if(evt && evt.target && p) flyToCart(evt.target, p.images[0]);
+  if(evt && evt.target && p) flyToCart(evt.target, variantImages_(p, color)[0] || p.images[0]);
   else bumpCartIcon();
   LAST_ADDED = { id, color: color || null };
   openCart();
@@ -6773,10 +6773,9 @@ function openProduct(id){
     p.bestseller ? `<span class="card-badge bestseller" style="position:static;">${T('bestsellerBadge')}</span>` : ''
   ].join('');
 
+  PDP_IMG_INDEX = 0;
   setPdpImage(0);
-  document.getElementById('pdpThumbs').innerHTML = p.images.map((img,i) => `
-    <div class="pdp-thumb ${i===0?'active':''}" data-i="${i}" onclick="setPdpImage(${i})"><img src="${img}" loading="lazy" decoding="async"></div>
-  `).join('');
+  renderPdpThumbs_();
 
   document.getElementById('pdpQty').textContent = PDP_QTY;
   renderRelated(p);
@@ -6796,9 +6795,30 @@ function openProduct(id){
   startPdpActivityTracking();
   metaTrack('ViewContent', { content_ids:[p.id], content_type:'product', content_name:p.name, content_category:p.category, value:Number(p.price), currency:'BHD' });
 }
+/* ---- per-variant images: mode 'same' | 'separate' (5 each) | 'first' (only image 1 differs) ---- */
+function variantImages_(p, color){
+  const base = (p && Array.isArray(p.images)) ? p.images.filter(Boolean) : [];
+  const mode = p && p.variantImageMode;
+  const map = (p && p.variantImgMap) || {};
+  const own = color && Array.isArray(map[color]) ? map[color].filter(Boolean) : [];
+  if(!own.length || (mode !== 'separate' && mode !== 'first')) return base;
+  if(mode === 'separate') return own;
+  return [own[0]].concat(base.slice(1));
+}
+function pdpImages_(){ return variantImages_(PDP_PRODUCT, PDP_SELECTED_COLOR); }
+function renderPdpThumbs_(){
+  const imgs = pdpImages_();
+  document.getElementById('pdpThumbs').innerHTML = imgs.map((img,i) => `
+    <div class="pdp-thumb ${i===PDP_IMG_INDEX?'active':''}" data-i="${i}" onclick="setPdpImage(${i})"><img src="${img}" loading="lazy" decoding="async"></div>
+  `).join('');
+}
 function pickPdpColor(c){
   PDP_SELECTED_COLOR = c;
   document.querySelectorAll('#colorPills .color-pill').forEach(el => el.classList.toggle('selected', el.dataset.color === c));
+  if(PDP_PRODUCT && (PDP_PRODUCT.variantImageMode === 'separate' || PDP_PRODUCT.variantImageMode === 'first')){
+    renderPdpThumbs_();
+    setPdpImage(PDP_PRODUCT.variantImageMode === 'first' ? Math.min(PDP_IMG_INDEX, pdpImages_().length - 1) : 0);
+  }
 }
 
 let PDP_PROMO_INDEX = 0;
@@ -6825,7 +6845,8 @@ let PDP_IMG_INDEX = 0;
 function setPdpImage(i){
   if(!PDP_PRODUCT) return;
   PDP_IMG_INDEX = i;
-  document.getElementById('pdpMainImg').src = PDP_PRODUCT.images[i] || PDP_PRODUCT.images[0];
+  const _imgs = pdpImages_();
+  document.getElementById('pdpMainImg').src = _imgs[i] || _imgs[0];
   safeCall(pdpLiveDialRender_);
   document.querySelectorAll('.pdp-thumb').forEach(t => t.classList.toggle('active', Number(t.dataset.i)===i));
 }
@@ -6840,7 +6861,7 @@ let ZOOM_IMG_INDEX = 0;
 let ZOOM_HISTORY_PUSHED = false, ZOOM_SKIP_POP = false;
 
 function openImageZoom(){
-  if(!PDP_PRODUCT || !PDP_PRODUCT.images || !PDP_PRODUCT.images.length) return;
+  if(!PDP_PRODUCT || !pdpImages_().length) return;
   ZOOM_IMG_INDEX = PDP_IMG_INDEX;
   setZoomImage(ZOOM_IMG_INDEX);
   document.getElementById('imgZoomOverlay').classList.add('show');
@@ -6853,7 +6874,7 @@ function openImageZoom(){
   }catch(e){ ZOOM_HISTORY_PUSHED = false; }
 }
 function setZoomImage(i){
-  const imgs = (PDP_PRODUCT && PDP_PRODUCT.images) || [];
+  const imgs = PDP_PRODUCT ? pdpImages_() : [];
   if(!imgs.length) return;
   ZOOM_IMG_INDEX = ((i % imgs.length) + imgs.length) % imgs.length;
   const zoomImg = document.getElementById('imgZoomImg');
