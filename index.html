@@ -19,8 +19,26 @@ fbq('track', 'PageView');
 function metaTrack(name, params, opts){
   try{ if(typeof fbq === 'function'){ opts ? fbq('track', name, params, opts) : fbq('track', name, params); } }catch(e){}
 }
+/* Catalogue Content ID = <productId>-<colour-slug> (e.g. P-1797594953696-grey-orange) */
+function metaItemId_(p, color){
+  try{
+    if(!p) return '';
+    var list = (p.colorsList && p.colorsList.length) ? p.colorsList : null;
+    if(!list) return String(p.id);
+    var c = color || list[0];
+    var slug = String(c).toLowerCase().trim().replace(/\s+/g, '-');
+    return p.id + '-' + slug;
+  }catch(e){ return String(p && p.id); }
+}
+function metaItemIdFromCart_(i){
+  var p = (typeof PRODUCTS !== 'undefined') ? PRODUCTS.find(function(x){ return x.id === i.id; }) : null;
+  return p ? metaItemId_(p, i.color) : String(i.id);
+}
+function metaIds(items){
+  return (items || []).map(metaItemIdFromCart_);
+}
 function metaContents(items){
-  return (items || []).map(function(i){ return { id: i.id, quantity: i.qty, item_price: Number(i.price) }; });
+  return (items || []).map(function(i){ return { id: metaItemIdFromCart_(i), quantity: i.qty, item_price: Number(i.price) }; });
 }
 </script>
 <noscript><img height="1" width="1" style="display:none"
@@ -5932,7 +5950,7 @@ function addToCart(id, qty, evt, color){
   if(existing) existing.qty += qtyToAdd;
   else CART.push({ id, name:p.name, price:Number(p.price), image:(variantImages_(p, color)[0] || p.images[0]), qty: qtyToAdd, color: color || null, preorder: isPre, eta: isPre ? preorderEtaYmd_(p) : '' });
   saveCart();
-  metaTrack('AddToCart', { content_ids:[p.id], content_type:'product', content_name:p.name, contents:[{ id:p.id, quantity:qtyToAdd, item_price:Number(p.price) }], value:Number(p.price)*qtyToAdd, currency:'BHD' });
+  metaTrack('AddToCart', { content_ids:[metaItemId_(p, color)], content_type:'product', content_name:p.name, contents:[{ id:metaItemId_(p, color), quantity:qtyToAdd, item_price:Number(p.price) }], value:Number(p.price)*qtyToAdd, currency:'BHD' });
   if(evt && evt.target && p) flyToCart(evt.target, variantImages_(p, color)[0] || p.images[0]);
   else bumpCartIcon();
   LAST_ADDED = { id, color: color || null };
@@ -6793,7 +6811,7 @@ function openProduct(id){
   updateDealsFabVisibility();
   updatePdpWishBtn();
   startPdpActivityTracking();
-  metaTrack('ViewContent', { content_ids:[p.id], content_type:'product', content_name:p.name, content_category:p.category, value:Number(p.price), currency:'BHD' });
+  metaTrack('ViewContent', { content_ids:[metaItemId_(p, PDP_SELECTED_COLOR)], content_type:'product', content_name:p.name, content_category:p.category, value:Number(p.price), currency:'BHD' });
 }
 /* ---- per-variant images: mode 'same' | 'separate' (5 each) | 'first' (only image 1 differs) ---- */
 function variantImages_(p, color){
@@ -7883,7 +7901,7 @@ function openCheckout(){
   // If they aren't logged in, an account is created automatically from those
   // details when the order is placed (see placeOrder / handleAutoAccountResult_).
   if(!CUSTOMER) GUEST_MODE = true;
-  metaTrack('InitiateCheckout', { content_ids: CART.map(function(i){ return i.id; }), contents: metaContents(CART), content_type:'product', num_items: CART.reduce(function(n,i){ return n + i.qty; }, 0), value: cartTotal(), currency:'BHD' });
+  metaTrack('InitiateCheckout', { content_ids: metaIds(CART), contents: metaContents(CART), content_type:'product', num_items: CART.reduce(function(n,i){ return n + i.qty; }, 0), value: cartTotal(), currency:'BHD' });
   buildPayOptions();
   const preNote = document.getElementById('checkoutPreNote');
   if(preNote){
@@ -8204,7 +8222,7 @@ async function placeOrder(){
       gmSaveCustomer(CUSTOMER);
     }
 
-    metaTrack('Purchase', { content_ids: CART.map(function(i){ return i.id; }), contents: metaContents(CART), content_type:'product', num_items: CART.reduce(function(n,i){ return n + i.qty; }, 0), value: Math.max(0, cartTotal() - actualPromoDiscount) + orderFees, currency:'BHD' }, { eventID: String(orderId) });
+    metaTrack('Purchase', { content_ids: metaIds(CART), contents: metaContents(CART), content_type:'product', num_items: CART.reduce(function(n,i){ return n + i.qty; }, 0), value: Math.max(0, cartTotal() - actualPromoDiscount) + orderFees, currency:'BHD' }, { eventID: String(orderId) });
     CART = [];
     saveCart();
   } finally {
@@ -8279,7 +8297,7 @@ async function onQrPaidClick(){
 
   if(pendingOrderPayload){
     const qrItems = pendingOrderPayload.items || [];
-    metaTrack('Purchase', { content_ids: qrItems.map(function(i){ return i.id; }), contents: metaContents(qrItems), content_type:'product', num_items: qrItems.reduce(function(n,i){ return n + i.qty; }, 0), value: Number(qrCurrentAmount) + Number(actualWalletUsed || 0), currency:'BHD' }, { eventID: String(orderId) });
+    metaTrack('Purchase', { content_ids: metaIds(qrItems), contents: metaContents(qrItems), content_type:'product', num_items: qrItems.reduce(function(n,i){ return n + i.qty; }, 0), value: Number(qrCurrentAmount) + Number(actualWalletUsed || 0), currency:'BHD' }, { eventID: String(orderId) });
   }
   CART = [];
   saveCart();
