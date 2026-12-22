@@ -1877,7 +1877,7 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
 
 /* ===== Watch story hero: real part photos, assembled on scroll ===== */
 .sqw-scroll{position:relative}
-.sqw-pin{position:sticky;top:var(--sqw-top,0px);padding:14px 0}
+.sqw-pin{padding:14px 0}
 .sq-chrono-hero{position:relative;overflow:hidden;width:min(1180px,calc(100% - 28px));height:var(--sqw-h,600px);margin:0 auto;border-radius:clamp(16px,2.2vw,26px);background:linear-gradient(105deg,#f4f1ea 0%,#ece7dc 55%,#e2dccf 100%);box-shadow:0 18px 48px rgba(24,27,9,.10);color:#1b1a17;cursor:pointer}
 .sqw-stage,.sqw-scene2{position:absolute;right:0;top:0;width:56%;height:100%;overflow:hidden}
 .sqw-fit{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
@@ -2220,7 +2220,7 @@ body.pdp-open{padding-bottom:0!important}
       hand=home.querySelector('.sqw-worn'),
       bare=home.querySelector('.sqw-bare');
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var headH=0, travel=0, cur=-1, running=false, fitK=1;
+  var headH=0, cur=reduce?1:0, fitK=1;
 
   home.addEventListener('click',function(e){
     var b=e.target.closest('[data-go]'), a=e.target.closest('a');
@@ -2229,20 +2229,12 @@ body.pdp-open{padding-bottom:0!important}
   });
 
   function size(){
-    var head=document.getElementById('siteHeader'), nav=document.querySelector('.bottom-nav');
+    var head=document.getElementById('siteHeader');
     headH=head?head.offsetHeight:0;
-    var navH=nav&&getComputedStyle(nav).display!=='none'?nav.offsetHeight:0, phone=window.innerWidth<=700;
-    wrap.style.setProperty('--sqw-top',headH+'px');
-    var h=home.offsetHeight;
-    wrap.style.setProperty('--sqw-top',(headH+Math.max(0,(window.innerHeight-headH-navH-h-28)/2))+'px');
-    var W=stage.clientWidth, H=stage.clientHeight;
-    fitK=Math.min(H*.68,W*.66)/364;
-    travel=reduce?0:Math.round(Math.max(h*2.2,window.innerHeight*1.2));
-    wrap.style.height=(h+28+travel)+'px';
-    cur=-1; run();
+    fitK=Math.min(stage.clientHeight*.68,stage.clientWidth*.66)/364;
+    draw(cur);
   }
   function ease(x){ x=Math.max(0,Math.min(1,x)); return x*x*(3-2*x); }
-  function target(){ return travel?Math.max(0,Math.min(1,((parseFloat(wrap.style.getPropertyValue('--sqw-top'))||headH)-wrap.getBoundingClientRect().top)/travel)):1; }
   function draw(p){
     var e=1-ease(p/.5);
     var come=ease((p-.5)/.12), land=ease((p-.62)/.24), worn=ease((p-.88)/.08), W=home.clientWidth;
@@ -2260,20 +2252,24 @@ body.pdp-open{padding-bottom:0!important}
         mk=land?'linear-gradient(180deg,transparent '+T+'px,#000 '+(T+F)+'px,#000 '+(B-F)+'px,transparent '+B+'px)':'none';
     stage.style.webkitMaskImage=stage.style.maskImage=mk;
   }
-  /* ease towards the scroll position so the motion stays smooth */
-  function frame(){
-    var t=target();
-    cur=cur<0?t:cur+(t-cur)*.14;
-    if(Math.abs(t-cur)<.0008) cur=t;
-    draw(cur);
-    if(cur!==t) requestAnimationFrame(frame); else running=false;
+  /* no pinning: the animation follows the page scroll (forward and back) while the hero stays on screen.
+     The speed limit keeps a quick flick from skipping the whole sequence. */
+  var startTop=null, last=0;
+  function frame(now){
+    var r=home.getBoundingClientRect(), dt=Math.min(100,now-(last||now)); last=now;
+    if(startTop===null && r.top>=headH-20 && r.bottom<=window.innerHeight+4) startTop=r.top;
+    if(startTop!==null && r.bottom>headH && r.top<window.innerHeight){
+      var dist=Math.max(60,startTop-headH+r.height*.35),
+          to=Math.max(0,Math.min(1,(startTop-r.top)/dist)), step=dt/2500;
+      if(to!==cur){ cur+=Math.max(-step,Math.min(step,to-cur)); draw(cur); }
+    }
+    requestAnimationFrame(frame);
   }
-  function run(){ if(!running){ running=true; requestAnimationFrame(frame); } }
-  window.addEventListener('scroll',function(){ if(travel) run(); },{passive:true});
   var lastW=window.innerWidth;
   window.addEventListener('resize',function(){ if(window.innerWidth!==lastW||window.innerWidth>700){ lastW=window.innerWidth; size(); } });
   window.addEventListener('load',size);
   size();
+  if(!reduce) requestAnimationFrame(frame);
 })();
 </script>
 
