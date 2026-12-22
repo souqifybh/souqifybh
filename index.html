@@ -2254,13 +2254,18 @@ body.pdp-open{padding-bottom:0!important}
   }
   /* no pinning: the animation follows the page scroll (forward and back) while the hero stays on screen.
      The speed limit keeps a quick flick from skipping the whole sequence. */
-  var startTop=null, last=0;
+  /* by screen position: exploded low down -> full watch at screen centre -> on the wrist higher up */
+  var last=0;
   function frame(now){
     var r=home.getBoundingClientRect(), dt=Math.min(100,now-(last||now)); last=now;
-    if(startTop===null && r.top>=headH-20 && r.bottom<=window.innerHeight+4) startTop=r.top;
-    if(startTop!==null && r.bottom>headH && r.top<window.innerHeight){
-      var dist=Math.max(60,startTop-headH+r.height*.35),
-          to=Math.max(0,Math.min(1,(startTop-r.top)/dist)), step=dt/2500;
+    if(r.bottom>headH && r.top<window.innerHeight){
+      var vh=window.innerHeight, y=r.top+r.height/2,
+          first=Math.min(vh*.85, r.top+window.scrollY+r.height/2),  /* where it is before any scrolling */
+          end=headH+r.height*.47,
+          mid=first>vh*.5+40 ? vh*.5 : (first+end)/2,              /* hero already above centre: halfway */
+          to=y>=mid ? .5*(first-y)/Math.max(1,first-mid) : .5+.5*(mid-y)/Math.max(1,mid-end),
+          step=dt/2500;
+      to=Math.max(0,Math.min(1,to));
       if(to!==cur){ cur+=Math.max(-step,Math.min(step,to-cur)); draw(cur); }
     }
     requestAnimationFrame(frame);
