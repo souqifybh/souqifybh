@@ -364,6 +364,7 @@
     <div class="sb-nav">
       <div class="sb-link active" data-tab="dashboard" onclick="switchTab('dashboard')"><span class="ic">📊</span> Dashboard</div>
       <div class="sb-link" data-tab="products" onclick="switchTab('products')"><span class="ic">🛍️</span> Products</div>
+      <div class="sb-link" data-tab="tryon" onclick="switchTab('tryon')"><span class="ic">⌚</span> Try On</div>
       <div class="sb-link" data-tab="inventory" onclick="switchTab('inventory')"><span class="ic">📋</span> Inventory</div>
       <div class="sb-link" data-tab="promocodes" onclick="switchTab('promocodes')"><span class="ic">🎟️</span> Promo Codes</div>
       <div class="sb-link" data-tab="cartoffers" onclick="switchTab('cartoffers')"><span class="ic">🎁</span> Cart Offers</div>
@@ -703,6 +704,28 @@
     </div>
 
     <!-- ================= INVENTORY ================= -->
+    <div class="panel" id="panel-tryon">
+      <div class="card">
+        <h2>Try On <span class="muted">(customers see the watch on their own wrist)</span></h2>
+        <p class="muted" style="margin-bottom:14px;">Add the product in Products as usual, then choose it here and paste the link of its <strong>transparent background</strong> watch picture (PNG or WebP, front view, standing straight with 12 at the top). Only products added here show the <strong>Try it on</strong> button.</p>
+        <div class="row">
+          <div class="field"><label>Product</label><select id="tryProduct" onchange="tryPick()"></select></div>
+          <div class="field"><label>Transparent watch image link</label><input id="tryUrl" placeholder="https://… .png" oninput="tryCheck()"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>Size on wrist: <span id="trySizeVal">100</span>%</label><input type="range" id="trySize" min="70" max="140" value="100" oninput="document.getElementById('trySizeVal').textContent=this.value;tryDraw()"></div>
+        </div>
+        <canvas id="tryPrev" width="300" height="350" style="display:none;max-width:100%;border:1.5px solid var(--line);border-radius:12px;margin-bottom:10px;background:repeating-conic-gradient(#e9e9e9 0 25%,#fff 0 50%) 0 0/20px 20px;"></canvas>
+        <p class="muted" id="tryNote" style="margin:0 0 12px;"></p>
+        <button class="primary" id="trySaveBtn" onclick="trySave()" disabled>Save to Try On</button>
+        <span class="muted" id="tryMsg" style="margin-left:12px;"></span>
+      </div>
+      <div class="card" style="margin-top:20px;">
+        <h2>Products with Try On <span class="muted" id="tryCount"></span></h2>
+        <div id="tryList"></div>
+      </div>
+    </div>
+
     <div class="panel" id="panel-inventory">
       <div class="topbar">
         <div><h1>Inventory</h1><p>Track stock levels, adjust quantities, and spot low/out-of-stock products at a glance.</p></div>
@@ -1473,6 +1496,7 @@ function applyProducts(data){
   renderProductRows();
   buildHeroProductOptions();
   renderInventory();
+  renderTryOn();
   try{ renderBannerEditor(); renderPreorderProducts(); renderPreorderOrders(); }catch(e){ /* pre-order / banner UI not ready yet */ }
 }
 function buildHeroProductOptions(){
@@ -2577,6 +2601,104 @@ async function cancelPreorderOrder(id){
   reloadAfterPreorderChange_();
 }
 
+/* ---------------- Try On ----------------
+   Stored as ONE setting, "tryOnImages" = JSON { productId: { img, size } }, so the Apps Script needs no change. */
+let TRY_CFG = null, TRY_ART = null, TRY_SEQ = 0;
+function parseTryCfg_(raw){ try{ const o = typeof raw === 'string' ? JSON.parse(raw || '{}') : raw; return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; } }
+function tryProducts_(){ return (typeof PRODUCTS !== 'undefined' && PRODUCTS) ? PRODUCTS : []; }
+function renderTryOn(){
+  const sel = document.getElementById('tryProduct'); if(!sel) return;
+  const cfg = TRY_CFG || {}, keep = sel.value;
+  const isWatch = p => /watch/i.test(p.category || '');
+  const list = tryProducts_().slice().sort((a, b) => (isWatch(b) - isWatch(a)) || String(a.name).localeCompare(String(b.name)));
+  sel.innerHTML = '<option value="">Choose a product…</option>' + list.map(p =>
+    `<option value="${escAttr_(p.id)}">${escAttr_(p.name)} (${escAttr_(p.category || 'No category')})${cfg[p.id] ? ' ✓' : ''}</option>`).join('');
+  sel.value = keep;
+  const ids = Object.keys(cfg);
+  document.getElementById('tryCount').textContent = '(' + ids.length + ')';
+  document.getElementById('tryList').innerHTML = ids.length ? ids.map(id => {
+    const p = tryProducts_().find(x => String(x.id) === id);
+    return `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;">
+      <img src="${escAttr_(cfg[id].img)}" alt="" style="width:56px;height:64px;object-fit:contain;">
+      <span style="flex:1;min-width:140px;">${escAttr_(p ? p.name : id + ' (product not found)')}</span>
+      <button class="ghost small" data-id="${escAttr_(id)}" onclick="tryEdit(this.dataset.id)">Edit</button>
+      <button class="ghost small" data-id="${escAttr_(id)}" onclick="tryRemove(this.dataset.id)">Remove</button></div>`;
+  }).join('') : '<p class="muted">Nothing added yet.</p>';
+}
+function tryPick(){
+  const row = (TRY_CFG || {})[document.getElementById('tryProduct').value];
+  document.getElementById('tryUrl').value = row ? row.img : '';
+  const size = row && row.size ? row.size : 100;
+  document.getElementById('trySize').value = size; document.getElementById('trySizeVal').textContent = size;
+  document.getElementById('tryMsg').textContent = '';
+  tryCheck();
+}
+function tryEdit(id){ document.getElementById('tryProduct').value = id; tryPick(); document.getElementById('panel-tryon').scrollIntoView({ behavior:'smooth' }); }
+/* same case finder as the storefront: the wide round part of the picture, ignoring the crown */
+function tryFindCase_(d, w, h){
+  const rows = [];
+  for(let y = 0; y < h; y++){ let a = -1, b = -1; for(let x = 0; x < w; x++) if(d[(y*w+x)*4+3] > 128){ if(a < 0) a = x; b = x; } if(a >= 0) rows.push([y, a, b - a + 1]); }
+  if(rows.length < 20) return null;
+  const widths = rows.map(r => r[2]).sort((a, b) => b - a), W = widths[Math.floor(rows.length * .08)];
+  const wide = rows.filter(r => r[2] >= W * .93);
+  const y = wide.reduce((t, r) => t + r[0], 0) / wide.length, left = wide.map(r => r[1]).sort((a, b) => a - b)[wide.length >> 1];
+  return { x:left + W/2, y, R:W/2 };
+}
+function tryCheck(){
+  const url = document.getElementById('tryUrl').value.trim(), note = document.getElementById('tryNote'),
+        prev = document.getElementById('tryPrev'), btn = document.getElementById('trySaveBtn'), seq = ++TRY_SEQ;
+  TRY_ART = null; prev.style.display = 'none'; btn.disabled = true;
+  if(!url){ note.textContent = ''; return; }
+  note.textContent = 'Checking the picture…';
+  const img = new Image(); img.crossOrigin = 'anonymous';
+  img.onerror = () => { if(seq === TRY_SEQ) note.textContent = '⚠ This link cannot be used. It must open the image itself and allow other websites to read it. Best: upload the PNG next to your website files and paste that address. Google Drive links do not work.'; };
+  img.onload = () => {
+    if(seq !== TRY_SEQ) return;
+    const k = Math.min(1, 800 / Math.max(img.naturalWidth, img.naturalHeight)), w = Math.round(img.naturalWidth*k), h = Math.round(img.naturalHeight*k);
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'); g.drawImage(img, 0, 0, w, h);
+    let d; try{ d = g.getImageData(0, 0, w, h).data; }catch(e){ img.onerror(); return; }
+    let clear = 0; for(let i = 3; i < d.length; i += 4) if(d[i] < 20) clear++;
+    if(clear < w*h*.08){ note.textContent = '⚠ This picture still has a background. Remove it first and save as PNG.'; return; }
+    const at = tryFindCase_(d, w, h);
+    if(!at){ note.textContent = '⚠ Could not find a watch in this picture.'; return; }
+    TRY_ART = { c, at }; prev.style.display = 'block'; btn.disabled = false;
+    note.textContent = '✓ Transparent background found. The dashed circle should sit around the watch case.';
+    tryDraw();
+  };
+  img.src = url;
+}
+function tryDraw(){
+  if(!TRY_ART) return;
+  const cv = document.getElementById('tryPrev'), g = cv.getContext('2d'), { c, at } = TRY_ART;
+  const R = 80 * document.getElementById('trySize').value / 100, k = R / at.R;
+  g.clearRect(0, 0, 300, 350);
+  g.drawImage(c, 150 - at.x*k, 175 - at.y*k, c.width*k, c.height*k);
+  g.setLineDash([6, 6]); g.strokeStyle = '#B23B2E'; g.lineWidth = 2; g.beginPath(); g.arc(150, 175, R, 0, 7); g.stroke(); g.setLineDash([]);
+}
+async function tryStore_(next, done){
+  const msg = document.getElementById('tryMsg');
+  msg.textContent = 'Saving…';
+  try{
+    const res = await fetch(CONFIG.API_URL, { method:'POST', body: JSON.stringify({ action:'updateSettings', password: ADMIN_PASSWORD, settings: { tryOnImages: JSON.stringify(next) } }) });
+    const data = await res.json();
+    if(!data.ok) throw new Error(data.error || 'failed');
+    TRY_CFG = next; renderTryOn(); msg.textContent = done;
+  }catch(err){ msg.textContent = '⚠ Could not save: ' + err.message; }
+}
+function trySave(){
+  const id = document.getElementById('tryProduct').value, img = document.getElementById('tryUrl').value.trim(), msg = document.getElementById('tryMsg');
+  if(!TRY_CFG){ msg.textContent = 'Settings are still loading. Wait a moment, or press Refresh.'; return; }
+  if(!id){ msg.textContent = 'Choose a product first.'; return; }
+  if(!img || !TRY_ART) return;
+  tryStore_(Object.assign({}, TRY_CFG, { [id]: { img, size: Number(document.getElementById('trySize').value) } }), '✓ Saved. The Try it on button is now on this product.');
+}
+function tryRemove(id){
+  if(!TRY_CFG || !confirm('Remove Try On from this product?')) return;
+  const next = Object.assign({}, TRY_CFG); delete next[id];
+  tryStore_(next, '✓ Removed.');
+}
+
 /* ---------------- homepage hero banner ---------------- */
 async function loadHeroSettings(){
   try{
@@ -2595,6 +2717,7 @@ function applySettings(s){
     document.getElementById('heroBadge2').value = s.heroBadge2 || '';
     updateHeroPreview();
     renderBannerEditor(parseBannerCfg_(s.categoryBanners));
+    TRY_CFG = parseTryCfg_(s.tryOnImages); renderTryOn();
     document.getElementById('announcementActive').checked = s.announcementActive === true || s.announcementActive === 'TRUE';
     syncPill('announcementActive','announcementActivePill');
     document.getElementById('announcementText').value = s.announcementText || '';

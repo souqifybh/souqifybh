@@ -8506,6 +8506,7 @@ function applyHeroSettings(settings){
   LAST_SETTINGS = settings || LAST_SETTINGS;
   if(!settings) return;
   applyGiftBanner_(settings);
+  if(window.sqTryOnSync && PDP_PRODUCT) window.sqTryOnSync(PDP_PRODUCT);
   const heroEl = document.getElementById('heroBanner');
   heroEl.dataset.zoom = ['in','out','pan','none'].includes(settings.heroZoomEffect) ? settings.heroZoomEffect : 'in';
   heroEl.dataset.slide = ['fade','left','up','none'].includes(settings.heroSlideEffect) ? settings.heroSlideEffect : 'fade';
@@ -9460,9 +9461,10 @@ observeReveal();
 </div>
 <script>
 (function(){
-  /* Best results: give a watch a transparent PNG (watch only, front view, 12 at the top).
-     Either a tryOnImage field on the product, or a line here:  'PRODUCT_ID': 'https://.../watch.png'  */
-  var TRYON_IMG_={};
+  /* Watches are added in Admin > Try On (setting "tryOnImages"). */
+  function entry(p){
+    try{ var m=JSON.parse((LAST_SETTINGS&&LAST_SETTINGS.tryOnImages)||'{}'); return p&&m[p.id]&&m[p.id].img?m[p.id]:null; }catch(e){ return null; }
+  }
   var MP='https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/';
   var TXT={
     en:{btn:'Try it on',h:'See it on your wrist',steps:['Take off any watch or bracelet','Use a bright place','Show the back of your hand and part of your arm','Keep your wrist flat and still'],go:'Allow camera',priv:'Your camera video stays on your phone. Nothing is recorded or uploaded.',size:'Size',flip:'Switch camera',shot:'Save photo',cart:'Add to cart',close:'✕ Close',
@@ -9477,7 +9479,7 @@ observeReveal();
       probe=document.createElement('canvas'), pctx;
   probe.width=32; probe.height=24; pctx=probe.getContext('2d',{willReadFrequently:true});
   var product=null, sprite=null, hands=null, stream=null, running=false, session=0, facing='environment', mirror=false,
-      pose=null, good=0, bad=0, shown=false, landAt=0, last=null;
+      pose=null, base=100, good=0, bad=0, shown=false, landAt=0, last=null;
 
   /* ---------- the watch picture ---------- */
   function load(src,cors){ return new Promise(function(res,rej){ var i=new Image(); if(cors) i.crossOrigin='anonymous'; i.onload=function(){res(i)}; i.onerror=rej; i.src=src; }); }
@@ -9512,15 +9514,19 @@ observeReveal();
     if(cleared<n*.2 || cleared>n*.93) return null;
     g.putImageData(d,0,0); return c;
   }
-  /* find the case in a cut-out: its widest rows */
+  /* the wide round part of the picture is the case (the crown is ignored) */
   function findCase(c){
-    var d=c.getContext('2d').getImageData(0,0,c.width,c.height).data, rows=[], max=0, x, y;
+    var d=c.getContext('2d').getImageData(0,0,c.width,c.height).data, rows=[], x, y;
     for(y=0;y<c.height;y++){
       var a=-1,b=-1; for(x=0;x<c.width;x++) if(d[(y*c.width+x)*4+3]>128){ if(a<0) a=x; b=x; }
-      rows.push([a,b]); if(b-a>max) max=b-a;
+      if(a>=0) rows.push([y,a,b-a+1]);
     }
-    var sy=0,sx=0,n=0; rows.forEach(function(r,y){ if(r[1]-r[0]>max*.93){ sy+=y; sx+=(r[0]+r[1])/2; n++; } });
-    return n&&max>20 ? {x:sx/n,y:sy/n,R:max/2} : null;
+    if(rows.length<20) return null;
+    var widths=rows.map(function(r){return r[2]}).sort(function(a,b){return b-a}), W=widths[Math.floor(rows.length*.08)],
+        wide=rows.filter(function(r){return r[2]>=W*.93}),
+        cy=wide.reduce(function(t,r){return t+r[0]},0)/wide.length,
+        left=wide.map(function(r){return r[1]}).sort(function(a,b){return a-b})[wide.length>>1];
+    return {x:left+W/2,y:cy,R:W/2};
   }
   /* finished sprite: case radius 200, centre (300,350), straps end where they go under the wrist */
   var SW=600, SH=700, CX=300, CY=350, R=200, HALF=320;
@@ -9540,36 +9546,10 @@ observeReveal();
     g.drawImage(cut,CX-at.x*k,CY-at.y*k,cut.width*k,cut.height*k);
     wrapShade(g); return c;
   }
-  /* photo with a busy background: keep the round case, and draw straps in the colour of the real strap */
-  function fromDial(img,cfg){
-    var c=canvas(SW,SH), g=c.getContext('2d'), w=img.naturalWidth, h=img.naturalHeight, side=Math.min(w,h),
-        x=(w-side)/2+side*cfg.x/100, y=(h-side)/2+side*cfg.y/100, r=side*cfg.r/100, caseR=r*1.24, k=R/caseR, col='#1d1a18';
-    try{
-      var s=canvas(1,1).getContext('2d'); s.drawImage(img,x-r*.3,Math.min(h-r*.4,y+caseR*1.15),r*.6,r*.35,0,0,1,1);
-      var px=s.getImageData(0,0,1,1).data; if(px[0]+px[1]+px[2]<600) col='rgb('+px[0]+','+px[1]+','+px[2]+')';
-    }catch(e){}
-    g.fillStyle=col;
-    [-1,1].forEach(function(dir){
-      g.beginPath(); g.moveTo(CX-R*.56,CY); g.lineTo(CX+R*.56,CY); g.lineTo(CX+R*.47,CY+dir*HALF); g.lineTo(CX-R*.47,CY+dir*HALF); g.fill();
-    });
-    g.strokeStyle='rgba(255,255,255,.22)'; g.lineWidth=2; g.setLineDash([9,7]);
-    [-1,1].forEach(function(e){ g.beginPath(); g.moveTo(CX+e*R*.49,CY-HALF); g.lineTo(CX+e*R*.49,CY+HALF); g.stroke(); });
-    g.setLineDash([]); wrapShade(g);
-    g.save(); g.beginPath(); g.arc(CX,CY,R,0,7); g.clip();
-    g.drawImage(img,CX-x*k,CY-y*k,w*k,h*k); g.restore();
-    return c;
-  }
   async function buildSprite(p){
-    var own=TRYON_IMG_[p.id]||p.tryOnImage, src=own||(typeof pdpImages_==='function'&&pdpImages_()[0])||p.images[0], img;
-    try{ img=await load(src,true); }catch(e){ img=await load(src,false); }
-    var cfg=!own && typeof liveDialCfg_==='function' ? liveDialCfg_(p) : null, cut=cutout(img), at=null;
-    if(cut){
-      if(cfg){ var s=Math.min(cut.width,cut.height); at={x:(cut.width-s)/2+s*cfg.x/100,y:(cut.height-s)/2+s*cfg.y/100,R:s*cfg.r/100*1.24}; }
-      else at=findCase(cut);
-    }
-    if(at) return fromCutout(cut,at);
-    if(cfg) return fromDial(img,cfg);
-    throw new Error('noimg');
+    var img=await load(entry(p).img,true), cut=cutout(img), at=cut&&findCase(cut);
+    if(!at) throw new Error('noimg');
+    return fromCutout(cut,at);
   }
 
   /* ---------- wrist checks ---------- */
@@ -9612,7 +9592,7 @@ observeReveal();
     ctx.save(); if(mirror){ ctx.translate(W,0); ctx.scale(-1,1); } ctx.drawImage(src,0,0,W,H); ctx.restore();
     if(!shown||!pose||!sprite) return;
     var q=Math.min(1,(performance.now()-landAt)/700), e=1-Math.pow(1-q,3),     /* the watch lands on the wrist */
-        k=pose.d/(2*R)*($('sqtSize').value/100)*(1+.7*(1-e));
+        k=pose.d/(2*R)*(base/100)*($('sqtSize').value/100)*(1+.7*(1-e));
     ctx.save(); ctx.globalAlpha=Math.min(1,q*2.5);
     ctx.translate(pose.x,pose.y-(1-e)*pose.d*.9); ctx.rotate(pose.a-(1-e)*.35); ctx.scale(k,k);
     ctx.shadowColor='rgba(20,10,0,.55)'; ctx.shadowBlur=(8+30*(1-e))*k*3; ctx.shadowOffsetY=10*k*(1+4*(1-e));
@@ -9677,7 +9657,7 @@ observeReveal();
     labels(); $('sqtName').textContent=pName(product); $('sqtStart').hidden=false; $('sqtGo').disabled=true; $('sqtSize').value=100;
     sprite=null; message(''); root.classList.remove('bad'); ctx.clearRect(0,0,view.width,view.height); root.classList.add('show');
     history.pushState(Object.assign({},history.state,{sqTry:true}),'',location.href);
-    var mine=product;
+    var mine=product; base=entry(mine)?Number(entry(mine).size)||100:100;
     try{ var s=await buildSprite(mine); if(product===mine){ sprite=s; $('sqtGo').disabled=false; } }
     catch(e){ if(product===mine) message('noimg'); }
   }
@@ -9715,7 +9695,7 @@ observeReveal();
     }
     b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M9 6.5 9.8 2h4.4l.8 4.5M9 17.5l.8 4.5h4.4l.8-4.5M12 9.5V12l1.8 1.2"/></svg><span></span>';
     b.querySelector('span').textContent=t('btn');
-    b.style.display=/watch/i.test(p.category||'')?'flex':'none';
+    b.style.display=entry(p)?'flex':'none';
   };
 })();
 </script>
