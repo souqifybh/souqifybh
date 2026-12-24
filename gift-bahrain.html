@@ -242,6 +242,28 @@
 
   /* ---- giveaway entry popup ---- */
   .gwy-popup-icon{font-size:48px;text-align:center;margin-bottom:8px;animation:popIn .6s var(--ease);}
+
+  /* ---- custom gift box call to action (above footer) ---- */
+  .cgx{padding:32px 24px;}
+  .cgx-card{max-width:760px;margin:0 auto;position:relative;text-align:center;background:#FCFCF8;border:1px solid #E6E9D5;border-radius:24px;padding:52px 32px 36px;}
+  .cgx-ribbon{position:absolute;top:0;left:44px;width:14px;height:74px;background:#A5BA4A;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);}
+  .cgx-spark{position:absolute;fill:#C9A24B;pointer-events:none;}
+  .cgx-gift{width:84px;height:84px;margin:0 auto 14px;display:block;fill:none;stroke:#46501B;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .cgx-gift .lid{transform-origin:48px 36px;animation:cgxLid 3.6s ease-in-out infinite;}
+  @keyframes cgxLid{0%,70%,100%{transform:translateY(0) rotate(0);}82%{transform:translateY(-6px) rotate(-4deg);}}
+  .cgx h2{font-size:clamp(22px,3.2vw,30px);line-height:1.3;margin:0 0 12px;font-weight:700;}
+  .cgx h2 em{font-style:normal;color:#6F8020;display:block;}
+  .cgx-lead{margin:0 auto;max-width:480px;font-size:14px;line-height:1.7;color:var(--ink-soft);}
+  .cgx-occ{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:24px 0;}
+  .cgx-occ a{text-decoration:none;font-size:13px;font-weight:500;color:var(--ink);background:#fff;border:1px solid #E6E9D5;border-radius:30px;padding:8px 14px;transition:border-color .2s,background .2s;}
+  .cgx-occ a:hover,.cgx-occ a:focus-visible{border-color:#46501B;background:#F1F5DF;}
+  .cgx-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;background:#25D366;color:#06270F;border-radius:40px;padding:15px 34px;font-weight:700;font-size:15px;transition:transform .2s,box-shadow .2s;}
+  .cgx-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,211,102,0.35);}
+  .cgx-btn:focus-visible{outline:3px solid #181B09;outline-offset:3px;}
+  .cgx-btn svg{width:20px;height:20px;fill:currentColor;}
+  .cgx-note{margin:14px 0 0;font-size:11.5px;color:var(--ink-soft);}
+  @media (max-width:640px){.cgx{padding:20px 14px;}.cgx-card{padding:44px 18px 28px;}.cgx-ribbon{left:22px;width:11px;height:54px;}.cgx-btn{width:100%;padding:15px 18px;}}
+  @media (prefers-reduced-motion: reduce){.cgx-gift .lid{animation:none;}.cgx-btn,.cgx-occ a{transition:none;}}
 </style>
 <link rel="stylesheet" href="footer.css">
 <script src="lang.js"></script>
@@ -304,6 +326,32 @@
       <label>Or write your own short note</label>
       <textarea id="customerNoteText" placeholder="e.g. Please gift-wrap in blue, add a card that says 'Happy Anniversary'"></textarea>
     </div>
+  </div>
+</section>
+
+<section class="cgx" id="customGiftSection" aria-labelledby="cgxTitle" data-auto-translate>
+  <div class="cgx-card">
+    <span class="cgx-ribbon" aria-hidden="true"></span>
+    <svg class="cgx-spark" style="top:34px;right:52px" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0z"/></svg><svg class="cgx-spark" style="top:70px;right:30px" width="9" height="9" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0z"/></svg><svg class="cgx-spark" style="top:104px;left:13%" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0z"/></svg>
+    <svg class="cgx-gift" viewBox="0 0 96 96" aria-hidden="true">
+      <path d="M20 46v36h56V46M48 46v36"/>
+      <g class="lid">
+        <path d="M14 34h68v12H14zM48 34v12"/>
+        <path d="M48 34C40 34 30 31 30 23c0-9 14-9 18 11zM48 34c8 0 18-3 18-11 0-9-14-9-18 11z"/>
+      </g>
+    </svg>
+    <h2 id="cgxTitle">Any type of customisation available <em>to suit your budget</em></h2>
+    <p class="cgx-lead">Love our hampers but want something of your own? Tell us the occasion and your budget, and we will help you create it.</p>
+    <div class="cgx-occ">
+          <a href="https://wa.me/97335184023?text=Hi%20Souqify-bh%2C%20I%20want%20a%20customised%20gift%20box%20for%20a%20birthday.%20My%20budget%20is%3A%20" target="_blank" rel="noopener">🎂 Birthday</a>
+          <a href="https://wa.me/97335184023?text=Hi%20Souqify-bh%2C%20I%20want%20a%20customised%20gift%20box%20for%20an%20anniversary.%20My%20budget%20is%3A%20" target="_blank" rel="noopener">💍 Anniversary</a>
+          <a href="https://wa.me/97335184023?text=Hi%20Souqify-bh%2C%20I%20want%20a%20customised%20gift%20box%20for%20a%20wedding.%20My%20budget%20is%3A%20" target="_blank" rel="noopener">👰 Wedding</a>
+          <a href="https://wa.me/97335184023?text=Hi%20Souqify-bh%2C%20I%20want%20a%20customised%20gift%20box%20for%20a%20graduation.%20My%20budget%20is%3A%20" target="_blank" rel="noopener">🎓 Graduation</a>
+          <a href="https://wa.me/97335184023?text=Hi%20Souqify-bh%2C%20I%20want%20a%20customised%20gift%20box%20for%20a%20new%20baby.%20My%20budget%20is%3A%20" target="_blank" rel="noopener">👶 New Baby</a>
+          <a href="https://wa.me/97335184023?text=Hi%20Souqify-bh%2C%20I%20want%20a%20customised%20gift%20box%20for%20a%20special%20occasion.%20My%20budget%20is%3A%20" target="_blank" rel="noopener">✨ Something else</a>
+    </div>
+    <a class="cgx-btn" href="https://wa.me/97335184023?text=Hi%20Souqify-bh%2C%20I%20want%20a%20customised%20gift%20box.%20Occasion%3A%20%2C%20Budget%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.29-.15-1.73-.85-2-.95-.27-.1-.46-.15-.66.15-.2.29-.76.95-.93 1.14-.17.2-.34.22-.63.07-.29-.15-1.23-.45-2.35-1.44-.87-.77-1.45-1.73-1.63-2.02-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.51-.07-.15-.66-1.58-.9-2.16-.24-.58-.48-.5-.66-.5-.17-.01-.37-.01-.56-.01-.2 0-.51.07-.78.37-.27.29-1.02 1-1.02 2.43 0 1.43 1.04 2.82 1.19 3.01.15.2 2.05 3.13 4.97 4.39.69.3 1.24.48 1.66.61.7.22 1.34.19 1.84.12.56-.08 1.73-.71 1.98-1.39.24-.68.24-1.27.17-1.39-.07-.12-.27-.2-.56-.35zM12.04 22a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.75.98 1-3.66-.24-.38A9.93 9.93 0 1 1 22 12.04 9.94 9.94 0 0 1 12.04 22zm8.4-18.35A11.7 11.7 0 0 0 12.04.3 11.75 11.75 0 0 0 .3 12.04c0 2.07.54 4.09 1.57 5.87L.2 23.7l5.94-1.56a11.74 11.74 0 0 0 5.9 1.59h.01a11.75 11.75 0 0 0 11.75-11.7 11.68 11.68 0 0 0-3.36-8.38z"/></svg><span>Chat Now on WhatsApp</span></a>
+    <p class="cgx-note">Please message us at least 2 days before your delivery date.</p>
   </div>
 </section>
 
