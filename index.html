@@ -278,15 +278,17 @@ src="https://www.facebook.com/tr?id=1423474533209803&ev=PageView&noscript=1"
   #introScreen.hide{opacity:0; visibility:hidden; pointer-events:none;}
   html.no-intro #introScreen{display:none;}
   html:not(.no-intro) body:has(#introScreen:not(.hide)) header .logo{visibility:hidden!important;}
-  .isp-stage{display:flex;flex-direction:column;align-items:center;}
-  .isp-logo{width:min(58vw,230px);aspect-ratio:560/424;background-size:contain;background-repeat:no-repeat;
-    background-position:center;animation:ispIn .6s cubic-bezier(.2,.7,.2,1) both;}
-  .isp-line{width:120px;height:1px;margin:14px 0 0;background:linear-gradient(90deg,transparent,#BDCE75 25%,#6B7A33 50%,#BDCE75 75%,transparent);
-    animation:ispLine .7s cubic-bezier(.6,0,.2,1) .2s both;}
-  @keyframes ispIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
-  @keyframes ispLine{from{opacity:0;transform:scaleX(0);}to{opacity:1;transform:scaleX(1);}}
-  @media (min-width:900px){ .isp-logo{width:300px;} .isp-line{width:170px;} }
-  @media (prefers-reduced-motion: reduce){ .isp-logo,.isp-line{animation:none;} }
+  .isp-logo{position:relative;width:min(70vw,260px);aspect-ratio:560/424;}
+  .isp-part{position:absolute;inset:0;background-size:contain;background-repeat:no-repeat;background-position:center;}
+  /* cart rolls in, name rises, tagline opens from the centre */
+  .isp-cart{clip-path:inset(0 0 38% 0);animation:ispCart .75s cubic-bezier(.22,.9,.25,1) .05s both;}
+  .isp-name{clip-path:inset(62% 0 10% 0);animation:ispName .6s cubic-bezier(.2,.7,.2,1) .5s both;}
+  .isp-tag{animation:ispTag .65s cubic-bezier(.6,0,.2,1) .95s both;}
+  @keyframes ispCart{from{opacity:0;transform:translateX(-42%) rotate(-5deg);}65%{opacity:1;transform:translateX(2%) rotate(1.5deg);}to{opacity:1;transform:none;}}
+  @keyframes ispName{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+  @keyframes ispTag{from{opacity:0;clip-path:inset(90% 50% 0 50%);}to{opacity:1;clip-path:inset(90% 0 0 0);}}
+  @media (min-width:900px){ .isp-logo{width:340px;} }
+  @media (prefers-reduced-motion: reduce){ .isp-cart,.isp-name,.isp-tag{animation:none;} .isp-tag{clip-path:inset(90% 0 0 0);} }
 
   header{
     position:sticky; top:0; z-index:200;
@@ -1987,9 +1989,10 @@ body.pdp-open{padding-bottom:0!important}
 
 <script>if(/^#\/product\//.test(location.hash)) document.documentElement.classList.add('no-intro');</script>
 <div id="introScreen" aria-label="Souqify loading">
-  <div class="isp-stage" aria-hidden="true">
-    <div class="isp-logo brand-full-logo" role="img" aria-label="Souqify-bh"></div>
-    <div class="isp-line"></div>
+  <div class="isp-logo" role="img" aria-label="Souqify-bh">
+    <div class="isp-part isp-cart brand-full-logo"></div>
+    <div class="isp-part isp-name brand-full-logo"></div>
+    <div class="isp-part isp-tag brand-full-logo"></div>
   </div>
 </div>
 
@@ -8445,7 +8448,7 @@ document.addEventListener('click', (e) => {
   const dismiss = () => { intro.classList.add('hide'); sessionStorage.setItem('gm_intro_seen','1'); maybeShowLangPopup(); };
   if(seen || document.documentElement.classList.contains('no-intro')){ intro.classList.add('hide'); maybeShowLangPopup(); }
   else{
-    setTimeout(dismiss, 1400);
+    setTimeout(dismiss, 2300);
     intro.addEventListener('click', dismiss);
   }
 })();
