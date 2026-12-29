@@ -853,7 +853,7 @@
     <div class="panel" id="panel-showcase">
       <div class="card">
         <h2>Watch showcase <span class="muted" id="scCount"></span></h2>
-        <p class="muted" style="margin-bottom:12px;">Shown above the homepage banner, 3 in a row. Tap watches in the order you want them (up to 9). Only watches with a transparent picture in Try On are listed.</p>
+        <p class="muted" style="margin-bottom:12px;">Shown above the homepage banner, 3 in a row. Add up to 9 watches, then press Save showcase. Only watches with a transparent picture in Try On are listed.</p>
         <label style="display:flex;gap:8px;align-items:center;margin-bottom:12px;"><input type="checkbox" id="scActive" style="width:auto" onchange="scDirty=true"> Showcase active</label>
         <div class="field"><label>Headline</label><input id="scTitle" maxlength="60" placeholder="See what we kept for you" oninput="scDirty=true"></div>
         <div class="field"><label>Short line</label><input id="scSub" maxlength="120" placeholder="Set aside with care. Touch a watch to bring it closer." oninput="scDirty=true"></div>
@@ -2627,26 +2627,41 @@ function scLoad_(raw){
   document.getElementById('scTitle').value = c.title || '';
   document.getElementById('scSub').value = c.sub || '';
 }
+function scAvail_(){ const cfg = TRY_CFG || {}; return tryProducts_().filter(p => cfg[p.id] && cfg[p.id].img); }
+function scPic_(id){ const c = (TRY_CFG || {})[id]; return c ? escAttr_(c.img) : ''; }
 function renderShowcase(){
-  const grid = document.getElementById('scGrid'), cfg = TRY_CFG || {};
-  if(!grid) return;
-  const list = tryProducts_().filter(p => cfg[p.id] && cfg[p.id].img);
+  const grid = document.getElementById('scGrid'); if(!grid) return;
+  const list = scAvail_();
   if(list.length) scIds = scIds.filter(id => list.some(p => String(p.id) === id));
+  const rest = list.filter(p => !scIds.includes(String(p.id)));
+  const name = p => escAttr_(p.name) + (p.active === false || p.active === 'FALSE' ? ' (inactive, will not show)' : '');
+  const btn = (label, call, off) => `<button type="button" class="ghost small" ${off ? 'disabled' : ''} onclick="${call}">${label}</button>`;
   document.getElementById('scCount').textContent = '(' + scIds.length + ' of 9)';
-  grid.innerHTML = list.map(p => {
-    const n = scIds.indexOf(String(p.id));
-    return `<button type="button" class="ghost" data-id="${escAttr_(p.id)}" onclick="scToggle(this.dataset.id)" style="display:block;padding:8px;${n > -1 ? 'outline:3px solid #46501B;' : ''}">
-      <img src="${escAttr_(cfg[p.id].img)}" alt="" style="width:100%;height:90px;object-fit:contain;">
-      <span style="display:block;font-size:11px;">${n > -1 ? '<b>' + (n + 1) + '.</b> ' : ''}${escAttr_(p.name)}</span></button>`;
-  }).join('') || '<p class="muted">Add watch pictures in Try On first.</p>';
+  const rows = scIds.map((id, n) => {
+    const opts = list.filter(p => String(p.id) === id || !scIds.includes(String(p.id)))
+      .map(p => `<option value="${escAttr_(p.id)}" ${String(p.id) === id ? 'selected' : ''}>${name(p)}</option>`).join('');
+    return `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line);">
+      <b>${n + 1}.</b><img src="${scPic_(id)}" alt="" style="width:52px;height:60px;object-fit:contain;">
+      <select aria-label="Change watch" style="flex:1;min-width:170px;" onchange="scChange(${n}, this.value)">${opts}</select>
+      ${btn('↑ Up', `scMove(${n},-1)`, n === 0)}${btn('↓ Down', `scMove(${n},1)`, n === scIds.length - 1)}${btn('Remove', `scRemove(${n})`)}</div>`;
+  }).join('') || '<p style="color:#b3261e;"><b>No watch added yet, so the home page shows no showcase.</b> Press Add below, then Save.</p>';
+  const tiles = rest.map(p => `<div style="border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;">
+      <img src="${scPic_(p.id)}" alt="" style="width:100%;height:80px;object-fit:contain;">
+      <div style="font-size:11px;margin:4px 0;">${name(p)}</div>
+      <button type="button" class="ghost small" data-id="${escAttr_(p.id)}" ${scIds.length >= 9 ? 'disabled' : ''} onclick="scAdd(this.dataset.id)">+ Add</button></div>`).join('');
+  grid.style.display = 'block';
+  grid.innerHTML = rows
+    + `<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;">${btn('Add all', 'scAddAll()', !rest.length || scIds.length >= 9)}${btn('Remove all', 'scClear()', !scIds.length)}${btn('Add watch pictures in Try On', "switchTab('tryon')")}</div>`
+    + (tiles ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;">${tiles}</div>`
+             : '<p class="muted">No more watches available. To list another one, add its transparent picture in Try On.</p>');
 }
-function scToggle(id){
-  const n = scIds.indexOf(id);
-  if(n > -1) scIds.splice(n, 1);
-  else if(scIds.length < 9) scIds.push(id);
-  else return;
-  scDirty = true; renderShowcase();
-}
+function scEdit_(){ scDirty = true; document.getElementById('scMsg').textContent = 'Not saved yet. Press Save showcase.'; renderShowcase(); }
+function scAdd(id){ if(scIds.length < 9 && !scIds.includes(id)){ scIds.push(id); scEdit_(); } }
+function scAddAll(){ scAvail_().forEach(p => { const id = String(p.id); if(scIds.length < 9 && !scIds.includes(id)) scIds.push(id); }); scEdit_(); }
+function scChange(n, id){ scIds[n] = id; scEdit_(); }
+function scRemove(n){ scIds.splice(n, 1); scEdit_(); }
+function scClear(){ if(scIds.length){ scIds = []; scEdit_(); } }
+function scMove(n, d){ const m = n + d; if(m < 0 || m >= scIds.length) return; [scIds[n], scIds[m]] = [scIds[m], scIds[n]]; scEdit_(); }
 async function saveSetting_(settings, msgId){
   const msg = document.getElementById(msgId);
   msg.textContent = 'Saving…';
@@ -2660,7 +2675,9 @@ async function saveSetting_(settings, msgId){
 }
 async function saveShowcase(){
   const cfg = { active: document.getElementById('scActive').checked, title: document.getElementById('scTitle').value.trim(), sub: document.getElementById('scSub').value.trim(), ids: scIds };
-  if(await saveSetting_({ showcaseConfig: JSON.stringify(cfg) }, 'scMsg')) scDirty = false;
+  if(!await saveSetting_({ showcaseConfig: JSON.stringify(cfg) }, 'scMsg')) return;
+  scDirty = false;
+  document.getElementById('scMsg').textContent = !scIds.length ? 'Saved, but nothing will show until you add a watch.' : !cfg.active ? 'Saved. Showcase is switched off.' : '✓ Saved. ' + scIds.length + ' watch(es) will show.';
 }
 function parseTryCfg_(raw){ try{ const o = typeof raw === 'string' ? JSON.parse(raw || '{}') : raw; return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; } }
 function tryProducts_(){ return (typeof PRODUCTS !== 'undefined' && PRODUCTS) ? PRODUCTS : []; }
