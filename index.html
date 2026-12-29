@@ -2123,6 +2123,58 @@ body.pdp-open{padding-bottom:0!important}
 <div class="top-cat-strip" id="topCatStrip"></div>
 
 
+<style>
+.sqf-visitors{display:none!important}
+.sqf-copylogo .sqf-word{width:150px!important;height:26px!important;max-width:none!important;flex-shrink:0;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;-webkit-mask-size:contain!important;mask-size:contain!important}
+.sqs-room{background:radial-gradient(120% 60% at 50% 0,#3b4220,#14160c 70%);color:#f4f1e4;padding:34px 12px 26px;text-align:center}
+.sqs-room[hidden]{display:none}
+.sqs-room h2{font:500 clamp(27px,6.5vw,46px)/1.15 'Playfair Display',Georgia,serif;margin:0 0 8px}
+.sqs-room p{margin:0 0 20px;font-size:14px;color:#cfd2bd}
+.sqs-case{display:grid;grid-template-columns:repeat(3,1fr);max-width:820px;margin:0 auto;border:1px solid #c9b47a55;border-radius:14px;overflow:hidden}
+.sqs-slot{position:relative;border:0;background:radial-gradient(60% 45% at 50% 34%,#fff3cf38,transparent 75%);padding:16px 4px 10px;cursor:pointer;color:inherit;font:inherit;min-width:0;border-bottom:7px solid #6f5d35;box-shadow:inset 0 -16px 20px -14px #000}
+.sqs-slot img{display:block;width:100%;height:clamp(96px,22vw,200px);object-fit:contain;filter:drop-shadow(0 0 14px #ffe7a866) drop-shadow(0 10px 8px #000a);transition:transform .35s}
+.sqs-slot:hover img,.sqs-slot:focus-visible img{transform:scale(1.09)}
+.sqs-slot span{display:block;margin-top:9px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e9dfbd}
+.sqs-fly{position:fixed;z-index:99999;object-fit:contain;pointer-events:none;transition:all .55s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 0 40px #ffe7a8aa)}
+.sqs-veil{position:fixed;inset:0;z-index:99998;background:#0e1008;opacity:0;transition:opacity .45s}
+</style>
+<section class="sqs-room" id="sqShowroom" hidden><h2></h2><p></p><div class="sqs-case"></div></section>
+<script>
+(function(){
+  var room=document.getElementById('sqShowroom'),tries=0,sig='',busy=false;
+  function json(v){try{return JSON.parse(v||'{}')||{};}catch(e){return {};}}
+  window.sqShowroomRender=function(){
+    var s=(typeof LAST_SETTINGS!=='undefined'&&LAST_SETTINGS)||{},c=json(s.showcaseConfig),t=json(s.tryOnImages);
+    var list=(c.ids||[]).map(function(id){var p=PRODUCTS.find(function(x){return String(x.id)===id;});return p&&t[id]&&t[id].img?{p:p,img:t[id].img}:null;}).filter(Boolean).slice(0,9);
+    if(!PRODUCTS.length&&tries++<40) setTimeout(window.sqShowroomRender,500);
+    room.hidden=!c.active||!list.length; if(room.hidden) return;
+    var ar=document.documentElement.lang==='ar';
+    room.querySelector('h2').textContent=ar?'شاهد ما احتفظنا به لك':(c.title||'See what we kept for you');
+    room.querySelector('p').textContent=ar?'اختر ساعة لتراها عن قرب.':(c.sub||'Set aside with care. Touch a watch to bring it closer.');
+    var next=list.map(function(x){return x.p.id+x.img+x.p.name;}).join('|'); if(next===sig) return; sig=next;
+    var box=room.querySelector('.sqs-case'); box.textContent='';
+    list.forEach(function(x){
+      var b=document.createElement('button'),i=new Image(),n=document.createElement('span');
+      b.type='button';b.className='sqs-slot';i.src=x.img;i.alt='';i.loading='lazy';n.textContent=x.p.name;
+      b.append(i,n);b.onclick=function(){zoom(i,x.p.id);};box.appendChild(b);
+    });
+  };
+  function zoom(img,id){
+    if(busy) return;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return openProduct(id);
+    busy=true;
+    var r=img.getBoundingClientRect(),f=img.cloneNode(),v=document.createElement('div');
+    v.className='sqs-veil';f.className='sqs-fly';f.loading='eager';
+    Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+    document.body.append(v,f);f.getBoundingClientRect();
+    v.style.opacity='.94';
+    Object.assign(f.style,{left:'5vw',top:'10vh',width:'90vw',height:'80vh'});
+    setTimeout(function(){try{openProduct(id);}finally{v.remove();f.remove();busy=false;}},750);
+  }
+  new MutationObserver(window.sqShowroomRender).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
+
 <section class="hero-banner" id="heroBanner" style="display:none;">
   <div class="hero-full reveal" id="heroCard">
     <div id="hsTrack"></div>
@@ -8509,6 +8561,7 @@ function applyHeroSettings(settings){
   LAST_SETTINGS = settings || LAST_SETTINGS;
   if(!settings) return;
   applyGiftBanner_(settings);
+  if(window.sqShowroomRender) window.sqShowroomRender();
   if(window.sqTryOnSync && PDP_PRODUCT) window.sqTryOnSync(PDP_PRODUCT);
   const heroEl = document.getElementById('heroBanner');
   heroEl.dataset.zoom = ['in','out','pan','none'].includes(settings.heroZoomEffect) ? settings.heroZoomEffect : 'in';

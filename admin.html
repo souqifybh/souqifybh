@@ -46,8 +46,9 @@
   #shell.show{display:flex;}
   .sidebar{
     width:230px;flex-shrink:0;background:var(--sidebar);color:#fff;padding:22px 16px;
-    display:flex;flex-direction:column;position:sticky;top:0;height:100vh;
+    display:flex;flex-direction:column;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;
   }
+  .sidebar>*{flex-shrink:0;}
   .sb-logo{display:flex;align-items:center;gap:10px;padding:0 6px 22px;border-bottom:1px solid rgba(255,255,255,0.1);margin-bottom:18px;}
   .sb-logo .dot{width:32px;height:32px;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--ink);font-family:'Sora';font-weight:800;font-size:13px;flex-shrink:0;}
   .sb-logo .t{font-family:'Sora';font-weight:800;font-size:14.5px;line-height:1.2;}
@@ -365,6 +366,7 @@
       <div class="sb-link active" data-tab="dashboard" onclick="switchTab('dashboard')"><span class="ic">📊</span> Dashboard</div>
       <div class="sb-link" data-tab="products" onclick="switchTab('products')"><span class="ic">🛍️</span> Products</div>
       <div class="sb-link" data-tab="tryon" onclick="switchTab('tryon')"><span class="ic">⌚</span> Try On</div>
+      <div class="sb-link" data-tab="showcase" onclick="switchTab('showcase')"><span class="ic">✨</span> Showcase</div>
       <div class="sb-link" data-tab="inventory" onclick="switchTab('inventory')"><span class="ic">📋</span> Inventory</div>
       <div class="sb-link" data-tab="promocodes" onclick="switchTab('promocodes')"><span class="ic">🎟️</span> Promo Codes</div>
       <div class="sb-link" data-tab="cartoffers" onclick="switchTab('cartoffers')"><span class="ic">🎁</span> Cart Offers</div>
@@ -848,6 +850,18 @@
     </div>
 
     <!-- ================= HOMEPAGE ================= -->
+    <div class="panel" id="panel-showcase">
+      <div class="card">
+        <h2>Watch showcase <span class="muted" id="scCount"></span></h2>
+        <p class="muted" style="margin-bottom:12px;">Shown above the homepage banner, 3 in a row. Tap watches in the order you want them (up to 9). Only watches with a transparent picture in Try On are listed.</p>
+        <label style="display:flex;gap:8px;align-items:center;margin-bottom:12px;"><input type="checkbox" id="scActive" style="width:auto" onchange="scDirty=true"> Showcase active</label>
+        <div class="field"><label>Headline</label><input id="scTitle" maxlength="60" placeholder="See what we kept for you" oninput="scDirty=true"></div>
+        <div class="field"><label>Short line</label><input id="scSub" maxlength="120" placeholder="Set aside with care. Touch a watch to bring it closer." oninput="scDirty=true"></div>
+        <div id="scGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:12px 0;"></div>
+        <button class="primary" onclick="saveShowcase()">Save showcase</button> <span class="muted" id="scMsg"></span>
+      </div>
+    </div>
+
     <div class="panel" id="panel-homepage">
       <div class="topbar">
         <div><h1>Homepage</h1><p>Control the "Featured Gadget" banner customers see first when they land on your store.</p></div>
@@ -857,7 +871,7 @@
         <div class="card">
           <h2>Hero banner</h2>
           <div class="toggle-row">
-            <label class="toggle-pill" id="heroActivePill"><input type="checkbox" id="heroActive" onchange="syncPill('heroActive','heroActivePill')"><span class="ic">✅</span> Show this banner on the homepage</label>
+            <label class="toggle-pill" id="heroActivePill"><input type="checkbox" id="heroActive" onchange="syncPill('heroActive','heroActivePill'); saveSetting_({ heroActive: this.checked }, 'bannerMsg')"><span class="ic">✅</span> Banner active (saves instantly)</label> <span class="muted" id="bannerMsg"></span>
           </div>
           <div class="row">
             <div class="field"><label>Number of slides</label>
@@ -2604,9 +2618,54 @@ async function cancelPreorderOrder(id){
 /* ---------------- Try On ----------------
    Stored as ONE setting, "tryOnImages" = JSON { productId: { img, size } }, so the Apps Script needs no change. */
 let TRY_CFG = null, TRY_ART = null, TRY_SEQ = 0;
+let scIds = [], scDirty = false;
+function scLoad_(raw){
+  if(scDirty) return;
+  const c = parseTryCfg_(raw);
+  scIds = (c.ids || []).map(String);
+  document.getElementById('scActive').checked = !!c.active;
+  document.getElementById('scTitle').value = c.title || '';
+  document.getElementById('scSub').value = c.sub || '';
+}
+function renderShowcase(){
+  const grid = document.getElementById('scGrid'), cfg = TRY_CFG || {};
+  if(!grid) return;
+  const list = tryProducts_().filter(p => cfg[p.id] && cfg[p.id].img);
+  if(list.length) scIds = scIds.filter(id => list.some(p => String(p.id) === id));
+  document.getElementById('scCount').textContent = '(' + scIds.length + ' of 9)';
+  grid.innerHTML = list.map(p => {
+    const n = scIds.indexOf(String(p.id));
+    return `<button type="button" class="ghost" data-id="${escAttr_(p.id)}" onclick="scToggle(this.dataset.id)" style="display:block;padding:8px;${n > -1 ? 'outline:3px solid #46501B;' : ''}">
+      <img src="${escAttr_(cfg[p.id].img)}" alt="" style="width:100%;height:90px;object-fit:contain;">
+      <span style="display:block;font-size:11px;">${n > -1 ? '<b>' + (n + 1) + '.</b> ' : ''}${escAttr_(p.name)}</span></button>`;
+  }).join('') || '<p class="muted">Add watch pictures in Try On first.</p>';
+}
+function scToggle(id){
+  const n = scIds.indexOf(id);
+  if(n > -1) scIds.splice(n, 1);
+  else if(scIds.length < 9) scIds.push(id);
+  else return;
+  scDirty = true; renderShowcase();
+}
+async function saveSetting_(settings, msgId){
+  const msg = document.getElementById(msgId);
+  msg.textContent = 'Saving…';
+  try{
+    const res = await fetch(CONFIG.API_URL, { method:'POST', body: JSON.stringify({ action:'updateSettings', password: ADMIN_PASSWORD, settings }) });
+    const out = await res.json();
+    if(!out.ok) throw new Error(out.error);
+    msg.textContent = '✓ Saved';
+    return true;
+  }catch(e){ msg.textContent = 'Not saved. Please try again.'; return false; }
+}
+async function saveShowcase(){
+  const cfg = { active: document.getElementById('scActive').checked, title: document.getElementById('scTitle').value.trim(), sub: document.getElementById('scSub').value.trim(), ids: scIds };
+  if(await saveSetting_({ showcaseConfig: JSON.stringify(cfg) }, 'scMsg')) scDirty = false;
+}
 function parseTryCfg_(raw){ try{ const o = typeof raw === 'string' ? JSON.parse(raw || '{}') : raw; return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; } }
 function tryProducts_(){ return (typeof PRODUCTS !== 'undefined' && PRODUCTS) ? PRODUCTS : []; }
 function renderTryOn(){
+  renderShowcase();
   const sel = document.getElementById('tryProduct'); if(!sel) return;
   const cfg = TRY_CFG || {}, keep = sel.value;
   const isWatch = p => /watch/i.test(p.category || '');
@@ -2717,7 +2776,7 @@ function applySettings(s){
     document.getElementById('heroBadge2').value = s.heroBadge2 || '';
     updateHeroPreview();
     renderBannerEditor(parseBannerCfg_(s.categoryBanners));
-    TRY_CFG = parseTryCfg_(s.tryOnImages); renderTryOn();
+    scLoad_(s.showcaseConfig); TRY_CFG = parseTryCfg_(s.tryOnImages); renderTryOn();
     document.getElementById('announcementActive').checked = s.announcementActive === true || s.announcementActive === 'TRUE';
     syncPill('announcementActive','announcementActivePill');
     document.getElementById('announcementText').value = s.announcementText || '';
