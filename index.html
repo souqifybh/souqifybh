@@ -2126,23 +2126,20 @@ body.pdp-open{padding-bottom:0!important}
 <style>
 .sqf-visitors{display:none!important}
 .sqf-copylogo .sqf-word{width:150px!important;height:26px!important;max-width:none!important;flex-shrink:0;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;-webkit-mask-size:contain!important;mask-size:contain!important}
-.sqs-room{background:radial-gradient(120% 60% at 50% 0,#3b4220,#14160c 70%);color:#f4f1e4;padding:34px 12px 26px;text-align:center}
+.sqs-room{display:block;margin:0;padding:0}
 .sqs-room[hidden]{display:none}
-.sqs-room h2{font:500 clamp(27px,6.5vw,46px)/1.15 'Playfair Display',Georgia,serif;margin:0 0 8px}
-.sqs-room p{margin:0 0 20px;font-size:14px;color:#cfd2bd}
-.sqs-case{position:relative;width:100%;max-width:1180px;aspect-ratio:2/1;margin:0 auto;background:url(showcase-cabinet.jpg) center/100% 100% no-repeat;border-radius:10px;overflow:hidden;box-shadow:0 24px 50px -20px #000c}
-.sqs-slot{position:absolute;width:14%;height:19%;transform:translate(-50%,-50%);border:0;padding:0;background:none;cursor:pointer;color:inherit;font:inherit}
-.sqs-slot img{display:block;width:100%;height:84%;object-fit:contain;transform-origin:50% 70%;filter:drop-shadow(0 0 8px #fff0c055) drop-shadow(0 5px 5px #0009);transition:transform .45s cubic-bezier(.2,.9,.3,1.3),filter .45s}
+.sqs-case{position:relative;width:100%;aspect-ratio:2/1;background:url(showcase-cabinet.jpg) center/100% 100% no-repeat;overflow:hidden}
+.sqs-slot{position:absolute;width:4.1%;height:9.9%;transform:translate(-50%,-50%);border:0;padding:0;background:none;cursor:pointer}
+.sqs-slot img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.14) brightness(.96) drop-shadow(0 2px 2px #3a24088c);transition:transform .45s cubic-bezier(.2,.9,.3,1.3),filter .45s}
 .sqs-slot:hover,.sqs-slot:focus-visible{z-index:2}
-@media(hover:hover){.sqs-slot:hover img{transform:translateY(-6%) scale(1.45);filter:drop-shadow(0 0 18px #ffe7a8cc) drop-shadow(0 18px 12px #000b)}}
-.sqs-slot:focus-visible img,.sqs-slot:active img{transform:translateY(-6%) scale(1.45);filter:drop-shadow(0 0 18px #ffe7a8cc) drop-shadow(0 18px 12px #000b)}
+@media(hover:hover){.sqs-slot:hover img{transform:translateY(-8%) scale(1.8);filter:drop-shadow(0 8px 6px #000a)}}
+.sqs-slot:focus-visible img,.sqs-slot:active img{transform:translateY(-8%) scale(1.8);filter:drop-shadow(0 8px 6px #000a)}
 @media(prefers-reduced-motion:reduce){.sqs-slot img{transition:none}}
 .sqs-slot span{position:absolute;left:0;right:0;top:92%;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff4d6;text-shadow:0 1px 3px #000}
-@media(max-width:700px){.sqs-room{padding-left:0;padding-right:0}.sqs-case{border-radius:0}.sqs-slot span{display:none}}
 .sqs-fly{position:fixed;z-index:99999;object-fit:contain;pointer-events:none;transition:all .55s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 0 40px #ffe7a8aa)}
 .sqs-veil{position:fixed;inset:0;z-index:99998;background:#0e1008;opacity:0;transition:opacity .45s}
 </style>
-<section class="sqs-room" id="sqShowroom" hidden><h2></h2><p></p><div class="sqs-case"></div></section>
+<section class="sqs-room" id="sqShowroom" hidden><div class="sqs-case"></div></section>
 <script>
 (function(){
   var room=document.getElementById('sqShowroom'),tries=0,sig='',busy=false;
@@ -2152,17 +2149,14 @@ body.pdp-open{padding-bottom:0!important}
     var list=(c.ids||[]).map(function(id){var p=PRODUCTS.find(function(x){return String(x.id)===id;});return p&&t[id]&&t[id].img?{p:p,img:t[id].img}:null;}).filter(Boolean).slice(0,9);
     if(!PRODUCTS.length&&tries++<40) setTimeout(window.sqShowroomRender,500);
     room.hidden=!c.active||!list.length; if(room.hidden) return;
-    var ar=document.documentElement.lang==='ar';
-    room.querySelector('h2').textContent=ar?'شاهد ما احتفظنا به لك':(c.title||'See what we kept for you');
-    room.querySelector('p').textContent=ar?'اختر ساعة لتراها عن قرب.':(c.sub||'Set aside with care. Touch a watch to bring it closer.');
     var next=list.map(function(x){return x.p.id+x.img+x.p.name;}).join('|'); if(next===sig) return; sig=next;
     var box=room.querySelector('.sqs-case'); box.textContent='';
     list.forEach(function(x,k){
       var b=document.createElement('button'),i=new Image(),n=document.createElement('span');
       b.type='button';b.className='sqs-slot';i.src=x.img;i.alt='';i.loading='lazy';n.textContent=x.p.name;
-      b.append(i,n);trim(i,x.img);
+      b.appendChild(i);trim(i,x.img);
       /* centres of the nine stands, as % of the cabinet picture */
-      b.style.left=[28,50.2,72.4][k%3]+'%';b.style.top=[27.6,50.9,75.2][Math.floor(k/3)]+'%';b.setAttribute('aria-label',x.p.name);b.onclick=function(){zoom(i,x.p.id);};box.appendChild(b);
+      b.style.left=[27.96,50.17,72.2][k%3]+'%';b.style.top=[27.9,51.1,75.4][Math.floor(k/3)]+'%';b.setAttribute('aria-label',x.p.name);b.onclick=function(){zoom(i,x.p.id);};box.appendChild(b);
     });
   };
   /* crop empty transparent space so every watch sits at the same size */
@@ -2176,23 +2170,41 @@ body.pdp-open{padding-bottom:0!important}
       if(x1<0)return;
       var o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;
       o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
-      el.src=o.toDataURL();
+      el.dataset.full=o.toDataURL();
+      el.src=wrap(o).toDataURL();
     }catch(e){}};
     s.src=src;
+  }
+  /* bend the strap around the cushion: the case stays flat, the ends curve away and darken */
+  function wrap(src){
+    var W=288,H=352,full=W*src.height/src.width,flat=W*.45,P=H/2-flat,E=Math.max(full/2-flat,0),a=0,b=Math.PI/2,m;
+    for(var n=0;n<30;n++){m=(a+b)/2;if(Math.sin(m)/m>P/E)a=m;else b=m;}
+    var r=E>P?Math.max(E/m,P):0;
+    var c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d');
+    for(var y=0;y<H;y++){
+      var d=y-H/2+.5,u=Math.abs(d),s=u,q=0;
+      if(r&&u>flat){q=Math.min((u-flat)/r,1);s=flat+r*Math.asin(q);}
+      if(s>full/2) continue;
+      var sy=(full/2+(d<0?-s:s))/full*src.height,w=W*(1-.1*q*q);
+      g.drawImage(src,0,Math.max(0,Math.min(sy,src.height-1)),src.width,1,(W-w)/2,y,w,1.4);
+    }
+    var sh=g.createLinearGradient(0,0,0,H);
+    [[0,.6],[.2,.08],[.5,0],[.8,.1],[1,.65]].forEach(function(p){sh.addColorStop(p[0],'rgba(40,24,6,'+p[1]+')');});
+    g.globalCompositeOperation='source-atop';g.fillStyle=sh;g.fillRect(0,0,W,H);
+    return c;
   }
   function zoom(img,id){
     if(busy) return;
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) return openProduct(id);
     busy=true;
     var r=img.getBoundingClientRect(),f=img.cloneNode(),v=document.createElement('div');
-    v.className='sqs-veil';f.className='sqs-fly';f.loading='eager';
+    v.className='sqs-veil';f.src=img.dataset.full||img.src;f.className='sqs-fly';f.loading='eager';
     Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
     document.body.append(v,f);f.getBoundingClientRect();
     v.style.opacity='.94';
     Object.assign(f.style,{left:'5vw',top:'10vh',width:'90vw',height:'80vh'});
     setTimeout(function(){try{openProduct(id);}finally{v.remove();f.remove();busy=false;}},750);
   }
-  new MutationObserver(window.sqShowroomRender).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 
