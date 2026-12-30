@@ -2955,6 +2955,99 @@ async function deleteGiveawayEntryBtn(id){
   await fetch(CONFIG.API_URL, { method:'POST', body: JSON.stringify({ action:'deleteGiveawayEntry', password: ADMIN_PASSWORD, id }) });
   loadGiveawayEntries();
 }
+/* ---- SQ banner dial: live hands on the homepage banner watches. Same block in index.html and admin.html ----
+   A banner link ending in #dial=bd|bm|cd|cm gets hands. m = [3 o'clock x,y, 6 o'clock x,y, centre x,y] in picture pixels. */
+window.sqDial = (function(){
+  var DIALS = {
+    bd:{ w:1672, h:941,  gold:0, m:[136.3,17.4,-16.3,126.4,831.3,627.0] },
+    bm:{ w:941,  h:1671, gold:0, m:[134.2,21.4,-19.8,130.6,502.8,1023.2] },
+    cd:{ w:1672, h:941,  gold:1, m:[142.8,26.6,-29.4,145.7,903.6,513.2] },
+    cm:{ w:941,  h:1671, gold:1, m:[135.0,26.9,-27.5,139.1,504.9,839.5] }
+  };
+  function key(url){ var x = /#dial=(bd|bm|cd|cm)$/.exec(url || ''); return x ? x[1] : ''; }
+  function p(d, fill, extra){ return '<path d="' + d + '" fill="' + fill + '"' + (extra || '') + '/>'; }
+  /* a pointed hand, drawn towards 12 o'clock: L = length, w = widest width (1 = hour-marker circle) */
+  function hand(L, w, c, shadow){
+    var y = function(k){ return (-L * k).toFixed(3); }, x = function(k){ return (w * k).toFixed(3); };
+    var body = 'M' + x(-.3) + ' .1L' + x(-.2) + ' ' + y(.1) + 'L' + x(-.5) + ' ' + y(.3) + 'L0 ' + y(1) + 'L' + x(.5) + ' ' + y(.3) + 'L' + x(.2) + ' ' + y(.1) + 'L' + x(.3) + ' .1Z';
+    if(shadow) return p(body, '#000');
+    var lume = 'M0 ' + y(.22) + 'L' + x(c.lw) + ' ' + y(.33) + 'L0 ' + y(.82) + 'L' + x(-c.lw) + ' ' + y(.33) + 'Z';
+    return p(body, c.base, ' stroke="' + c.edge + '" stroke-width=".008" stroke-linejoin="round"')
+      + p('M0 .1L' + x(.3) + ' .1L' + x(.2) + ' ' + y(.1) + 'L' + x(.5) + ' ' + y(.3) + 'L0 ' + y(1) + 'Z', c.shade)
+      + p(lume, c.lume);
+  }
+  function second(c, gold, shadow){
+    var f = shadow ? '#000' : c.sec;
+    if(gold) return '<line x1="0" y1=".34" x2="0" y2="-1.08" stroke="' + f + '" stroke-width=".012" stroke-linecap="round"/>';
+    return '<line x1="0" y1=".3" x2="0" y2="-1.03" stroke="' + f + '" stroke-width=".015" stroke-linecap="round"/>'
+      + p('M0 -1.03L.034 -.86L0 -.76L-.034 -.86Z', f)
+      + '<rect x="-.022" y=".12" width=".044" height=".19" rx=".022" fill="' + f + '"/>';
+  }
+  function svg(url, fit){
+    var k = key(url); if(!k) return '';
+    var d = DIALS[k], m = d.m;
+    var c = d.gold
+      ? { base:'#C9A255', shade:'#94712F', edge:'#6E5220', lume:'#FBF8EC', sec:'#B08A3C', lw:.3, hl:.70, ml:1.05, hw:.135, mw:.11 }
+      : { base:'#EEF1F5', shade:'#AAB2BD', edge:'#5D6672', lume:'#FCFCF8', sec:'#D9DEE6', lw:.2, hl:.64, ml:1.0,  hw:.125, mw:.1 };
+    var face = 'matrix(' + m.join(' ') + ')';
+    function layer(cls, body, dx, dy){
+      return (dx ? '<g transform="translate(' + dx + ' ' + dy + ')" opacity=".32"><g transform="' + face + '"><g class="' + cls + '">' + body[1] + '</g></g></g>' : '')
+        + '<g transform="' + face + '"><g class="' + cls + '">' + body[0] + '</g></g>';
+    }
+    return '<svg class="sq-dial" viewBox="0 0 ' + d.w + ' ' + d.h + '" preserveAspectRatio="xMidYMid ' + (fit || 'slice') + '" aria-hidden="true">'
+      + layer('sdh', [hand(c.hl, c.hw, c), hand(c.hl, c.hw, c, 1)], 3, 5)
+      + layer('sdm', [hand(c.ml, c.mw, c), hand(c.ml, c.mw, c, 1)], 5, 8)
+      + layer('sds', [second(c, d.gold), second(c, d.gold, 1)], 7, 11)
+      + '<g transform="' + face + '"><circle r=".085" fill="' + c.base + '" stroke="' + c.edge + '" stroke-width=".01"/><circle r=".042" fill="' + c.shade + '"/><circle r=".015" fill="' + c.edge + '"/></g></svg>';
+  }
+  /* the visitor's own clock; the second hand sweeps smoothly */
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, last = 0;
+  function frame(t){
+    requestAnimationFrame(frame);
+    if(t - last < (still ? 1000 : 50)) return;
+    last = t;
+    var d = new Date(), s = d.getSeconds() + (still ? 0 : d.getMilliseconds() / 1000), mi = d.getMinutes() + s / 60, h = d.getHours() % 12 + mi / 60;
+    var a = { sdh:h * 30, sdm:mi * 6, sds:s * 6 };
+    Object.keys(a).forEach(function(cls){
+      document.querySelectorAll('.sq-dial .' + cls).forEach(function(n){ n.setAttribute('transform', 'rotate(' + a[cls].toFixed(2) + ')'); });
+    });
+  }
+  requestAnimationFrame(frame);
+  return { key:key, svg:svg, DIALS:DIALS };
+})();
+
+/* ---- live hands choice per banner, saved as #dial=xx on the end of the image link ---- */
+const heroDialRow_ = (id, cls) => `<div class="field full" style="margin-bottom:8px;"><label>Live watch hands</label>
+  <select id="${id}"><option value="">None</option><option value="${cls}b">Blue dial on wrist</option><option value="${cls}c">Cream dial on olive cloth</option></select>
+  <div id="${id}Pv" style="position:relative;display:none;margin-top:8px;border-radius:8px;overflow:hidden;width:${cls === 'm' ? 140 : 320}px;max-width:100%;"></div></div>`;
+const heroDialCode_ = v => v ? v[1] + (v[0] === 'm' ? 'm' : 'd') : ''; // "mb" -> "bm"
+const heroDialValue_ = k => k ? (k[1] === 'm' ? 'm' : 'd') + k[0] : '';  // "bm" -> "mb"
+function heroLink_(urlId, dialId){
+  const url = document.getElementById(urlId).value.trim().replace(/#dial=\w*$/, '');
+  const k = heroDialCode_(document.getElementById(dialId).value);
+  return url && k ? url + '#dial=' + k : url;
+}
+function setHeroLink_(urlId, dialId, saved){
+  document.getElementById(urlId).value = String(saved || '').replace(/#dial=\w*$/, '');
+  document.getElementById(dialId).value = heroDialValue_(sqDial.key(saved));
+}
+function heroDialPreviews_(){
+  for(let n = 1; n <= HERO_MAX_SLIDES; n++){
+    [['heroImage', 'heroDial'], ['heroImageMobile', 'heroDialMobile']].forEach(([u, d]) => {
+      const box = document.getElementById(heroKey_(d, n) + 'Pv');
+      const link = heroLink_(heroKey_(u, n), heroKey_(d, n));
+      if(box.dataset.link === link) return;
+      box.dataset.link = link;
+      box.innerHTML = '';
+      box.style.display = sqDial.key(link) ? 'block' : 'none';
+      if(!sqDial.key(link)) return;
+      box.innerHTML = '<img alt="" style="display:block;width:100%;">' + sqDial.svg(link).replace('<svg ', '<svg style="position:absolute;inset:0;width:100%;height:100%" ');
+      box.firstChild.src = link;
+    });
+  }
+}
+['input','change'].forEach(t => document.addEventListener(t, e => { if(/^hero(Image|Dial)(Mobile)?\d?$/.test((e.target && e.target.id) || '')) heroDialPreviews_(); }));
+
 /* ---- hero slides: up to 7, count and timing chosen by the admin ---- */
 const HERO_MAX_SLIDES = 7;
 const heroKey_ = (name, n) => name + (n === 1 ? '' : n);
@@ -2966,8 +3059,10 @@ const heroPvBroken = new Set();
     <div class="hero-slide-row" data-n="${n}">
       <div class="field full" style="margin-bottom:8px;"><label>Desktop banner ${n} <span class="opt">(wide, 1920 × 1080)</span></label>
         <input type="text" id="${heroKey_('heroImage', n)}" placeholder="https://…"></div>
+      ${heroDialRow_(heroKey_('heroDial', n), 'd')}
       <div class="field full" style="margin-bottom:8px;"><label>Phone banner ${n} <span class="opt">(tall, 1080 × 1920)</span></label>
         <input type="text" id="${heroKey_('heroImageMobile', n)}" placeholder="https://… (empty = desktop picture)"></div>
+      ${heroDialRow_(heroKey_('heroDialMobile', n), 'm')}
       <div class="row">
         <div class="field"><label>Link image ${n} to a product <span class="opt">(optional)</span></label>
           <select id="${heroKey_('heroProductId', n)}"><option value="">(none, just a photo)</option></select></div>
@@ -2993,8 +3088,8 @@ function fillHeroSlides(s){
   document.getElementById('heroSlideCount').value = Math.min(HERO_MAX_SLIDES, Math.max(1, count));
   document.getElementById('heroSlideSeconds').value = s.heroSlideSeconds || 5;
   for(let n = 1; n <= HERO_MAX_SLIDES; n++){
-    document.getElementById(heroKey_('heroImage', n)).value = s[heroKey_('heroImage', n)] || '';
-    document.getElementById(heroKey_('heroImageMobile', n)).value = s[heroKey_('heroImageMobile', n)] || '';
+    setHeroLink_(heroKey_('heroImage', n), heroKey_('heroDial', n), s[heroKey_('heroImage', n)]);
+    setHeroLink_(heroKey_('heroImageMobile', n), heroKey_('heroDialMobile', n), s[heroKey_('heroImageMobile', n)]);
     setSelectValue_(heroKey_('heroProductId', n), s[heroKey_('heroProductId', n)]);
     setSelectValue_(heroKey_('heroCategory', n), s[heroKey_('heroCategory', n)]);
   }
@@ -3002,6 +3097,7 @@ function fillHeroSlides(s){
   document.getElementById('heroZoomEffect').value = ['in','out','pan','none'].includes(s.heroZoomEffect) ? s.heroZoomEffect : 'in';
   document.getElementById('heroSlideEffect').value = ['fade','left','up','none'].includes(s.heroSlideEffect) ? s.heroSlideEffect : 'fade';
   showHeroRows_();
+  heroDialPreviews_();
 }
 let heroPvShown = -1, heroPvLeaveTimer = null;
 function heroPvShow_(i){
@@ -3107,8 +3203,8 @@ async function saveHeroSettings(){
     heroBadge2: document.getElementById('heroBadge2').value.trim()
   };
   for(let n = 1; n <= HERO_MAX_SLIDES; n++){
-    settings[heroKey_('heroImage', n)] = document.getElementById(heroKey_('heroImage', n)).value.trim();
-    settings[heroKey_('heroImageMobile', n)] = document.getElementById(heroKey_('heroImageMobile', n)).value.trim();
+    settings[heroKey_('heroImage', n)] = heroLink_(heroKey_('heroImage', n), heroKey_('heroDial', n));
+    settings[heroKey_('heroImageMobile', n)] = heroLink_(heroKey_('heroImageMobile', n), heroKey_('heroDialMobile', n));
     settings[heroKey_('heroProductId', n)] = document.getElementById(heroKey_('heroProductId', n)).value;
     settings[heroKey_('heroCategory', n)] = document.getElementById(heroKey_('heroCategory', n)).value;
   }
