@@ -8591,8 +8591,8 @@ window.sqDial = (function(){
   var DIALS = {
     bd:{ w:1672, h:941,  gold:0, m:[136.3,17.4,-16.3,126.4,831.3,627.0] },
     bm:{ w:941,  h:1671, gold:0, m:[134.2,21.4,-19.8,130.6,502.8,1023.2] },
-    cd:{ w:1672, h:941,  gold:1, m:[142.8,26.6,-29.4,145.7,903.6,513.2] },
-    cm:{ w:941,  h:1671, gold:1, m:[135.0,26.9,-27.5,139.1,504.9,839.5] }
+    cd:{ w:1672, h:941,  gold:1, m:[29.4,-145.7,142.8,26.6,903.6,513.2] },
+    cm:{ w:941,  h:1671, gold:1, m:[27.5,-139.1,135.0,26.9,504.9,839.5] }
   };
   function key(url){ var x = /#dial=(bd|bm|cd|cm)$/.exec(url || ''); return x ? x[1] : (typeof FOUND === 'object' && FOUND && FOUND[url]) || ''; }
   function p(d, fill, extra){ return '<path d="' + d + '" fill="' + fill + '"' + (extra || '') + '/>'; }
@@ -8630,14 +8630,14 @@ window.sqDial = (function(){
       + layer('sds', [second(c, d.gold), second(c, d.gold, 1)], 7, 11)
       + '<g transform="' + face + '"><circle r=".085" fill="' + c.base + '" stroke="' + c.edge + '" stroke-width=".01"/><circle r=".042" fill="' + c.shade + '"/><circle r=".015" fill="' + c.edge + '"/></g></svg>';
   }
-  /* the visitor's own clock; the second hand sweeps smoothly */
+  /* the visitor's own clock; quartz movement: one tick a second with a tiny recoil */
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, last = 0;
   function frame(t){
     requestAnimationFrame(frame);
-    if(t - last < (still ? 1000 : 50)) return;
+    if(t - last < 40) return;
     last = t;
-    var d = new Date(), s = d.getSeconds() + (still ? 0 : d.getMilliseconds() / 1000), mi = d.getMinutes() + s / 60, h = d.getHours() % 12 + mi / 60;
-    var a = { sdh:h * 30, sdm:mi * 6, sds:s * 6 };
+    var d = new Date(), s = d.getSeconds(), mi = d.getMinutes() + s / 60, h = d.getHours() % 12 + mi / 60;
+    var a = { sdh:h * 30, sdm:mi * 6, sds:s * 6 + (!still && d.getMilliseconds() < 90 ? .9 : 0) };
     Object.keys(a).forEach(function(cls){
       document.querySelectorAll('.sq-dial .' + cls).forEach(function(n){ n.setAttribute('transform', 'rotate(' + a[cls].toFixed(2) + ')'); });
     });
