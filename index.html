@@ -2095,6 +2095,13 @@ body.pdp-open{padding-bottom:0!important}
     </div>
   </div>
 </header>
+<section class="hero-banner" id="heroBanner" style="display:none;">
+  <div class="hero-full reveal" id="heroCard">
+    <div id="hsTrack"></div>
+    <div class="hs-dots" id="hsDots"></div>
+    <button class="hs-next-circle" onclick="hsGo(1)" aria-label="Next">›</button>
+  </div>
+</section>
 
 <div class="deliver-bar" id="deliverBar" onclick="openAddressModal()">
   <span class="pin">📍</span>
@@ -2140,6 +2147,8 @@ body.pdp-open{padding-bottom:0!important}
 .sqs-fly{position:fixed;z-index:99999;object-fit:contain;pointer-events:none;transition:all .55s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 0 40px #ffe7a8aa)}
 .sqs-veil{position:fixed;inset:0;z-index:99998;background:#0e1008;opacity:0;transition:opacity .45s}
 </style>
+<section class="sqh" id="sqHome"><h2>Shop by category</h2><div class="sqh-tiles" id="sqhTiles"></div>
+<h2>Hot picks</h2><div class="sqh-tabs" id="sqhTabs"></div><div class="sqh-row" id="sqhRow"></div></section>
 <section class="sqs-room" id="sqShowroom" hidden><div class="sqs-case"></div></section>
 <script>
 (function(){
@@ -2216,13 +2225,7 @@ body.pdp-open{padding-bottom:0!important}
 })();
 </script>
 
-<section class="hero-banner" id="heroBanner" style="display:none;">
-  <div class="hero-full reveal" id="heroCard">
-    <div id="hsTrack"></div>
-    <div class="hs-dots" id="hsDots"></div>
-    <button class="hs-next-circle" onclick="hsGo(1)" aria-label="Next">›</button>
-  </div>
-</section>
+
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="tb-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="5.6" cy="12" r="1" fill="currentColor"/><circle cx="18.4" cy="12" r="1" fill="currentColor"/></symbol>
@@ -3339,6 +3342,9 @@ document.addEventListener('focusout', (e) => {
 });
 
 let PRODUCTS = [];
+let SQ_ALL = [], SQ_OFF = [];
+try{ SQ_OFF = JSON.parse(localStorage.getItem('sq_cat_off') || '[]'); }catch(e){}
+function sqCatFilter_(list){ SQ_ALL = list; return list.filter(p => !SQ_OFF.includes(p.category)); }
 let CART = JSON.parse(localStorage.getItem('gm_cart') || '[]');
 /* ---- Persistent login: the customer stays logged in until they tap Log out.
    The session is kept in THREE places (localStorage, a 400-day cookie and
@@ -4961,7 +4967,7 @@ async function loadProducts(){
   // this is what makes repeat browsing feel instant.
   const cached = readProductsCache();
   if(cached){
-    PRODUCTS = cached.map(normalizeProduct);
+    PRODUCTS = sqCatFilter_(cached.map(normalizeProduct));
     renderAllProductSections();
   }
 
@@ -4988,7 +4994,7 @@ async function loadProducts(){
   }
 
   if(fresh){
-    PRODUCTS = fresh.map(normalizeProduct);
+    PRODUCTS = sqCatFilter_(fresh.map(normalizeProduct));
     writeProductsCache(fresh);
     renderAllProductSections();
   } else if(!cached){
@@ -5014,7 +5020,7 @@ async function refreshLiveStock(){
     const data = await res.json();
     const list = data.products || [];
     if(!list.length) return;
-    PRODUCTS = list.map(normalizeProduct);
+    PRODUCTS = sqCatFilter_(list.map(normalizeProduct));
     writeProductsCache(list);
     renderAllProductSections();
     // Keep an open product page's stock badge/buttons in sync too.
@@ -8603,6 +8609,7 @@ function applyHeroSettings(settings){
   if(!settings) return;
   applyGiftBanner_(settings);
   if(window.sqShowroomRender) window.sqShowroomRender();
+  if(window.sqCatApply) window.sqCatApply(settings);
   if(window.sqTryOnSync && PDP_PRODUCT) window.sqTryOnSync(PDP_PRODUCT);
   const heroEl = document.getElementById('heroBanner');
   heroEl.dataset.zoom = ['in','out','pan','none'].includes(settings.heroZoomEffect) ? settings.heroZoomEffect : 'in';
@@ -9813,5 +9820,77 @@ observeReveal();
 })();
 </script>
 
+<style>
+#heroBanner .hero-full{height:100vh;height:100svh;max-height:none;max-width:none;aspect-ratio:auto;margin:0;padding:0;border-radius:0;background:#1d2110;opacity:1;transform:none}
+#heroBanner{margin:0;padding:0;margin-top:calc(-1 * var(--hdrh,0px))}
+#heroBanner #hsTrack{position:absolute;inset:0}
+#heroBanner .hs-slide{transition:opacity 1s ease}
+@media(orientation:portrait){#heroBanner .hs-slide.wide{object-fit:contain}}
+#heroBanner .hs-dots{left:14px;right:auto;bottom:96px;flex-direction:column;align-items:center}
+#heroBanner .hs-dots span.active{width:8px;height:8px;border-radius:50%;background:#a3be52}
+#heroBanner .hs-next-circle{display:none}
+#siteHeader{transition:background .3s}
+body.hdr-clear #siteHeader,body.hdr-clear #siteHeader nav{background:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.hdr-clear #siteHeader .logo,body.hdr-clear #siteHeader .icon-btn,body.hdr-clear #siteHeader .nav-links>a{color:#fff!important;background:transparent!important;border-color:transparent!important}
+body.hdr-clear #siteHeader .brand-cart-icon,body.hdr-clear #siteHeader .brand-wordmark,body.hdr-clear #siteHeader .ham-lines,body.hdr-clear #siteHeader .icon-btn[onclick^="toggleHeaderSearch"],body.hdr-clear #siteHeader .notif-btn{filter:brightness(0) invert(1) drop-shadow(0 1px 2px #0006)}
+body.one-cat #topCatStrip,body.one-cat #categories,body.one-cat #apCategoryChips .chip:not(.pre-chip),body.one-cat #sqhTabs,body.one-cat #sqhTiles,body.one-cat #sqhTiles~h2:first-of-type,body.one-cat .sqh>h2:first-child{display:none!important}
+.sqh{max-width:1180px;margin:0 auto;padding:26px 14px}
+.sqh h2{font-size:22px;margin:14px 0 12px}
+.sqh-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sqh button{font:inherit;cursor:pointer;border:0;color:inherit}
+.sqh-tile{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;padding:0;background:#eef1e2}
+.sqh-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.sqh-tile b{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 12px;color:#fff;background:linear-gradient(transparent,#262b1ddd)}
+.sqh-tabs,.sqh-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.sqh-tabs button{white-space:nowrap;padding:9px 16px;border-radius:99px;background:#eef1e2;color:#262b1d}
+.sqh-tabs button.on{background:#46501b;color:#fff}
+.sqh-card{flex:0 0 min(46vw,230px);background:#fff;color:#262b1d!important;border-radius:14px;padding:10px;text-align:left;scroll-snap-align:start}
+.sqh-card img{width:100%;aspect-ratio:1;object-fit:contain}
+.sqh-card span{display:block;font-size:13px;height:2.6em;overflow:hidden}
+.sqh-card b{color:#46501b}
+</style>
+<script>
+(function(){
+  var tab='';
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function pic(p){var i=el('img');i.src=(p.images&&p.images[0])||'';i.alt='';i.loading='lazy';return i;}
+  function home(){
+    var list=PRODUCTS.filter(function(p){return !p.preorder;}),cats=catalogCategories_().filter(function(c){return c!=='Hampers';});
+    document.body.classList.toggle('one-cat',PRODUCTS.length>0&&cats.length<=1);
+    var box=document.getElementById('sqHome'),sig=currentLang+tab+list.map(function(p){return p.id+p.price;}).join();
+    box.hidden=!list.length; if(box.dataset.sig===sig) return; box.dataset.sig=sig;
+    if(cats.indexOf(tab)<0) tab=cats[0]||'';
+    var tiles=document.getElementById('sqhTiles'),tabs=document.getElementById('sqhTabs'),row=document.getElementById('sqhRow');
+    tiles.textContent=tabs.textContent=row.textContent='';
+    cats.forEach(function(c){
+      var p=list.find(function(x){return x.category===c&&x.images&&x.images[0];});
+      if(p){var t=el('button','sqh-tile');t.append(pic(p),el('b','',catLabel(c)));t.onclick=function(){goToCategory(c);};tiles.appendChild(t);}
+      var b=el('button',c===tab?'on':'',catLabel(c));b.onclick=function(){tab=c;home();};tabs.appendChild(b);
+    });
+    list.filter(function(p){return cats.length<2||p.category===tab;}).slice(0,10).forEach(function(p){
+      var c=el('button','sqh-card');c.append(pic(p),el('span','',p.name),el('b','',Number(p.price).toFixed(3)+' BHD'));
+      c.onclick=function(){openProduct(p.id);};row.appendChild(c);
+    });
+  }
+  window.sqCatApply=function(s){
+    var off=[];try{off=JSON.parse(s.categoryConfig||'{}').off||[];}catch(e){}
+    if(off.join()!==SQ_OFF.join()){
+      SQ_OFF=off;try{localStorage.setItem('sq_cat_off',JSON.stringify(off));}catch(e){}
+      if(SQ_ALL.length){PRODUCTS=sqCatFilter_(SQ_ALL);renderAllProductSections();}
+    }
+    home();
+  };
+  function header(){
+    var hd=document.getElementById('siteHeader'),b=document.getElementById('heroBanner');
+    var shown=b.offsetHeight>0;
+    document.documentElement.style.setProperty('--hdrh',shown?hd.offsetHeight+'px':'0px');
+    var at=document.elementFromPoint(innerWidth/2,innerHeight*.4);
+    document.body.classList.toggle('hdr-clear',shown&&scrollY<60&&!!at&&b.contains(at));
+    b.querySelectorAll('.hs-slide').forEach(function(i){i.classList.toggle('wide',i.naturalWidth>i.naturalHeight*1.1);});
+  }
+  addEventListener('scroll',header,{passive:true});addEventListener('resize',header);
+  setInterval(function(){header();home();},400);
+})();
+</script>
 </body>
 </html>

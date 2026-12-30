@@ -366,6 +366,7 @@
       <div class="sb-link active" data-tab="dashboard" onclick="switchTab('dashboard')"><span class="ic">📊</span> Dashboard</div>
       <div class="sb-link" data-tab="products" onclick="switchTab('products')"><span class="ic">🛍️</span> Products</div>
       <div class="sb-link" data-tab="tryon" onclick="switchTab('tryon')"><span class="ic">⌚</span> Try On</div>
+      <div class="sb-link" data-tab="categories" onclick="switchTab('categories')"><span class="ic">🗂️</span> Categories</div>
       <div class="sb-link" data-tab="showcase" onclick="switchTab('showcase')"><span class="ic">✨</span> Showcase</div>
       <div class="sb-link" data-tab="inventory" onclick="switchTab('inventory')"><span class="ic">📋</span> Inventory</div>
       <div class="sb-link" data-tab="promocodes" onclick="switchTab('promocodes')"><span class="ic">🎟️</span> Promo Codes</div>
@@ -850,6 +851,13 @@
     </div>
 
     <!-- ================= HOMEPAGE ================= -->
+    <div class="panel" id="panel-categories">
+      <div class="card"><h2>Website categories</h2>
+        <p class="muted">Switch a category off to hide it and its products from the website. With only one category on, the category sections are hidden too. Changes save instantly.</p>
+        <div id="catList"></div><span class="muted" id="catMsg"></span>
+      </div>
+    </div>
+
     <div class="panel" id="panel-showcase">
       <div class="card">
         <h2>Watch showcase <span class="muted" id="scCount"></span></h2>
@@ -2619,6 +2627,20 @@ async function cancelPreorderOrder(id){
    Stored as ONE setting, "tryOnImages" = JSON { productId: { img, size } }, so the Apps Script needs no change. */
 let TRY_CFG = null, TRY_ART = null, TRY_SEQ = 0;
 let scIds = [], scDirty = false;
+let catOff = [];
+function renderCats(){
+  const box = document.getElementById('catList'); if(!box) return;
+  const cats = [...new Set(PRODUCTS.map(p => p.category).filter(Boolean))].sort();
+  box.innerHTML = cats.map(c => `<label style="display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);">
+    <input type="checkbox" style="width:auto" data-cat="${escAttr_(c)}" ${catOff.includes(c) ? '' : 'checked'} onchange="catToggle(this.dataset.cat, this.checked)">
+    <b style="flex:1">${escAttr_(c)}</b><span class="muted">${PRODUCTS.filter(p => p.category === c).length} product(s) · ${catOff.includes(c) ? 'Hidden' : 'Showing'}</span></label>`).join('') || '<p class="muted">No categories yet.</p>';
+}
+async function catToggle(c, on){
+  const before = catOff.slice();
+  catOff = catOff.filter(x => x !== c); if(!on) catOff.push(c);
+  renderCats();
+  if(!await saveSetting_({ categoryConfig: JSON.stringify({ off: catOff }) }, 'catMsg')){ catOff = before; renderCats(); }
+}
 function scLoad_(raw){
   if(scDirty) return;
   const c = parseTryCfg_(raw);
@@ -2683,6 +2705,7 @@ function parseTryCfg_(raw){ try{ const o = typeof raw === 'string' ? JSON.parse(
 function tryProducts_(){ return (typeof PRODUCTS !== 'undefined' && PRODUCTS) ? PRODUCTS : []; }
 function renderTryOn(){
   renderShowcase();
+  renderCats();
   const sel = document.getElementById('tryProduct'); if(!sel) return;
   const cfg = TRY_CFG || {}, keep = sel.value;
   const isWatch = p => /watch/i.test(p.category || '');
@@ -2793,7 +2816,7 @@ function applySettings(s){
     document.getElementById('heroBadge2').value = s.heroBadge2 || '';
     updateHeroPreview();
     renderBannerEditor(parseBannerCfg_(s.categoryBanners));
-    scLoad_(s.showcaseConfig); TRY_CFG = parseTryCfg_(s.tryOnImages); renderTryOn();
+    scLoad_(s.showcaseConfig); catOff = parseTryCfg_(s.categoryConfig).off || []; TRY_CFG = parseTryCfg_(s.tryOnImages); renderTryOn();
     document.getElementById('announcementActive').checked = s.announcementActive === true || s.announcementActive === 'TRUE';
     syncPill('announcementActive','announcementActivePill');
     document.getElementById('announcementText').value = s.announcementText || '';
