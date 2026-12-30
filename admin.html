@@ -321,6 +321,10 @@
     #sqChronographHero .sq-chrono-title{font-size:clamp(13px,4.3cqw,24px);margin-bottom:1.8cqw;}
     .sqs{margin-top:2.4cqw;}
   }
+  .pv-head{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;justify-content:space-between;padding:8px 10px;color:#fff;font-size:11px;text-shadow:0 1px 3px #000;pointer-events:none;}
+  #heroPreviewDots{left:8px!important;right:auto!important;flex-direction:column;}
+  #heroPreviewDots span{width:6px!important;}
+  #heroPreviewNext{display:none!important;}
 </style>
 <style>
   /* homepage banner effects preview (same motion as the storefront) */
@@ -915,13 +919,19 @@
           <p class="muted" style="margin-bottom:12px;">Roughly how the banner will look on the storefront.</p>
           <div style="border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--paper);">
             <div style="font-size:11px;font-weight:700;color:var(--blush-ink);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px;" id="heroPreviewEyebrow">Order online, get it delivered easily</div>
-            <div id="heroPreviewStage" style="position:relative;width:100%;aspect-ratio:2/1;border-radius:10px;overflow:hidden;background:#F7F5F5;">
+            <div id="heroPreviewStage" style="position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#1d2110;">
+              <div class="pv-head"><b>SOUQIFY</b><span>🔍 🔔 🛒 ☰</span></div>
               <div id="heroPreviewTrack"></div>
               <div id="heroPreviewEmpty" class="muted" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:12px;"></div>
               <div id="heroPreviewDots" style="position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;z-index:3;"></div>
               <button type="button" id="heroPreviewNext" aria-label="Next slide" style="position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:50%;border:none;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer;z-index:4;font-weight:700;">›</button>
             </div>
             <div class="muted" id="heroPreviewStatus" style="font-size:12px;margin-top:8px;"></div>
+            <div style="font-size:12px;margin:14px 0 6px;font-weight:700;">Phone</div>
+            <div style="position:relative;width:190px;max-width:100%;aspect-ratio:9/16;margin:0 auto;border:6px solid #1c1c1e;border-radius:24px;overflow:hidden;background:#1d2110;">
+              <img id="phonePvImg" alt="Phone banner preview" style="width:100%;height:100%;object-fit:cover;display:none;">
+              <div class="pv-head"><b>SOUQIFY</b><span>🔍 🔔 🛒 ☰</span></div>
+            </div>
             <img id="giftPreviewImg" alt="Gift banner preview" style="display:none;width:100%;border-radius:10px;margin-top:12px;" onerror="this.style.display='none'">
           </div>
         </div>
@@ -2954,8 +2964,10 @@ const heroPvBroken = new Set();
   const box = document.getElementById('heroSlideRows');
   box.innerHTML = Array.from({ length: HERO_MAX_SLIDES }, (_, i) => { const n = i + 1; return `
     <div class="hero-slide-row" data-n="${n}">
-      <div class="field full" style="margin-bottom:8px;"><label>Banner image ${n} <span class="opt">(image link)</span></label>
+      <div class="field full" style="margin-bottom:8px;"><label>Desktop banner ${n} <span class="opt">(wide, 1920 × 1080)</span></label>
         <input type="text" id="${heroKey_('heroImage', n)}" placeholder="https://…"></div>
+      <div class="field full" style="margin-bottom:8px;"><label>Phone banner ${n} <span class="opt">(tall, 1080 × 1920)</span></label>
+        <input type="text" id="${heroKey_('heroImageMobile', n)}" placeholder="https://… (empty = desktop picture)"></div>
       <div class="row">
         <div class="field"><label>Link image ${n} to a product <span class="opt">(optional)</span></label>
           <select id="${heroKey_('heroProductId', n)}"><option value="">(none, just a photo)</option></select></div>
@@ -2982,6 +2994,7 @@ function fillHeroSlides(s){
   document.getElementById('heroSlideSeconds').value = s.heroSlideSeconds || 5;
   for(let n = 1; n <= HERO_MAX_SLIDES; n++){
     document.getElementById(heroKey_('heroImage', n)).value = s[heroKey_('heroImage', n)] || '';
+    document.getElementById(heroKey_('heroImageMobile', n)).value = s[heroKey_('heroImageMobile', n)] || '';
     setSelectValue_(heroKey_('heroProductId', n), s[heroKey_('heroProductId', n)]);
     setSelectValue_(heroKey_('heroCategory', n), s[heroKey_('heroCategory', n)]);
   }
@@ -3013,13 +3026,22 @@ function heroPvPlay_(){
   clearInterval(heroPvTimer);
   if(document.querySelectorAll('#heroPreviewTrack img').length > 1) heroPvTimer = setInterval(() => heroPvShow_(heroPvIndex + 1), heroSeconds_() * 1000);
 }
+function syncPhonePv_(){
+  const cur = document.querySelectorAll('#heroPreviewTrack img')[heroPvIndex], out = document.getElementById('phonePvImg');
+  out.style.display = cur ? '' : 'none';
+  if(!cur) return;
+  const tall = document.getElementById(heroKey_('heroImageMobile', Number(cur.dataset.n))).value.trim();
+  const src = tall || cur.getAttribute('src');
+  if(out.getAttribute('src') !== src) out.src = src;
+}
+setInterval(syncPhonePv_, 400);
 function updateHeroPreview(){
   document.getElementById('heroPreviewEyebrow').textContent = document.getElementById('heroEyebrow').value || 'Order online, get it delivered easily';
   showHeroRows_();
   const active = document.getElementById('heroActive').checked;
   const links = [];
   for(let n = 1; n <= heroSlideCount_(); n++){
-    const v = document.getElementById(heroKey_('heroImage', n)).value.trim();
+    const v = document.getElementById(heroKey_('heroImage', n)).value.trim() || document.getElementById(heroKey_('heroImageMobile', n)).value.trim();
     if(v) links.push({ n, v });
   }
   const good = active ? links.filter(x => !heroPvBroken.has(x.v)) : [];
@@ -3040,6 +3062,7 @@ function updateHeroPreview(){
       const img = document.createElement('img');
       img.onerror = () => { heroPvBroken.add(x.v); updateHeroPreview(); };
       img.src = x.v;
+      img.dataset.n = x.n;
       track.appendChild(img);
       const d = document.createElement('span');
       d.style.cssText = 'height:6px;border-radius:6px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.2);cursor:pointer;transition:width .2s;';
@@ -3063,7 +3086,7 @@ function updateHeroPreview(){
 document.getElementById('heroPreviewNext').addEventListener('click', () => { heroPvShow_(heroPvIndex + 1); heroPvPlay_(); });
 ['input','change'].forEach(type => document.addEventListener(type, e => {
   const id = (e.target && e.target.id) || '';
-  if(/^(heroEyebrow|heroActive|heroSlideCount|heroSlideSeconds|heroZoomEffect|heroSlideEffect|giftBannerImage|heroImage\d?)$/.test(id)) updateHeroPreview();
+  if(/^(heroEyebrow|heroActive|heroSlideCount|heroSlideSeconds|heroZoomEffect|heroSlideEffect|giftBannerImage|heroImage\d?|heroImageMobile\d?)$/.test(id)) updateHeroPreview();
 }));
 async function saveHeroSettings(){
   const settings = {
@@ -3079,6 +3102,7 @@ async function saveHeroSettings(){
   };
   for(let n = 1; n <= HERO_MAX_SLIDES; n++){
     settings[heroKey_('heroImage', n)] = document.getElementById(heroKey_('heroImage', n)).value.trim();
+    settings[heroKey_('heroImageMobile', n)] = document.getElementById(heroKey_('heroImageMobile', n)).value.trim();
     settings[heroKey_('heroProductId', n)] = document.getElementById(heroKey_('heroProductId', n)).value;
     settings[heroKey_('heroCategory', n)] = document.getElementById(heroKey_('heroCategory', n)).value;
   }
